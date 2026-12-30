@@ -29,6 +29,54 @@ window.__ModuleLoader__.load({
       return card ? card.getAttribute('data-composer-session') : null
     }
 
+    function sidebarRow(sessionId) {
+      try {
+        const nodes = Array.from(document.querySelectorAll("[role=treeitem]"))
+        return nodes.find(function (node) { return node.getAttribute("data-row-key") === "session:" + sessionId }) || null
+      } catch (_error) { return null }
+    }
+
+    function revealInSidebar(sessionId, nextTitle) {
+      try {
+        let row = sidebarRow(sessionId)
+        if (!row) {
+          const nodes = Array.from(document.querySelectorAll("[role=treeitem]"))
+          row = nodes.find(function (node) { return String(node.textContent || "").replace(/\s+/g, " ").indexOf(nextTitle) >= 0 }) || null
+        }
+        if (!row) return false
+        row.click()
+        return true
+      } catch (_error) { return false }
+    }
+
+    function openContinuation(ctx, sessionId, nextTitle) {
+      let nav
+      try { nav = typeof ctx.get === "function" ? ctx.get("uiWorkspace") : undefined } catch (_error) {}
+      if (!nav) { try { nav = ctx.uiWorkspace } catch (_error) {} }
+      if (nav && typeof nav.openSession === "function") {
+        try { nav.openSession(sessionId); return "nav" } catch (_error) {}
+      }
+      return revealInSidebar(sessionId, nextTitle) ? "sidebar" : "none"
+    }
+
+    function findContinuation(ctx, nextTitle, cwd, sourceSessionId) {
+      try {
+        const state = ctx.sessions.list && typeof ctx.sessions.list.getSnapshot === "function" ? ctx.sessions.list.getSnapshot() : undefined
+        const byId = state && state.byId ? state.byId : {}
+        const now = Date.now()
+        const hits = Object.keys(byId).map(function (key) { return byId[key] }).filter(function (row) {
+          if (!row || row.id === sourceSessionId) return false
+          const label = row.displayTitle || row.title || ""
+          if (label !== nextTitle) return false
+          if (cwd && row.cwd && row.cwd !== cwd) return false
+          const age = now - Number(row.updatedAt || 0)
+          return age >= 0 && age < 120000
+        })
+        hits.sort(function (a, b) { return Number(b.updatedAt || 0) - Number(a.updatedAt || 0) })
+        return hits.length ? hits[0].id : null
+      } catch (_error) { return null }
+    }
+
     function createController(ctx) {
       let stopped = false
       let busy = false
@@ -71,6 +119,13 @@ window.__ModuleLoader__.load({
           else if (sourceSummary && sourceSummary.cwd) createOptions.cwd = sourceSummary.cwd
           const preset = sourceSummary && sourceSummary.projectionValues && sourceSummary.projectionValues.agentPreset
           if (typeof preset === 'string' && preset) createOptions.agentPreset = preset
+          const continueTitle = MARK + " " + truncate(title, 40)
+          const existing = findContinuation(ctx, continueTitle, sourceSummary && sourceSummary.cwd, sessionId)
+          if (existing) {
+            const shown = openContinuation(ctx, existing, continueTitle)
+            console.info("[dsh-auto-handoff] reusing continuation session", existing, shown)
+            return
+          }
           const newSessionId = await ctx.sessions.create(createOptions)
           const nextRef = ctx.sessions.retain(newSessionId, {
             source: 'autoHandoff',
@@ -82,7 +137,8 @@ window.__ModuleLoader__.load({
             const nextBinding = nextRef.binding || bindingOf(newSessionId)
             const nextSession = nextBinding && nextBinding.session
             if (!nextSession) return
-            try { await nextSession.rename(MARK + ' ' + truncate(title, 40)) } catch (_error) {}
+            const nextTitle = MARK + " " + truncate(title, 40)
+            try { await nextSession.rename(nextTitle) } catch (_error) {}
             const prompt = [
               MARK + ' 上一段会话的上下文已达到模型窗口的 85%，DeepSeek Harness 已自动完成压缩总结。请在新会话中继续完成原任务。',
               '要求：不要重复已完成的工作；先核对当前工作区状态与已有成果，直接推进剩余任务；如任务已完成，请给出最终结论。',
@@ -100,8 +156,8 @@ window.__ModuleLoader__.load({
                 if (input && typeof input.setDraft === 'function') input.setDraft(prompt)
               } catch (_error) {}
             }
-            ctx.uiWorkspace.openSession(newSessionId)
-            console.info('[dsh-auto-handoff] opened continuation session', newSessionId)
+            const revealed = openContinuation(ctx, newSessionId, nextTitle)
+            console.info("[dsh-auto-handoff] continuation session ready", newSessionId, revealed)
           } finally {
             setTimeout(() => { try { nextRef.release() } catch (_error) {} }, 15000)
           }
@@ -137,7 +193,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'sessions'],
+      inject: ['slots', 'sessions', 'uiWorkspace'],
       apply(ctx) {
         ctx.effect(() => createController(ctx))
       },
