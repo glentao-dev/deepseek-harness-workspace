@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-auto-handoff
+      name: '@local/dsh-auto-handoff'

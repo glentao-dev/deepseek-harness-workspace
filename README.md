@@ -10,6 +10,7 @@
   - `top-skill-menu/` — 标题栏「截图 / 插件 / 影像 / 技能 / 其他」分类菜单方案
   - `dsh-plugin-screenshot/` — QQ 风格截图插件（Windows 原生 `Shot.exe`，适配 DSH 0.4.1-alpha.1）
   - `plugin-compat-report/` — DSH 0.4.1-alpha.1 插件兼容性反馈与更新记录
+  - `dsh-auto-handoff/` — 本地模型上下文达到 85% 自动总结并开启新会话续接任务的插件与补丁
 - `projects/` — 已上传的 DSH 相关项目合并快照（保留原仓库不动）
   - `dsh-chat-detach/`
   - `dsh-cli-connector/`
