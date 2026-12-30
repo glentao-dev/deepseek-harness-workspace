@@ -1,0 +1,8 @@
+name = "joshuto"
+repository = "https://github.com/kamiyaa/joshuto"
+category = "terminal"
+alternatives_to = ["ranger"]
+
+[packages]
+homebrew = "joshuto"
+cargo = "joshuto"

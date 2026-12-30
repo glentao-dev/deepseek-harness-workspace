@@ -1,0 +1,13 @@
+name = "presenterm"
+repository = "https://github.com/mfontanini/presenterm"
+keywords = ["slides", "presentation", "markdown slides"]
+category = "productivity"
+alternatives_to = [{ name = "powerpoint", relation = "partial", notes = "Markdown slides shown in the terminal." }]
+
+[packages]
+winget = "mfontanini.presenterm"
+scoop = "presenterm"
+homebrew = "presenterm"
+apt = "presenterm"
+pacman = "presenterm"
+cargo = "presenterm"

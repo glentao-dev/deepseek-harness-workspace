@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Floating chat & image batch tools",
+    "description": "Detach the main conversation into a draggable, resizable floating dialog that can be pinned and docked back to the workspace. Adds image selection mode for uploaded pictures loaded in the current view, with Select all loaded (N), batch download of individual originals, and batch save as a ZIP archive with actual written/selected counts. Type 成果总结 or click Summary to build a handoff ZIP and open a fresh chat with a continuation draft prefilled; the draft includes the archive path and recent context and is not auto-sent. Interface and documentation are available in Chinese, English and Russian."
+  }
+}

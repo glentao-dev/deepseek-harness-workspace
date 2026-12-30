@@ -1,0 +1,86 @@
+[package]
+name = "rustyard-core"
+description = "Registry, asset resolution and installation engine for Rustyard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rustyard-registry"
+path = "src/bin/rustyard-registry.rs"
+
+# Runs on the Compat workflow's machines; see src/compat.rs.
+[[bin]]
+name = "rustyard-compat"
+path = "src/bin/rustyard-compat.rs"
+required-features = ["net"]
+
+# Only the website generator shrinks logos, so only it pulls in an image
+# decoder; the app (crates/rustyard) never turns this feature on.
+[[bin]]
+name = "rustyard-site"
+path = "src/bin/rustyard-site.rs"
+required-features = ["site"]
+
+# Runs rustyard-site, so it needs the same feature.
+[[test]]
+name = "site_programs"
+required-features = ["site"]
+
+# Runs rustyard-compat, so it needs the same feature.
+[[test]]
+name = "registry_files"
+required-features = ["net"]
+
+[features]
+default = ["net"]
+# Off for the Cloudflare Worker (WebAssembly).
+net = ["dep:reqwest"]
+site = ["dep:image", "dep:base64"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+semver = "1"
+percent-encoding = "2"
+# Typo-tolerant fallback when search finds nothing; builds for WebAssembly too.
+frizbee = "0.13"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "rustls"], optional = true }
+sha2 = "0.11"
+dirs = "7"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+tar = { version = "0.4", default-features = false }
+lzma-rust2 = { version = "0", default-features = false, features = ["std", "xz", "optimization"] }
+# Same version and codecs as the GUI's, so a workspace build compiles it once.
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg"] }
+base64 = { version = "0.23", optional = true }
+
+[build-dependencies]
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+serde_json = "1"
+
+[target.'cfg(unix)'.dependencies]
+# A pseudo-terminal for package managers, which draw progress only on one,
+# and whether this user may change a file.
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# Start menu shortcuts (IShellLink), the user PATH and the entry in Installed
+# apps (RegCreateKeyExW needs Win32_Security), and the hidden cmd that deletes
+# an uninstalled copy. Already in the tree through iced.
+windows = { version = "0.101", features = [
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Environment",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Storage_FileSystem",
+] }

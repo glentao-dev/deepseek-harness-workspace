@@ -1,0 +1,56 @@
+[workspace]
+members = ["crates/core", "crates/rustyard", "crates/api", "crates/site-web", "crates/xtask", "crates/app-check"]
+exclude = ["worker", "link-worker", "votes-worker"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/rustyardorg/rustyard"
+rust-version = "1.89"
+
+[workspace.dependencies]
+rustyard-core = { path = "crates/core" }
+
+# Release builds are tuned for size and startup, not peak throughput:
+# "z" everywhere except the crates that hash, decompress and decode, and
+# rustyard-core, which searches and reads the index. Those run at full speed
+# (docs/PERFORMANCE.md).
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release.package]
+sha2 = { opt-level = 3 }
+zlib-rs = { opt-level = 3 }
+lzma-rust2 = { opt-level = 3 }
+crc32fast = { opt-level = 3 }
+simd-adler32 = { opt-level = 3 }
+image = { opt-level = 3 }
+png = { opt-level = 3 }
+fdeflate = { opt-level = 3 }
+zune-jpeg = { opt-level = 3 }
+serde_json = { opt-level = 3 }
+rustyard-core = { opt-level = 3 }
+
+# The website's WebAssembly, which every visitor downloads: rustyard-core at
+# "z" makes the front page's file 17% smaller gzipped (docs/PERFORMANCE.md).
+[profile.site]
+inherits = "release"
+
+[profile.site.package]
+rustyard-core = { opt-level = "z" }
+
+# Debug builds keep file and line numbers for our own code, which is what
+# backtraces need, and no debug info for dependencies. Full debug info made a
+# 345 MB PDB and a 3 GB target directory on Windows. To inspect variables in a
+# debugger, build with CARGO_PROFILE_DEV_DEBUG=full.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

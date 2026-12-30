@@ -1,0 +1,16 @@
+name = "Zed"
+repository = "https://github.com/zed-industries/zed"
+alternatives_to = [{ name = "vscode", relation = "partial", notes = "Different extension ecosystem; many VS Code extensions have no Zed equivalent yet." }]
+category = "development"
+binaries = ["zed"]
+gui = true
+
+[packages]
+winget = "ZedIndustries.Zed"
+homebrew-cask = "zed"
+flatpak = "dev.zed.Zed"
+pacman = "zed"
+
+[install.windows]
+type = "exe"
+asset_pattern = "Zed-*.exe"

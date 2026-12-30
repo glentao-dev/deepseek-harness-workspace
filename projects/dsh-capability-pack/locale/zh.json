@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "能力中心",
+    "description": "技能与 MCP 连接器的按需加载中心：默认零预载，提问时检索、需要时加载，并带启动防崩溃守卫。"
+  },
+  "ui": {
+    "open": "能力中心",
+    "tabs": {
+      "experts": "专家",
+      "skills": "技能",
+      "connectors": "连接器"
+    },
+    "search": "搜索…",
+    "empty": "没有匹配项",
+    "load": "加载",
+    "unload": "卸载",
+    "loaded": "已加载",
+    "available": "未加载",
+    "enable": "启用",
+    "disable": "停用",
+    "enabled": "已启用",
+    "disabled": "已停用",
+    "refresh": "刷新",
+    "close": "关闭",
+    "expertsHint": "专家=智能体预设，切换后获得对应的引导与工具门禁。",
+    "footprint": "当前预载：{skills} 个技能 / {mcp} 个连接器（进程按需启动）"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "name": "dsh-capability-pack",
+  "version": "1.3.0",
+  "builtAt": "2026-10-24",
+  "compatibility": {
+    "dsh": ">=0.2.1-rc.2",
+    "node": ">=20",
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ]
+  },
+  "purpose": "把技能与 MCP 连接器从“启动即预载”改成“检索后按需加载”，并给启动加一层防崩溃守卫。",
+  "components": [
+    {
+      "id": "host-plugin",
+      "entry": "index.js",
+      "type": "cordis-host-plugin",
+      "provides": {
+        "tools": [
+          "capability_search",
+          "capability_load",
+          "capability_unload",
+          "mcp_servers",
+          "mcp_tools",
+          "mcp_call",
+          "capability_report",
+          "dsh_health"
+        ],
+        "routes": [
+          "/capability-pack/index.json",
+          "/capability-pack/experts",
+          "/capability-pack/action",
+          "/capability-pack/files",
+          "/capability-pack/file"
+        ]
+      }
+    },
+    {
+      "id": "client-plugin",
+      "entry": "client.js",
+      "type": "cordis-client-plugin",
+      "provides": {
+        "slots": [
+          "conversation.composer.dock"
+        ],
+        "panels": [
+          "工作台（首页 / 专家 / 技能 / 连接器 / 定时 / 资料）"
+        ]
+      }
+    },
+    {
+      "id": "mcp-server",
+      "entry": "servers/dsh-fs-mcp.mjs",
+      "type": "mcp-stdio-server",
+      "provides": {
+        "tools": [
+          "fs_list",
+          "fs_read",
+          "fs_write",
+          "fs_stat"
+        ]
+      }
+    },
+    {
+      "id": "cli",
+      "entry": "tools/",
+      "type": "cli",
+      "provides": [
+        "build-index",
+        "doctor",
+        "install",
+        "uninstall",
+        "pack"
+      ]
+    },
+    {
+      "id": "workbuddy-import",
+      "entry": "tools/import-workbuddy.mjs",
+      "type": "importer",
+      "provides": {
+        "data": "data/workbuddy-catalog.json",
+        "source": "~/.workbuddy（专家 manifest + 技能缓存）"
+      }
+    }
+  ],
+  "data": {
+    "stateDir": "~/.dsh/state/capability-pack",
+    "files": [
+      "index.json",
+      "index.tsv",
+      "mcp-servers.json",
+      "boot.json",
+      "installed.json",
+      "workspace.json",
+      "loaded.json"
+    ]
+  },
+  "install": {
+    "command": "node tools/install.mjs --profile <profile>",
+    "effects": [
+      "复制到 <profile>/vendor/dsh-capability-pack 与 <profile>/node_modules/",
+      "在 profile package.json 登记依赖与 dsh.profile.bundles",
+      "重建能力索引",
+      "运行启动体检"
+    ],
+    "requiresRestart": true,
+    "uninstall": "node tools/uninstall.mjs --profile <profile>"
+  },
+  "safety": {
+    "preloadsNothing": true,
+    "lazyMcp": true,
+    "safeModeEnv": "DSH_SAFE_MODE=1",
+    "crashLoopDetection": "连续 2 次启动未完成即写 safe-mode.flag"
+  }
+}

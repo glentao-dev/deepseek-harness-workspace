@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-plugin-screenshot
+      name: dsh-plugin-screenshot
+      config:
+        hotkey: ctrl+alt+a
+        startDaemon: false
+        notify: true
+        captureTimeoutMs: 180000

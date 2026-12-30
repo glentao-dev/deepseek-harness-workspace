@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Capability Center",
+    "description": "Lazy loader for skills and MCP connectors: nothing preloaded, search on demand, plus a boot-safety guard."
+  },
+  "ui": {
+    "open": "Capabilities",
+    "tabs": {
+      "experts": "Experts",
+      "skills": "Skills",
+      "connectors": "Connectors"
+    },
+    "search": "Search…",
+    "empty": "No matches",
+    "load": "Load",
+    "unload": "Unload",
+    "loaded": "Loaded",
+    "available": "Available",
+    "enable": "Enable",
+    "disable": "Disable",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "refresh": "Refresh",
+    "close": "Close",
+    "expertsHint": "Experts are agent presets; switching one changes guidance and tool gating.",
+    "footprint": "Preloaded: {skills} skills / {mcp} connectors (processes start on demand)"
+  }
+}

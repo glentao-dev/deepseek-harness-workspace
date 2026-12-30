@@ -1,0 +1,17 @@
+# 构建产物与本地状态
+dist/
+node_modules/
+
+# 由 tools/import-workbuddy.mjs 在本机生成的 WorkBuddy 目录快照。
+# 里面是第三方市场内容（448 位专家的文案），不入库、不进发布包；
+# 使用者在自己机器上跑一次导入即可生成。
+data/workbuddy-catalog.json
+
+# 打包产物
+*.tgz
+
+# 本地临时
+.scratch/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,66 @@
+{
+  "name": "dsh-capability-pack",
+  "version": "1.3.0",
+  "private": false,
+  "type": "module",
+  "description": "DSH workbench: experts / skills / connectors / schedules / files, with lazy skill & MCP loading and a boot-safety guard.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./server/fs": "./servers/dsh-fs-mcp.mjs"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.mjs",
+    "tools/*.mjs",
+    "servers/*.mjs",
+    "bin/*",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "manifest.json",
+    "data/mcp-servers.example.json",
+    "docs/*.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "workbuddy",
+    "mcp",
+    "skills",
+    "lazy-loading",
+    "cordis"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glentao-dev/dsh-capability-pack.git"
+  },
+  "homepage": "https://github.com/glentao-dev/dsh-capability-pack#readme",
+  "bugs": {
+    "url": "https://github.com/glentao-dev/dsh-capability-pack/issues"
+  },
+  "author": "glentao-dev",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

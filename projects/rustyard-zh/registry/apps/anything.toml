@@ -1,0 +1,28 @@
+name = "Anything"
+repository = "https://github.com/HrshD1eux/anything"
+description = "Fast desktop file search ($MFT/USN, notify), GUI + --du ncdu-JSON disk analyzer, BLAKE3/dHash/audio-tag duplicate finder, trigram content index, ETP/HTTP, and batch rename."
+icon = "https://raw.githubusercontent.com/HrshD1eux/anything/main/docs/assets/icon.png"
+category = "system"
+gui = true
+binaries = ["anything", "anything-service", "anything-cli"]
+keywords = ["file search", "mft", "usn", "disk usage", "ncdu", "duplicate finder", "dhash", "audio tags", "etp", "efu", "batch rename", "blake3"]
+alternatives_to = [
+  "dupeguru",
+  "ncdu",
+  { name = "everything", relation = "partial", notes = "Covers instant $MFT search, multi-tab queries, Explorer context menu, portable mode, ETP/FTP and HTTP servers, file lists, batch rename, plus disk usage and duplicate finding (~345 MB at 6M objects). Missing specialized media/EXIF property columns, and uses a self-issued Windows cert so SmartScreen may warn. Keep Everything if you need deep media metadata columns.", compared_on = "windows", checked = "2026-12-24" },
+]
+
+[install.windows]
+type = "zip"
+asset_pattern = "Anything-*-win64-portable.zip"
+arches = ["x86_64"]
+
+[install.macos]
+type = "dmg"
+asset_pattern = "Anything-*-macos-arm64.dmg"
+arches = ["aarch64"]
+
+[install.linux]
+type = "tar.gz"
+asset_pattern = "anything-*-linux-x86_64.tar.gz"
+arches = ["x86_64"]

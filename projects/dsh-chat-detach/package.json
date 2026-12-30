@@ -1,0 +1,55 @@
+{
+  "name": "dsh-chat-detach",
+  "version": "1.2.0",
+  "type": "module",
+  "description": "DeepSeek Harness plugin: detachable floating chat dialog, batch upload-image download/save, and a 成果总结 handoff ZIP that opens a new chat prefilled to continue the task. UI and instructions in Chinese, English and Russian.",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "floating-chat",
+    "image-selection",
+    "batch-download"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/glentao-dev/dsh-chat-detach.git"
+  },
+  "homepage": "https://github.com/glentao-dev/dsh-chat-detach#readme",
+  "bugs": {
+    "url": "https://github.com/glentao-dev/dsh-chat-detach/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "scripts/validate.mjs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

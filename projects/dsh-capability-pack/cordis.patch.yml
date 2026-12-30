@@ -1,0 +1,19 @@
+# DSH 能力中心（dsh-capability-pack）
+#
+# 安装后本文件由 bundle 机制自动应用（profile package.json 的 dsh.profile.bundles）。
+# 也可以手动把下面的 insert 块并进 profile 的 cordis.patch.yml。
+#
+# 设计约束：
+#   1) 默认零预载：插件只注册轻量工具 + 2 条 HTTP 路由；
+#      技能目录只索引名字/描述，SKILL.md 正文按需读取；
+#      MCP 服务器进程只在 mcp_tools / mcp_call 首次调用时启动，空闲自动回收。
+#   2) 启动不出错：process.env.DSH_SAFE_MODE === '1' 时整行跳过，
+#      保证安全模式下界面一定能起来（由 bin/dsh-safe.cmd 或 doctor 设置）。
+- insert:
+    - id: capability-pack
+      name: dsh-capability-pack
+      disabled: !!js "process.env.DSH_SAFE_MODE === '1'"
+      config:
+        mcpIdleTimeoutMs: 600000
+        maxIndexEntries: 4000
+        enableWebRoutes: true

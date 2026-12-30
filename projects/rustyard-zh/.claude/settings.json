@@ -1,0 +1,17 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "extraKnownMarketplaces": {
+    "rust-anything": {
+      "source": {
+        "source": "github",
+        "repo": "erkamyaman/rust-anything"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "rust-anything@rust-anything": true
+  }
+}

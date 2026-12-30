@@ -1,0 +1,5 @@
+@echo off
+rem Launch DSH local-model GUI (profile: local, port 9611)
+cd /d "%~dp0"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0start-gui.ps1"
+if errorlevel 1 pause

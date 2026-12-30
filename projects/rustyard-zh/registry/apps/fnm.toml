@@ -1,0 +1,25 @@
+name = "fnm"
+repository = "https://github.com/Schniz/fnm"
+category = "development"
+alternatives_to = [{ name = "nvm", relation = "direct", notes = "Reads .nvmrc and .node-version files." }]
+
+[packages]
+winget = "Schniz.fnm"
+scoop = "fnm"
+homebrew = "fnm"
+pacman = "fnm"
+cargo = "fnm"
+
+[install.windows]
+type = "zip"
+asset_pattern = "fnm-windows.zip"
+arches = ["x86_64"]
+
+[install.macos]
+type = "zip"
+asset_pattern = "fnm-macos.zip"
+
+[install.linux]
+type = "zip"
+asset_pattern = "fnm-linux.zip"
+arches = ["x86_64"]

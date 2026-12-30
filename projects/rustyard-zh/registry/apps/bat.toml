@@ -1,0 +1,13 @@
+name = "bat"
+repository = "https://github.com/sharkdp/bat"
+alternatives_to = [{ name = "cat", relation = "direct", notes = "Adds syntax highlighting, line numbers and a pager; prints plain text when piped." }]
+category = "terminal"
+
+[packages]
+winget = "sharkdp.bat"
+scoop = "bat"
+homebrew = "bat"
+apt = "bat"
+dnf = "bat"
+pacman = "bat"
+cargo = "bat"

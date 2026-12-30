@@ -1,0 +1,31 @@
+{
+    "name":  "dsh-plugin-screenshot",
+    "version":  "1.0.0",
+    "private":  true,
+    "type":  "module",
+    "description":  "QQ 风格截图：全局热键框选标注、剪贴板、PNG 落盘，以及模型可调用的 screenshot 工具（Windows / .NET Framework 4.x，无第三方依赖）",
+    "main":  "lib/index.js",
+    "exports":  {
+                    ".":  "./lib/index.js",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "lib/index.js",
+                  "bin/Shot.exe",
+                  "native/*.cs",
+                  "scripts/build-native.ps1",
+                  "README.md"
+              ],
+    "dependencies":  {
+                         "@deepseek-ai/schemastery":  "~3.18.5",
+                         "@deepseek-ai/dsh-tools":  "0.2.1-rc.2",
+                         "@deepseek-ai/dsh-working-directory":  "0.2.1-rc.2",
+                         "@deepseek-ai/dsh-attachment":  "0.2.1-rc.2"
+                     },
+    "license":  "MIT",
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           }
+            }
+}

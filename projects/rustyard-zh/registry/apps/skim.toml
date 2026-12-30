@@ -1,0 +1,12 @@
+name = "skim"
+repository = "https://github.com/skim-rs/skim"
+category = "terminal"
+alternatives_to = ["fzf"]
+binaries = ["sk"]
+
+[packages]
+winget = "skim-rs.skim"
+scoop = "skim"
+homebrew = "sk"
+pacman = "skim"
+cargo = "skim"

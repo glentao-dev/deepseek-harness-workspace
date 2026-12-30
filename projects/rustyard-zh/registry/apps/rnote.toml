@@ -1,0 +1,11 @@
+name = "Rnote"
+repository = "https://github.com/flxzt/rnote"
+category = "productivity"
+alternatives_to = [{ name = "onenote", relation = "partial", notes = "Handwritten notes, sketching and PDF annotation; no cloud sync." }]
+gui = true
+
+[packages]
+winget = "flxzt.rnote"
+homebrew-cask = "rnote"
+flatpak = "com.github.flxzt.rnote"
+pacman = "rnote"

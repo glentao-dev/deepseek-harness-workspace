@@ -1,0 +1,32 @@
+# DeepSeek Harness Workspace (glentao-dev)
+
+本仓库是 `glentao-dev` 名下与 **DeepSeek Harness (DSH)** 相关的统一归档与发布目录（monorepo）。
+**以后所有 DSH 相关插件、组件、安装包、周边项目默认都放入本仓库对应子目录。**
+
+## 目录约定
+- `components/` — 自研 DSH 组件 / 补丁 / 插件
+  - `dsh-ui-patch/` — 桌面 UI 补丁脚本 `patch_dsh_ui.py` + `main_extra.js` + 说明
+  - `sidebar-hide-flatten/` — 侧边栏隐藏按键 +「更多」面板一级化方案
+  - `top-skill-menu/` — 标题栏「截图 / 插件 / 影像 / 技能 / 其他」分类菜单方案
+  - `dsh-plugin-screenshot/` — QQ 风格截图插件（Windows 原生 `Shot.exe`，适配 DSH 0.4.1-alpha.1）
+  - `plugin-compat-report/` — DSH 0.4.1-alpha.1 插件兼容性反馈与更新记录
+- `projects/` — 已上传的 DSH 相关项目合并快照（保留原仓库不动）
+  - `dsh-chat-detach/`
+  - `dsh-cli-connector/`
+  - `dsh-gongcheng-suanliang/`
+  - `dsh-capability-pack/` — 本地 Git 仓库 HEAD 归档（远端已不存在）
+  - `dsh-local-ai/` — 本地 Git 仓库 HEAD 归档（远端已不存在）
+  - `deepseek-harness-deepin/`
+  - `awesome-dsh-plugin/`
+  - `rustyard-zh/` — 支持 DSH 加载的周边项目
+
+## 上游反馈（已提交到 deepseek-ai/deepseek-harness Discussions）
+- #16977 侧边栏隐藏按键 +「更多」面板一级化
+- #16978 标题栏增加 截图 / 插件 / 影像 / 技能 / 其他 分类菜单
+- #16979 QQ 风格截图插件
+- #16980 0.4.1-alpha.1 插件兼容性反馈
+
+## 维护约定
+1. 新的 DSH 组件放入 `components/<组件名>/`，附 README。
+2. 新的 DSH 相关项目/插件放入 `projects/<项目名>/`。
+3. 原独立仓库可继续保留，但以本仓库为默认归档与发布入口。

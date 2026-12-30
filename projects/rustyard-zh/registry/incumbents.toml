@@ -1,0 +1,2356 @@
+# Well-known software that applications in this registry can replace.
+# `commands` are executable names Oxidize looks for on PATH (locally only).
+# `apps` are names in the Start menu, /Applications or a Linux app menu.
+# `os` limits detection where a same-named program is something else.
+
+[[incumbent]]
+id = "vscode"
+name = "VS Code"
+maker = "Microsoft"
+aliases = ["Visual Studio Code", "code"]
+commands = ["code"]
+apps = ["Visual Studio Code"]
+
+[[incumbent]]
+id = "cursor"
+name = "Cursor"
+aliases = ["Cursor AI", "Cursor editor"]
+commands = ["cursor"]
+apps = ["Cursor"]
+
+[[incumbent]]
+id = "vim"
+name = "Vim"
+aliases = ["neovim", "nvim", "vi"]
+commands = ["nvim", "vim"]
+
+[[incumbent]]
+id = "grep"
+name = "grep"
+commands = ["grep"]
+
+[[incumbent]]
+id = "ag"
+name = "The Silver Searcher"
+aliases = ["ag", "silver searcher"]
+commands = ["ag"]
+
+[[incumbent]]
+id = "ack"
+name = "ack"
+commands = ["ack"]
+
+[[incumbent]]
+id = "ls"
+name = "ls"
+commands = ["ls"]
+
+[[incumbent]]
+id = "cat"
+name = "cat"
+commands = ["cat"]
+
+[[incumbent]]
+id = "find"
+name = "find"
+commands = ["find"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "sed"
+name = "sed"
+commands = ["sed"]
+
+[[incumbent]]
+id = "du"
+name = "du"
+commands = ["du"]
+
+[[incumbent]]
+id = "top"
+name = "top / htop"
+aliases = ["top", "htop", "btop"]
+commands = ["htop", "top"]
+
+[[incumbent]]
+id = "ps"
+name = "ps"
+commands = ["ps"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "diff"
+name = "diff"
+commands = ["diff"]
+
+[[incumbent]]
+id = "cloc"
+name = "cloc"
+commands = ["cloc"]
+
+[[incumbent]]
+id = "time"
+name = "time"
+commands = []
+
+[[incumbent]]
+id = "cd"
+name = "cd"
+aliases = ["autojump", "z"]
+commands = ["autojump"]
+
+[[incumbent]]
+id = "man"
+name = "man pages"
+aliases = ["man", "tldr"]
+commands = ["man"]
+
+[[incumbent]]
+id = "curl"
+name = "curl"
+commands = ["curl"]
+
+[[incumbent]]
+id = "httpie"
+name = "HTTPie"
+aliases = ["http"]
+commands = ["http"]
+
+[[incumbent]]
+id = "make"
+name = "make"
+aliases = ["gnu make"]
+commands = ["make"]
+
+[[incumbent]]
+id = "bash"
+name = "Bash"
+commands = ["bash"]
+
+[[incumbent]]
+id = "zsh"
+name = "Zsh"
+commands = ["zsh"]
+
+[[incumbent]]
+id = "powershell"
+name = "PowerShell"
+maker = "Microsoft"
+aliases = ["pwsh"]
+commands = ["pwsh"]
+
+[[incumbent]]
+id = "tmux"
+name = "tmux"
+commands = ["tmux"]
+
+[[incumbent]]
+id = "screen"
+name = "GNU Screen"
+aliases = ["screen"]
+commands = ["screen"]
+
+[[incumbent]]
+id = "git"
+name = "Git"
+commands = ["git"]
+
+[[incumbent]]
+id = "lazygit"
+name = "lazygit"
+commands = ["lazygit"]
+
+[[incumbent]]
+id = "ranger"
+name = "ranger"
+commands = ["ranger"]
+
+[[incumbent]]
+id = "midnight-commander"
+name = "Midnight Commander"
+aliases = ["mc", "GNU Midnight Commander"]
+commands = ["mc"]
+
+[[incumbent]]
+id = "vifm"
+name = "Vifm"
+commands = ["vifm"]
+
+[[incumbent]]
+id = "lf"
+name = "lf"
+commands = ["lf"]
+
+[[incumbent]]
+id = "nnn"
+name = "nnn"
+commands = ["nnn"]
+
+[[incumbent]]
+id = "latex"
+name = "LaTeX"
+aliases = ["tex", "pdflatex", "xelatex"]
+commands = ["pdflatex", "xelatex"]
+
+[[incumbent]]
+id = "pip"
+name = "pip"
+aliases = ["pipx", "pip-tools", "virtualenv"]
+commands = ["pip", "pip3", "pipx"]
+
+[[incumbent]]
+id = "poetry"
+name = "Poetry"
+commands = ["poetry"]
+
+[[incumbent]]
+id = "flake8"
+name = "Flake8"
+aliases = ["pylint"]
+commands = ["flake8", "pylint"]
+
+[[incumbent]]
+id = "black"
+name = "Black"
+aliases = ["isort"]
+commands = ["black"]
+
+[[incumbent]]
+id = "node"
+name = "Node.js"
+aliases = ["nodejs", "node"]
+commands = ["node"]
+
+[[incumbent]]
+id = "elasticsearch"
+name = "Elasticsearch"
+maker = "Elastic"
+aliases = ["elastic", "opensearch", "algolia"]
+commands = ["elasticsearch"]
+
+[[incumbent]]
+id = "terminal"
+name = "Terminal emulator"
+aliases = ["iterm", "iterm2", "windows terminal", "gnome-terminal", "konsole", "kitty"]
+commands = ["gnome-terminal", "konsole"]
+apps = ["iTerm", "iTerm2", "kitty"]
+
+[[incumbent]]
+id = "oh-my-posh"
+name = "Oh My Posh"
+aliases = ["powerlevel10k", "oh my zsh", "prompt"]
+commands = ["oh-my-posh"]
+
+[[incumbent]]
+id = "electron"
+name = "Electron"
+commands = []
+
+[[incumbent]]
+id = "pandas"
+name = "pandas"
+commands = []
+
+[[incumbent]]
+id = "tree"
+name = "tree"
+commands = ["tree"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "ncdu"
+name = "ncdu"
+commands = ["ncdu"]
+
+[[incumbent]]
+id = "tar"
+name = "tar"
+aliases = ["GNU tar"]
+commands = ["tar"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "zip"
+name = "zip / unzip"
+aliases = ["Info-ZIP", "unzip"]
+commands = ["zip", "unzip"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "entr"
+name = "entr"
+commands = ["entr"]
+
+[[incumbent]]
+id = "fdupes"
+name = "fdupes"
+commands = ["fdupes"]
+
+[[incumbent]]
+id = "dupeguru"
+name = "dupeGuru"
+commands = ["dupeguru"]
+apps = ["dupeGuru"]
+
+[[incumbent]]
+id = "eslint"
+name = "ESLint"
+commands = ["eslint"]
+
+[[incumbent]]
+id = "prettier"
+name = "Prettier"
+commands = ["prettier"]
+
+[[incumbent]]
+id = "nvm"
+name = "nvm"
+aliases = ["Node Version Manager", "nvm-windows"]
+commands = ["nvm"]
+
+[[incumbent]]
+id = "conda"
+name = "Conda"
+aliases = ["Anaconda", "Miniconda"]
+commands = ["conda"]
+
+[[incumbent]]
+id = "pyright"
+name = "Pyright"
+commands = ["pyright"]
+
+[[incumbent]]
+id = "mypy"
+name = "mypy"
+commands = ["mypy"]
+
+[[incumbent]]
+id = "direnv"
+name = "direnv"
+commands = ["direnv"]
+
+[[incumbent]]
+id = "teamviewer"
+name = "TeamViewer"
+aliases = ["AnyDesk", "remote desktop"]
+commands = ["teamviewer"]
+apps = ["TeamViewer", "AnyDesk"]
+
+[[incumbent]]
+id = "spotify"
+name = "Spotify"
+commands = ["spotify"]
+apps = ["Spotify"]
+
+[[incumbent]]
+id = "irfanview"
+name = "IrfanView"
+aliases = ["image viewer", "Windows Photos"]
+commands = ["i_view64", "i_view32"]
+apps = ["IrfanView", "IrfanView 64"]
+
+[[incumbent]]
+id = "flameshot"
+name = "Flameshot"
+aliases = ["screenshot"]
+commands = ["flameshot"]
+apps = ["Flameshot"]
+
+[[incumbent]]
+id = "textexpander"
+name = "TextExpander"
+aliases = ["AutoHotkey hotstrings", "text expander"]
+commands = ["textexpander"]
+apps = ["TextExpander"]
+
+[[incumbent]]
+id = "hexchat"
+name = "HexChat"
+aliases = ["IRC client", "irssi"]
+commands = ["hexchat", "irssi"]
+apps = ["HexChat"]
+
+[[incumbent]]
+id = "mutt"
+name = "Mutt"
+aliases = ["NeoMutt", "email client"]
+commands = ["mutt", "neomutt"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "thunderbird"
+name = "Thunderbird"
+aliases = ["Mozilla Thunderbird", "email client"]
+commands = ["thunderbird"]
+apps = ["Thunderbird"]
+
+[[incumbent]]
+id = "element"
+name = "Element"
+aliases = ["Matrix client"]
+commands = ["element-desktop"]
+apps = ["Element"]
+
+[[incumbent]]
+id = "nmap"
+name = "Nmap"
+aliases = ["port scanner"]
+commands = ["nmap"]
+apps = ["Zenmap", "Nmap - Zenmap GUI"]
+
+[[incumbent]]
+id = "traceroute"
+name = "traceroute"
+aliases = ["tracert", "tracepath"]
+commands = ["traceroute", "tracert"]
+
+[[incumbent]]
+id = "mtr"
+name = "mtr"
+aliases = ["My Traceroute", "WinMTR"]
+commands = ["mtr"]
+apps = ["WinMTR"]
+
+[[incumbent]]
+id = "ping"
+name = "ping"
+commands = ["ping"]
+
+[[incumbent]]
+id = "nethogs"
+name = "nethogs"
+commands = ["nethogs"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "iftop"
+name = "iftop"
+commands = ["iftop"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "wireshark"
+name = "Wireshark"
+aliases = ["tshark", "packet capture"]
+commands = ["wireshark", "tshark"]
+apps = ["Wireshark"]
+
+[[incumbent]]
+id = "ngrok"
+name = "ngrok"
+aliases = ["frp", "localtunnel", "tunnel"]
+commands = ["ngrok", "frpc"]
+
+[[incumbent]]
+id = "ab"
+name = "ApacheBench"
+aliases = ["ab", "wrk", "hey", "load testing"]
+commands = ["ab", "wrk", "hey"]
+
+[[incumbent]]
+id = "http-server"
+name = "http-server"
+aliases = ["python -m http.server", "file server"]
+commands = ["http-server"]
+
+[[incumbent]]
+id = "magic-wormhole"
+name = "magic-wormhole"
+aliases = ["wormhole", "file transfer"]
+commands = ["wormhole"]
+
+[[incumbent]]
+id = "netcat"
+name = "netcat"
+aliases = ["nc", "ncat"]
+commands = ["nc", "ncat"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "nano"
+name = "nano"
+aliases = ["GNU nano", "Notepad"]
+commands = ["nano"]
+
+[[incumbent]]
+id = "onenote"
+name = "OneNote"
+maker = "Microsoft"
+aliases = ["Microsoft OneNote"]
+commands = ["onenote"]
+apps = ["OneNote", "Microsoft OneNote"]
+
+[[incumbent]]
+id = "typora"
+name = "Typora"
+aliases = ["markdown editor"]
+commands = ["typora"]
+apps = ["Typora"]
+
+[[incumbent]]
+id = "obs-studio"
+name = "OBS Studio"
+aliases = ["OBS"]
+commands = ["obs"]
+apps = ["OBS Studio", "OBS"]
+
+[[incumbent]]
+id = "nvidia-app"
+name = "NVIDIA App"
+aliases = ["GeForce Experience", "ShadowPlay", "NVIDIA Instant Replay"]
+apps = ["NVIDIA App", "GeForce Experience"]
+
+[[incumbent]]
+id = "medal"
+name = "Medal"
+aliases = ["Medal.tv", "MedalTV"]
+apps = ["Medal"]
+
+[[incumbent]]
+id = "obsidian"
+name = "Obsidian"
+commands = ["obsidian"]
+apps = ["Obsidian"]
+
+[[incumbent]]
+id = "df"
+name = "df"
+commands = ["df"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "watch"
+name = "watch"
+commands = ["watch"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "nvtop"
+name = "nvtop"
+aliases = ["radeontop", "GPU monitor"]
+commands = ["nvtop", "radeontop"]
+
+[[incumbent]]
+id = "lsmod"
+name = "lsmod / modprobe"
+commands = ["lsmod"]
+os = ["linux"]
+
+[[incumbent]]
+id = "logstash"
+name = "Logstash"
+maker = "Elastic"
+commands = ["logstash"]
+
+[[incumbent]]
+id = "fluentd"
+name = "Fluentd"
+aliases = ["Fluent Bit", "td-agent"]
+commands = ["fluentd", "fluent-bit"]
+
+[[incumbent]]
+id = "minio"
+name = "MinIO"
+commands = ["minio"]
+
+[[incumbent]]
+id = "sqlite"
+name = "SQLite"
+aliases = ["sqlite3"]
+commands = ["sqlite3"]
+
+[[incumbent]]
+id = "influxdb"
+name = "InfluxDB"
+commands = ["influxd", "influx"]
+
+[[incumbent]]
+id = "milvus"
+name = "Milvus"
+aliases = ["Pinecone", "vector database"]
+commands = ["milvus"]
+
+[[incumbent]]
+id = "nginx"
+name = "nginx"
+commands = ["nginx"]
+
+[[incumbent]]
+id = "caddy"
+name = "Caddy"
+commands = ["caddy"]
+
+[[incumbent]]
+id = "haproxy"
+name = "HAProxy"
+commands = ["haproxy"]
+
+[[incumbent]]
+id = "jq"
+name = "jq"
+commands = ["jq"]
+
+[[incumbent]]
+id = "csvkit"
+name = "csvkit"
+aliases = ["xsv"]
+commands = ["csvcut", "csvstat"]
+
+[[incumbent]]
+id = "less"
+name = "less"
+commands = ["less"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "hugo"
+name = "Hugo"
+commands = ["hugo"]
+
+[[incumbent]]
+id = "jekyll"
+name = "Jekyll"
+commands = ["jekyll"]
+
+[[incumbent]]
+id = "gitbook"
+name = "GitBook"
+aliases = ["MkDocs", "Sphinx"]
+commands = ["gitbook", "mkdocs", "sphinx-build"]
+
+[[incumbent]]
+id = "semgrep"
+name = "Semgrep"
+commands = ["semgrep"]
+
+[[incumbent]]
+id = "optipng"
+name = "OptiPNG"
+aliases = ["pngcrush"]
+commands = ["optipng", "pngcrush"]
+
+[[incumbent]]
+id = "fzf"
+name = "fzf"
+commands = ["fzf"]
+
+[[incumbent]]
+id = "shell-history"
+name = "Shell history search"
+aliases = ["Ctrl-R", "history", "bash history", "zsh history"]
+
+[[incumbent]]
+id = "pre-commit"
+name = "pre-commit"
+commands = ["pre-commit"]
+
+[[incumbent]]
+id = "nodemon"
+name = "nodemon"
+commands = ["nodemon"]
+
+[[incumbent]]
+id = "asdf"
+name = "asdf"
+aliases = ["asdf-vm", "nvm", "pyenv", "version manager"]
+commands = ["asdf", "pyenv"]
+
+[[incumbent]]
+id = "conventional-changelog"
+name = "conventional-changelog"
+aliases = ["standard-version", "changelog generator"]
+commands = ["conventional-changelog", "standard-version"]
+
+[[incumbent]]
+id = "neofetch"
+name = "neofetch"
+aliases = ["fastfetch"]
+commands = ["neofetch", "fastfetch"]
+
+[[incumbent]]
+id = "postman"
+name = "Postman"
+aliases = ["Insomnia", "Newman", "API client"]
+commands = ["newman"]
+apps = ["Postman", "Insomnia"]
+
+[[incumbent]]
+id = "i3"
+name = "i3"
+aliases = ["sway"]
+commands = ["i3"]
+
+[[incumbent]]
+id = "fancyzones"
+name = "FancyZones"
+maker = "Microsoft"
+aliases = ["PowerToys"]
+apps = ["PowerToys", "PowerToys (Preview)"]
+
+[[incumbent]]
+id = "lazydocker"
+name = "lazydocker"
+commands = ["lazydocker"]
+
+[[incumbent]]
+id = "k9s"
+name = "k9s"
+commands = ["k9s"]
+
+[[incumbent]]
+id = "restic"
+name = "restic"
+aliases = ["borg"]
+commands = ["restic"]
+
+[[incumbent]]
+id = "xxd"
+name = "xxd"
+aliases = ["hexdump", "od"]
+commands = ["xxd", "hexdump"]
+
+[[incumbent]]
+id = "strace"
+name = "strace"
+commands = ["strace"]
+
+[[incumbent]]
+id = "psql"
+name = "psql"
+aliases = ["pgcli"]
+commands = ["psql", "pgcli"]
+
+[[incumbent]]
+id = "postfix"
+name = "Postfix"
+aliases = ["mail server"]
+commands = ["postfix"]
+
+[[incumbent]]
+id = "dovecot"
+name = "Dovecot"
+commands = ["dovecot"]
+
+[[incumbent]]
+id = "zerotier"
+name = "ZeroTier"
+commands = ["zerotier-cli"]
+apps = ["ZeroTier", "ZeroTier One"]
+
+[[incumbent]]
+id = "tailscale"
+name = "Tailscale"
+commands = ["tailscale"]
+apps = ["Tailscale"]
+
+[[incumbent]]
+id = "qbittorrent"
+name = "qBittorrent"
+aliases = ["uTorrent", "Transmission"]
+commands = ["qbittorrent", "transmission-cli"]
+apps = ["qBittorrent", "uTorrent", "Transmission", "Transmission Qt Client"]
+
+[[incumbent]]
+id = "cmus"
+name = "cmus"
+commands = ["cmus"]
+
+[[incumbent]]
+id = "script"
+name = "script"
+aliases = ["terminal recorder"]
+
+[[incumbent]]
+id = "cheat"
+name = "cheat"
+commands = ["cheat"]
+
+[[incumbent]]
+id = "age"
+name = "age"
+commands = ["age"]
+
+[[incumbent]]
+id = "etcher"
+name = "balenaEtcher"
+aliases = ["Rufus", "Etcher"]
+commands = ["balena-etcher"]
+apps = ["balenaEtcher", "Rufus"]
+
+[[incumbent]]
+id = "codespell"
+name = "codespell"
+commands = ["codespell"]
+
+[[incumbent]]
+id = "linkchecker"
+name = "LinkChecker"
+aliases = ["broken link checker"]
+commands = ["linkchecker"]
+apps = ["LinkChecker"]
+
+[[incumbent]]
+id = "powerpoint"
+name = "PowerPoint"
+maker = "Microsoft"
+aliases = ["Keynote"]
+apps = ["PowerPoint", "Microsoft PowerPoint", "Keynote"]
+
+[[incumbent]]
+id = "photoshop"
+name = "Adobe Photoshop"
+maker = "Adobe"
+aliases = ["Photoshop"]
+apps = ["Adobe Photoshop", "Adobe Photoshop 2024", "Adobe Photoshop 2025", "Adobe Photoshop 2026", "Adobe Photoshop 2027"]
+
+[[incumbent]]
+id = "illustrator"
+name = "Adobe Illustrator"
+maker = "Adobe"
+aliases = ["Illustrator"]
+apps = ["Adobe Illustrator", "Adobe Illustrator 2024", "Adobe Illustrator 2025", "Adobe Illustrator 2026", "Adobe Illustrator 2027"]
+
+[[incumbent]]
+id = "indesign"
+name = "Adobe InDesign"
+maker = "Adobe"
+aliases = ["InDesign"]
+apps = ["Adobe InDesign", "Adobe InDesign 2024", "Adobe InDesign 2025", "Adobe InDesign 2026", "Adobe InDesign 2027"]
+
+[[incumbent]]
+id = "premiere-pro"
+name = "Adobe Premiere Pro"
+maker = "Adobe"
+aliases = ["Premiere Pro", "Premiere"]
+apps = ["Adobe Premiere Pro", "Adobe Premiere Pro 2024", "Adobe Premiere Pro 2025", "Adobe Premiere Pro 2026", "Adobe Premiere Pro 2027"]
+
+[[incumbent]]
+id = "after-effects"
+name = "Adobe After Effects"
+maker = "Adobe"
+aliases = ["After Effects"]
+apps = ["Adobe After Effects", "Adobe After Effects 2024", "Adobe After Effects 2025", "Adobe After Effects 2026", "Adobe After Effects 2027"]
+
+[[incumbent]]
+id = "adobe-animate"
+name = "Adobe Animate"
+maker = "Adobe"
+aliases = ["Animate", "Flash Professional"]
+apps = ["Adobe Animate", "Adobe Animate 2024", "Adobe Animate 2025", "Adobe Animate 2026", "Adobe Animate 2027"]
+
+[[incumbent]]
+id = "lightroom"
+name = "Adobe Lightroom"
+maker = "Adobe"
+aliases = ["Lightroom", "Lightroom Classic"]
+apps = ["Adobe Lightroom", "Adobe Lightroom Classic"]
+
+[[incumbent]]
+id = "acrobat"
+name = "Adobe Acrobat"
+maker = "Adobe"
+aliases = ["Acrobat", "Acrobat Reader", "Adobe Reader"]
+apps = ["Adobe Acrobat", "Adobe Acrobat DC", "Adobe Acrobat Reader", "Adobe Acrobat Reader DC"]
+
+[[incumbent]]
+id = "substance-designer"
+name = "Adobe Substance 3D Designer"
+maker = "Adobe"
+aliases = ["Substance Designer"]
+apps = ["Adobe Substance 3D Designer"]
+
+[[incumbent]]
+id = "substance-painter"
+name = "Adobe Substance 3D Painter"
+maker = "Adobe"
+aliases = ["Substance Painter"]
+apps = ["Adobe Substance 3D Painter"]
+
+[[incumbent]]
+id = "figma"
+name = "Figma"
+apps = ["Figma"]
+
+[[incumbent]]
+id = "sweet-home-3d"
+name = "Sweet Home 3D"
+aliases = ["SweetHome3D", "SH3D"]
+commands = ["sweethome3d"]
+apps = ["Sweet Home 3D"]
+
+[[incumbent]]
+id = "planner-5d"
+name = "Planner 5D"
+aliases = ["Planner5D"]
+apps = ["Planner 5D", "Planner 5D: AI Home Design"]
+
+[[incumbent]]
+id = "homestyler"
+name = "Homestyler"
+commands = []
+
+[[incumbent]]
+id = "capcut"
+name = "CapCut"
+maker = "ByteDance"
+apps = ["CapCut"]
+
+[[incumbent]]
+id = "microsoft-word"
+name = "Microsoft Word"
+maker = "Microsoft"
+aliases = ["Word", "Pages"]
+apps = ["Microsoft Word", "Word"]
+
+[[incumbent]]
+id = "excel"
+name = "Microsoft Excel"
+maker = "Microsoft"
+aliases = ["Excel", "Numbers"]
+apps = ["Microsoft Excel", "Excel"]
+
+[[incumbent]]
+id = "autocad"
+name = "AutoCAD"
+maker = "Autodesk"
+aliases = ["AutoCAD LT", "DWG"]
+apps = ["AutoCAD", "AutoCAD 2024", "AutoCAD 2025", "AutoCAD 2026", "AutoCAD 2027", "AutoCAD LT 2025", "AutoCAD LT 2026", "AutoCAD LT 2027"]
+
+[[incumbent]]
+id = "fusion-360"
+name = "Fusion 360"
+maker = "Autodesk"
+aliases = ["Autodesk Fusion", "Autodesk Fusion 360", "F3D"]
+apps = ["Autodesk Fusion", "Autodesk Fusion 360", "Fusion 360"]
+
+[[incumbent]]
+id = "daw"
+name = "Digital audio workstation"
+aliases = ["DAW", "Ableton Live", "Logic Pro", "Pro Tools", "FL Studio", "Cubase", "Reaper", "Bitwig"]
+apps = ["Ableton Live 12 Suite", "Ableton Live 12 Standard", "Logic Pro", "Pro Tools", "FL Studio 2025", "Cubase 14", "REAPER", "Bitwig Studio"]
+
+[[incumbent]]
+id = "ccache"
+name = "ccache"
+commands = ["ccache"]
+
+[[incumbent]]
+id = "tig"
+name = "tig"
+commands = ["tig"]
+
+[[incumbent]]
+id = "magit"
+name = "Magit"
+
+[[incumbent]]
+id = "quick-share"
+name = "Quick Share"
+maker = "Google"
+aliases = ["Nearby Share"]
+apps = ["Quick Share", "Quick Share from Google"]
+
+[[incumbent]]
+id = "warp-stabilizer"
+name = "Warp Stabilizer"
+maker = "Adobe"
+aliases = ["ReelSteady"]
+
+[[incumbent]]
+id = "flash-player"
+name = "Adobe Flash Player"
+maker = "Adobe"
+aliases = ["Flash"]
+
+[[incumbent]]
+id = "lsusb"
+name = "lsusb"
+commands = ["lsusb"]
+
+[[incumbent]]
+id = "apache"
+name = "Apache HTTP Server"
+aliases = ["httpd"]
+commands = ["httpd", "apache2"]
+
+[[incumbent]]
+id = "rm"
+name = "rm"
+
+[[incumbent]]
+id = "cp"
+name = "cp"
+
+[[incumbent]]
+id = "cut"
+name = "cut"
+
+[[incumbent]]
+id = "visidata"
+name = "VisiData"
+commands = ["vd"]
+
+[[incumbent]]
+id = "pdfgrep"
+name = "pdfgrep"
+commands = ["pdfgrep"]
+
+[[incumbent]]
+id = "singlefile"
+name = "SingleFile"
+
+[[incumbent]]
+id = "dircolors"
+name = "dircolors"
+
+[[incumbent]]
+id = "systemctl"
+name = "systemctl"
+
+[[incumbent]]
+id = "task-manager"
+name = "Windows Task Manager"
+maker = "Microsoft"
+aliases = ["task manager", "taskmgr", "windows task manager"]
+commands = ["taskmgr"]
+os = ["windows"]
+
+[[incumbent]]
+id = "windows-clipboard"
+name = "Windows Clipboard History"
+maker = "Microsoft"
+aliases = ["Windows Clipboard", "Win+V", "TextInputHost"]
+os = ["windows"]
+
+[[incumbent]]
+id = "ditto"
+name = "Ditto"
+aliases = ["Ditto Clipboard Manager"]
+apps = ["Ditto"]
+os = ["windows"]
+
+[[incumbent]]
+id = "copyq"
+name = "CopyQ"
+commands = ["copyq"]
+apps = ["CopyQ"]
+
+[[incumbent]]
+id = "homebrew"
+name = "Homebrew"
+aliases = ["brew"]
+commands = ["brew"]
+os = ["macos", "linux"]
+
+[[incumbent]]
+id = "chrome"
+name = "Chrome"
+maker = "Google"
+aliases = ["Google Chrome", "Chromium", "Firefox", "Microsoft Edge", "Safari", "Brave", "web browser", "browser"]
+commands = ["google-chrome", "chromium"]
+apps = ["Google Chrome", "Chromium"]
+
+[[incumbent]]
+id = "flutter"
+name = "Flutter"
+maker = "Google"
+commands = ["flutter"]
+
+[[incumbent]]
+id = "microsoft-store"
+name = "Microsoft Store"
+maker = "Microsoft"
+aliases = ["Windows Store", "msstore"]
+apps = ["Microsoft Store"]
+os = ["windows"]
+
+[[incumbent]]
+id = "unigetui"
+name = "UniGetUI"
+aliases = ["WingetUI"]
+apps = ["UniGetUI", "WingetUI"]
+os = ["windows"]
+
+[[incumbent]]
+id = "winget"
+name = "winget"
+maker = "Microsoft"
+aliases = ["Windows Package Manager", "WinGet CLI"]
+commands = ["winget"]
+os = ["windows"]
+
+[[incumbent]]
+id = "pm2"
+name = "PM2"
+aliases = ["pm2 process manager"]
+commands = ["pm2"]
+
+[[incumbent]]
+id = "claude-code"
+name = "Claude Code"
+maker = "Anthropic"
+aliases = ["claude", "Anthropic Claude Code", "AI coding agent", "coding agent"]
+commands = ["claude"]
+
+[[incumbent]]
+id = "codex-cli"
+name = "Codex CLI"
+maker = "OpenAI"
+aliases = ["codex", "OpenAI Codex", "OpenAI Codex CLI"]
+commands = ["codex"]
+
+[[incumbent]]
+id = "gitleaks"
+name = "Gitleaks"
+commands = ["gitleaks"]
+
+[[incumbent]]
+id = "wispr-flow"
+name = "Wispr Flow"
+apps = ["Wispr Flow"]
+
+[[incumbent]]
+id = "intellij-idea"
+name = "IntelliJ IDEA Ultimate"
+maker = "JetBrains"
+aliases = ["IntelliJ IDEA", "IntelliJ IDEA with Ultimate"]
+apps = ["IntelliJ IDEA", "IntelliJ IDEA Ultimate"]
+
+[[incumbent]]
+id = "serviio"
+name = "Serviio"
+aliases = ["Serviio Media Server"]
+commands = ["serviio"]
+apps = ["Serviio", "Serviio Console"]
+
+[[incumbent]]
+id = "plex"
+name = "Plex Media Server"
+aliases = ["Plex", "PMS"]
+apps = ["Plex Media Server"]
+
+[[incumbent]]
+id = "jellyfin"
+name = "Jellyfin"
+aliases = ["Jellyfin Server"]
+commands = ["jellyfin"]
+apps = ["Jellyfin", "Jellyfin Server"]
+
+[[incumbent]]
+id = "emby"
+name = "Emby Server"
+aliases = ["Emby"]
+apps = ["EmbyServer", "Emby Server"]
+
+[[incumbent]]
+id = "mremoteng"
+name = "mRemoteNG"
+aliases = ["mRemote", "remote connections manager"]
+commands = ["mremoteng"]
+apps = ["mRemoteNG"]
+
+[[incumbent]]
+id = "pingnoo"
+name = "Pingnoo"
+aliases = ["pingnoo"]
+commands = ["pingnoo"]
+apps = ["Pingnoo"]
+
+[[incumbent]]
+id = "smartgit"
+name = "SmartGit"
+commands = ["smartgit"]
+apps = ["SmartGit"]
+
+[[incumbent]]
+id = "taskbar"
+name = "Built-in taskbar"
+maker = "Microsoft"
+aliases = ["system taskbar"]
+os = ["windows"]
+
+[[incumbent]]
+id = "musicbee"
+name = "MusicBee"
+apps = ["MusicBee"]
+os = ["windows"]
+
+[[incumbent]]
+id = "foobar2000"
+name = "foobar2000"
+apps = ["foobar2000"]
+
+[[incumbent]]
+id = "rhythmbox"
+name = "Rhythmbox"
+commands = ["rhythmbox"]
+apps = ["Rhythmbox"]
+os = ["linux"]
+
+[[incumbent]]
+id = "mediamonkey"
+name = "MediaMonkey"
+maker = "Ventis Media"
+aliases = ["Media Monkey"]
+apps = ["MediaMonkey"]
+os = ["windows"]
+
+[[incumbent]]
+id = "windows-media-player"
+name = "Windows Media Player"
+maker = "Microsoft"
+aliases = ["WMP", "Windows Media Player Legacy"]
+apps = ["Windows Media Player", "Windows Media Player Legacy"]
+os = ["windows"]
+
+[[incumbent]]
+id = "mcp-server-memory"
+name = "MCP Memory Server"
+aliases = ["@modelcontextprotocol/server-memory", "Knowledge Graph Memory Server"]
+commands = ["mcp-server-memory"]
+
+[[incumbent]]
+id = "skydive"
+name = "OpenAI Skydive"
+maker = "OpenAI"
+aliases = ["Skydive", "computer use agent"]
+
+[[incumbent]]
+id = "file-explorer"
+name = "File Explorer"
+maker = "Microsoft"
+aliases = ["Windows Explorer", "explorer.exe"]
+os = ["windows"]
+
+[[incumbent]]
+id = "finder"
+name = "Finder"
+maker = "Apple"
+aliases = ["macOS Finder"]
+os = ["macos"]
+
+[[incumbent]]
+id = "apple-music"
+name = "Apple Music"
+maker = "Apple"
+aliases = ["iTunes", "Apple Music app"]
+apps = ["Music", "Apple Music", "iTunes"]
+
+[[incumbent]]
+id = "cider"
+name = "Cider"
+aliases = ["Cider Apple Music"]
+commands = ["cider"]
+apps = ["Cider"]
+
+[[incumbent]]
+id = "taiga"
+name = "Taiga"
+os = ["windows"]
+commands = ["taiga"]
+apps = ["Taiga"]
+
+[[incumbent]]
+id = "twinkle-tray"
+name = "Twinkle Tray"
+os = ["windows"]
+apps = ["Twinkle Tray"]
+
+[[incumbent]]
+id = "idm"
+name = "Internet Download Manager"
+aliases = ["IDM"]
+commands = ["idman"]
+apps = ["Internet Download Manager"]
+
+[[incumbent]]
+id = "instagram"
+name = "Instagram"
+maker = "Meta"
+aliases = ["instagram.com"]
+apps = ["Instagram"]
+
+[[incumbent]]
+id = "docker-desktop"
+name = "Docker Desktop"
+aliases = ["Docker"]
+apps = ["Docker Desktop", "Docker"]
+
+[[incumbent]]
+id = "youtube-music"
+name = "YouTube Music"
+maker = "Google"
+aliases = ["YT Music", "YTM"]
+apps = ["YouTube Music"]
+
+[[incumbent]]
+id = "discord"
+name = "Discord"
+apps = ["Discord"]
+
+[[incumbent]]
+id = "microsoft-teams"
+name = "Microsoft Teams"
+maker = "Microsoft"
+aliases = ["Teams", "MS Teams"]
+apps = ["Microsoft Teams", "Microsoft Teams (work or school)", "Microsoft Teams classic"]
+
+[[incumbent]]
+id = "whatsapp"
+name = "WhatsApp"
+maker = "Meta"
+aliases = ["WhatsApp Web", "WhatsApp Desktop"]
+apps = ["WhatsApp"]
+
+[[incumbent]]
+id = "dbeaver"
+name = "DBeaver"
+aliases = ["DBeaver Community", "database client"]
+commands = ["dbeaver"]
+apps = ["DBeaver", "DBeaverEE"]
+
+[[incumbent]]
+id = "tableplus"
+name = "TablePlus"
+apps = ["TablePlus"]
+
+[[incumbent]]
+id = "datagrip"
+name = "DataGrip"
+maker = "JetBrains"
+commands = ["datagrip"]
+apps = ["DataGrip"]
+
+[[incumbent]]
+id = "stremio"
+name = "Stremio"
+commands = ["stremio"]
+apps = ["Stremio"]
+
+[[incumbent]]
+id = "kodi"
+name = "Kodi"
+aliases = ["XBMC"]
+commands = ["kodi"]
+apps = ["Kodi"]
+
+[[incumbent]]
+id = "laravel-herd"
+name = "Laravel Herd"
+aliases = ["Herd"]
+commands = ["herd"]
+apps = ["Herd", "Laravel Herd"]
+
+[[incumbent]]
+id = "laragon"
+name = "Laragon"
+commands = ["laragon"]
+apps = ["Laragon"]
+os = ["windows"]
+
+[[incumbent]]
+id = "startallback"
+name = "StartAllBack"
+os = ["windows"]
+
+[[incumbent]]
+id = "appgroup"
+name = "AppGroup"
+maker = "IanDiv"
+os = ["windows"]
+apps = ["AppGroup"]
+
+[[incumbent]]
+id = "start11"
+name = "Start11"
+aliases = ["Stardock Start11"]
+apps = ["Start11"]
+os = ["windows"]
+
+[[incumbent]]
+id = "fastapi"
+name = "FastAPI"
+commands = ["fastapi"]
+
+[[incumbent]]
+id = "postgresql"
+name = "PostgreSQL"
+aliases = ["Postgres"]
+commands = ["postgres", "psql"]
+
+[[incumbent]]
+id = "gobuster"
+name = "Gobuster"
+commands = ["gobuster"]
+
+[[incumbent]]
+id = "pgbouncer"
+name = "PgBouncer"
+commands = ["pgbouncer"]
+
+[[incumbent]]
+id = "openocd"
+name = "OpenOCD"
+commands = ["openocd"]
+
+[[incumbent]]
+id = "mitmproxy"
+name = "mitmproxy"
+commands = ["mitmproxy", "mitmweb", "mitmdump"]
+
+[[incumbent]]
+id = "http-toolkit"
+name = "HTTP Toolkit"
+aliases = ["httptoolkit"]
+commands = ["httptoolkit"]
+apps = ["HTTP Toolkit"]
+
+[[incumbent]]
+id = "yabai"
+name = "yabai"
+commands = ["yabai"]
+os = ["macos"]
+
+[[incumbent]]
+id = "thefuck"
+name = "thefuck"
+commands = ["thefuck"]
+
+[[incumbent]]
+id = "shadowsocks-libev"
+name = "shadowsocks-libev"
+commands = ["ss-local", "ss-server"]
+
+[[incumbent]]
+id = "karabiner-elements"
+name = "Karabiner-Elements"
+apps = ["Karabiner-Elements"]
+os = ["macos"]
+
+[[incumbent]]
+id = "synergy"
+name = "Synergy"
+apps = ["Synergy"]
+
+[[incumbent]]
+id = "windirstat"
+name = "WinDirStat"
+apps = ["WinDirStat"]
+os = ["windows"]
+
+[[incumbent]]
+id = "daisydisk"
+name = "DaisyDisk"
+apps = ["DaisyDisk"]
+os = ["macos"]
+
+[[incumbent]]
+id = "gradle"
+name = "Gradle"
+aliases = ["gradlew", "Gradle Build Tool"]
+commands = ["gradle"]
+
+[[incumbent]]
+id = "heroic"
+name = "Heroic Games Launcher"
+aliases = ["Heroic"]
+commands = ["heroic"]
+apps = ["Heroic Games Launcher", "Heroic"]
+
+[[incumbent]]
+id = "lutris"
+name = "Lutris"
+commands = ["lutris"]
+apps = ["Lutris"]
+os = ["linux"]
+
+[[incumbent]]
+id = "playnite"
+name = "Playnite"
+apps = ["Playnite"]
+os = ["windows"]
+
+[[incumbent]]
+id = "aria2"
+name = "aria2"
+commands = ["aria2c"]
+
+[[incumbent]]
+id = "axel"
+name = "Axel"
+commands = ["axel"]
+
+[[incumbent]]
+id = "kick"
+name = "Kick"
+
+[[incumbent]]
+id = "vlc"
+name = "VLC media player"
+maker = "VideoLAN"
+aliases = ["VLC"]
+commands = ["vlc"]
+apps = ["VLC"]
+
+[[incumbent]]
+id = "raycast"
+name = "Raycast"
+apps = ["Raycast"]
+os = ["macos"]
+
+[[incumbent]]
+id = "alfred"
+name = "Alfred"
+maker = "Running with Crayons"
+apps = ["Alfred 5", "Alfred 4", "Alfred"]
+os = ["macos"]
+
+[[incumbent]]
+id = "readelf"
+name = "readelf"
+aliases = ["GNU readelf"]
+commands = ["readelf"]
+
+[[incumbent]]
+id = "cargo-test"
+name = "cargo test"
+
+[[incumbent]]
+id = "hardhat"
+name = "Hardhat"
+maker = "Nomic Foundation"
+commands = ["hardhat"]
+
+[[incumbent]]
+id = "grammarly"
+name = "Grammarly"
+apps = ["Grammarly Desktop", "Grammarly"]
+
+[[incumbent]]
+id = "languagetool"
+name = "LanguageTool"
+commands = ["languagetool"]
+apps = ["LanguageTool"]
+
+[[incumbent]]
+id = "chatgpt"
+name = "ChatGPT"
+maker = "OpenAI"
+apps = ["ChatGPT"]
+
+[[incumbent]]
+id = "openldap"
+name = "OpenLDAP"
+aliases = ["slapd"]
+commands = ["slapd"]
+
+[[incumbent]]
+id = "otter-ai"
+name = "Otter.ai"
+aliases = ["Otter"]
+
+[[incumbent]]
+id = "telepresence"
+name = "Telepresence"
+maker = "Ambassador Labs"
+commands = ["telepresence"]
+
+[[incumbent]]
+id = "gnu-ld"
+name = "GNU ld"
+aliases = ["ld.bfd", "GNU linker"]
+commands = ["ld.bfd"]
+os = ["linux"]
+
+[[incumbent]]
+id = "4k-video-downloader"
+name = "4K Video Downloader"
+aliases = ["4K Video Downloader+"]
+apps = ["4K Video Downloader", "4K Video Downloader+"]
+
+[[incumbent]]
+id = "stream-deck"
+name = "Stream Deck"
+maker = "Elgato"
+aliases = ["Elgato Stream Deck"]
+apps = ["Elgato Stream Deck", "Stream Deck"]
+
+[[incumbent]]
+id = "nextcloud"
+name = "Nextcloud"
+aliases = ["Nextcloud Server"]
+
+[[incumbent]]
+id = "flink"
+name = "Apache Flink"
+aliases = ["Flink"]
+commands = ["flink"]
+
+[[incumbent]]
+id = "rabbitmq"
+name = "RabbitMQ"
+maker = "Broadcom"
+commands = ["rabbitmq-server"]
+
+[[incumbent]]
+id = "kafka"
+name = "Apache Kafka"
+aliases = ["Kafka"]
+commands = ["kafka-server-start", "kafka-server-start.sh"]
+
+[[incumbent]]
+id = "winscp"
+name = "WinSCP"
+apps = ["WinSCP"]
+os = ["windows"]
+
+[[incumbent]]
+id = "filezilla"
+name = "FileZilla"
+commands = ["filezilla"]
+apps = ["FileZilla"]
+
+[[incumbent]]
+id = "firebase"
+name = "Firebase"
+maker = "Google"
+commands = ["firebase"]
+
+[[incumbent]]
+id = "nx"
+name = "Nx"
+maker = "Nrwl"
+commands = ["nx"]
+
+[[incumbent]]
+id = "synapse"
+name = "Synapse"
+maker = "Element"
+aliases = ["Matrix Synapse"]
+
+[[incumbent]]
+id = "coreutils"
+name = "GNU coreutils"
+aliases = ["coreutils"]
+
+[[incumbent]]
+id = "pup"
+name = "pup"
+commands = ["pup"]
+
+[[incumbent]]
+id = "talend-open-studio"
+name = "Talend Open Studio"
+maker = "Qlik"
+aliases = ["Talend Open Studio for Data Integration", "TOS DI"]
+commands = ["TOS_DI-linux-gtk-x86_64", "TOS_DI-win-x86_64"]
+apps = ["Talend Open Studio for Data Integration"]
+
+[[incumbent]]
+id = "cargo-watch"
+name = "cargo-watch"
+aliases = ["cargo watch"]
+commands = ["cargo-watch"]
+
+[[incumbent]]
+id = "cargo-install"
+name = "cargo install"
+aliases = ["cargo install"]
+commands = ["cargo"]
+
+[[incumbent]]
+id = "cargo-audit"
+name = "cargo-audit"
+maker = "RustSec"
+aliases = ["cargo audit"]
+commands = ["cargo-audit"]
+
+[[incumbent]]
+id = "goreleaser"
+name = "GoReleaser"
+commands = ["goreleaser"]
+
+[[incumbent]]
+id = "pmd"
+name = "PMD"
+aliases = ["PMD CPD", "CPD"]
+commands = ["pmd"]
+
+[[incumbent]]
+id = "npkill"
+name = "npkill"
+commands = ["npkill"]
+
+[[incumbent]]
+id = "regexgen"
+name = "regexgen"
+commands = ["regexgen"]
+
+[[incumbent]]
+id = "perf"
+name = "perf"
+aliases = ["Linux perf", "perf_events", "perf record"]
+commands = ["perf"]
+os = ["linux"]
+
+[[incumbent]]
+id = "babel"
+name = "Babel"
+aliases = ["Babel.js", "babeljs", "@babel/cli"]
+commands = ["babel"]
+
+[[incumbent]]
+id = "firecrawl"
+name = "Firecrawl"
+aliases = ["firecrawl-cli"]
+commands = ["firecrawl"]
+
+[[incumbent]]
+id = "hadolint"
+name = "Hadolint"
+commands = ["hadolint"]
+
+[[incumbent]]
+id = "markitdown"
+name = "MarkItDown"
+maker = "Microsoft"
+commands = ["markitdown"]
+
+[[incumbent]]
+id = "markdownlint"
+name = "markdownlint"
+aliases = ["markdownlint-cli", "markdownlint-cli2"]
+commands = ["markdownlint", "markdownlint-cli2"]
+
+[[incumbent]]
+id = "trufflehog"
+name = "TruffleHog"
+maker = "Truffle Security"
+commands = ["trufflehog"]
+
+[[incumbent]]
+id = "screaming-frog-seo-spider"
+name = "Screaming Frog SEO Spider"
+aliases = ["Screaming Frog"]
+commands = ["screamingfrogseospider"]
+apps = ["Screaming Frog SEO Spider"]
+
+[[incumbent]]
+id = "release-please"
+name = "release-please"
+maker = "Google"
+commands = ["release-please"]
+
+[[incumbent]]
+id = "mathematica"
+name = "Mathematica"
+maker = "Wolfram Research"
+aliases = ["Wolfram Mathematica"]
+commands = ["mathematica"]
+apps = ["Mathematica", "Wolfram Mathematica"]
+
+[[incumbent]]
+id = "ncmpcpp"
+name = "ncmpcpp"
+aliases = ["NCurses Music Player Client"]
+commands = ["ncmpcpp"]
+
+[[incumbent]]
+id = "todo-txt-cli"
+name = "todo.txt-cli"
+aliases = ["todo.sh", "todotxt-cli"]
+commands = ["todo.sh", "todo-txt"]
+
+[[incumbent]]
+id = "curseforge"
+name = "CurseForge"
+maker = "Overwolf"
+aliases = ["CurseForge app"]
+apps = ["CurseForge"]
+
+[[incumbent]]
+id = "multilogin"
+name = "Multilogin"
+aliases = ["Multilogin X"]
+apps = ["Multilogin", "Multilogin X"]
+
+[[incumbent]]
+id = "gologin"
+name = "GoLogin"
+apps = ["GoLogin"]
+
+[[incumbent]]
+id = "adspower"
+name = "AdsPower"
+aliases = ["AdsPower Global"]
+apps = ["AdsPower", "AdsPower Global"]
+
+[[incumbent]]
+id = "potrace"
+name = "Potrace"
+commands = ["potrace"]
+
+[[incumbent]]
+id = "macwhisper"
+name = "MacWhisper"
+maker = "Good Snooze"
+apps = ["MacWhisper"]
+os = ["macos"]
+
+[[incumbent]]
+id = "quicken"
+name = "Quicken"
+aliases = ["Quicken Classic"]
+apps = ["Quicken"]
+os = ["windows", "macos"]
+
+[[incumbent]]
+id = "portfolio-performance"
+name = "Portfolio Performance"
+aliases = ["PortfolioPerformance"]
+commands = ["PortfolioPerformance"]
+apps = ["PortfolioPerformance", "Portfolio Performance"]
+
+[[incumbent]]
+id = "pocket-casts"
+name = "Pocket Casts"
+maker = "Automattic"
+apps = ["Pocket Casts"]
+
+[[incumbent]]
+id = "apple-podcasts"
+name = "Apple Podcasts"
+maker = "Apple"
+aliases = ["Podcasts"]
+apps = ["Podcasts"]
+os = ["macos"]
+
+[[incumbent]]
+id = "marked"
+name = "Marked 2"
+maker = "Brett Terpstra"
+aliases = ["Marked"]
+apps = ["Marked 2"]
+os = ["macos"]
+
+[[incumbent]]
+id = "quicklook"
+name = "QuickLook"
+aliases = ["QL-Win", "QuickLook for Windows"]
+apps = ["QuickLook"]
+os = ["windows"]
+
+[[incumbent]]
+id = "icloud-for-windows"
+name = "iCloud for Windows"
+maker = "Apple"
+aliases = ["iCloud"]
+apps = ["iCloud"]
+os = ["windows"]
+
+[[incumbent]]
+id = "live-captions"
+name = "Live Captions"
+maker = "Microsoft"
+aliases = ["Windows Live Captions", "LiveCaptions"]
+os = ["windows"]
+
+[[incumbent]]
+id = "neo4j"
+name = "Neo4j"
+aliases = ["Neo4j Desktop", "cypher-shell"]
+commands = ["neo4j", "cypher-shell"]
+apps = ["Neo4j Desktop"]
+
+[[incumbent]]
+id = "jena-fuseki"
+name = "Apache Jena Fuseki"
+aliases = ["Fuseki", "Jena Fuseki", "Apache Jena"]
+commands = ["fuseki-server"]
+
+[[incumbent]]
+id = "reddit"
+name = "Reddit"
+aliases = ["reddit.com"]
+apps = ["Reddit"]
+
+[[incumbent]]
+id = "mediamtx"
+name = "MediaMTX"
+aliases = ["rtsp-simple-server"]
+commands = ["mediamtx", "rtsp-simple-server"]
+
+[[incumbent]]
+id = "openclaw"
+name = "OpenClaw"
+commands = ["openclaw"]
+
+[[incumbent]]
+id = "redis"
+name = "Redis"
+aliases = ["Redis Stack", "Redis Open Source"]
+commands = ["redis-server"]
+
+[[incumbent]]
+id = "valkey"
+name = "Valkey"
+maker = "Linux Foundation"
+commands = ["valkey-server"]
+
+[[incumbent]]
+id = "coolify"
+name = "Coolify"
+maker = "coolLabs"
+commands = ["coolify"]
+
+[[incumbent]]
+id = "vercel"
+name = "Vercel"
+aliases = ["Vercel CLI"]
+commands = ["vercel"]
+
+[[incumbent]]
+id = "xray"
+name = "Xray"
+maker = "Project X"
+aliases = ["Xray-core"]
+commands = ["xray"]
+
+[[incumbent]]
+id = "sing-box"
+name = "sing-box"
+maker = "SagerNet"
+commands = ["sing-box"]
+
+[[incumbent]]
+id = "litellm"
+name = "LiteLLM"
+maker = "BerriAI"
+aliases = ["LiteLLM Proxy"]
+commands = ["litellm"]
+
+[[incumbent]]
+id = "mosquitto"
+name = "Mosquitto"
+maker = "Eclipse Foundation"
+aliases = ["Eclipse Mosquitto"]
+commands = ["mosquitto"]
+
+[[incumbent]]
+id = "emqx"
+name = "EMQX"
+maker = "EMQ Technologies"
+commands = ["emqx"]
+
+[[incumbent]]
+id = "telegram"
+name = "Telegram"
+aliases = ["Telegram Desktop"]
+commands = ["telegram-desktop"]
+apps = ["Telegram", "Telegram Desktop"]
+
+[[incumbent]]
+id = "pywal"
+name = "pywal"
+aliases = ["wal", "pywal16"]
+commands = ["wal"]
+
+[[incumbent]]
+id = "runc"
+name = "runc"
+maker = "Open Container Initiative"
+commands = ["runc"]
+os = ["linux"]
+
+[[incumbent]]
+id = "asitop"
+name = "asitop"
+commands = ["asitop"]
+os = ["macos"]
+
+[[incumbent]]
+id = "rsvg-convert"
+name = "rsvg-convert"
+maker = "GNOME"
+aliases = ["librsvg"]
+commands = ["rsvg-convert"]
+
+[[incumbent]]
+id = "ccze"
+name = "ccze"
+commands = ["ccze"]
+
+[[incumbent]]
+id = "bc"
+name = "bc"
+commands = ["bc"]
+os = ["linux", "macos"]
+
+[[incumbent]]
+id = "qalculate"
+name = "Qalculate!"
+aliases = ["qalc", "libqalculate"]
+commands = ["qalc", "qalculate-gtk", "qalculate-qt"]
+apps = ["Qalculate!"]
+
+[[incumbent]]
+id = "sysctl"
+name = "sysctl"
+commands = ["sysctl"]
+os = ["linux"]
+
+[[incumbent]]
+id = "clash-for-windows"
+name = "Clash for Windows"
+apps = ["Clash for Windows"]
+
+[[incumbent]]
+id = "corectrl"
+name = "CoreCtrl"
+commands = ["corectrl"]
+apps = ["CoreCtrl"]
+os = ["linux"]
+
+[[incumbent]]
+id = "gamesave-manager"
+name = "GameSave Manager"
+apps = ["GameSave Manager"]
+os = ["windows"]
+
+[[incumbent]]
+id = "cleanmymac"
+name = "CleanMyMac"
+maker = "MacPaw"
+aliases = ["CleanMyMac X"]
+apps = ["CleanMyMac", "CleanMyMac X"]
+os = ["macos"]
+
+[[incumbent]]
+id = "project64"
+name = "Project64"
+apps = ["Project64"]
+os = ["windows"]
+
+[[incumbent]]
+id = "xquartz"
+name = "XQuartz"
+apps = ["XQuartz"]
+os = ["macos"]
+
+[[incumbent]]
+id = "llm"
+name = "LLM"
+maker = "Simon Willison"
+aliases = ["llm cli"]
+commands = ["llm"]
+
+[[incumbent]]
+id = "units"
+name = "GNU units"
+aliases = ["units"]
+commands = ["units"]
+
+[[incumbent]]
+id = "task-spooler"
+name = "task-spooler"
+aliases = ["tsp"]
+commands = ["tsp"]
+
+[[incumbent]]
+id = "putty"
+name = "PuTTY"
+commands = ["putty"]
+apps = ["PuTTY"]
+
+[[incumbent]]
+id = "termius"
+name = "Termius"
+apps = ["Termius"]
+
+[[incumbent]]
+id = "python"
+name = "Python"
+aliases = ["CPython"]
+commands = ["python3", "python"]
+
+[[incumbent]]
+id = "tmate"
+name = "tmate"
+commands = ["tmate"]
+
+[[incumbent]]
+id = "wireguard-go"
+name = "wireguard-go"
+commands = ["wireguard-go"]
+
+[[incumbent]]
+id = "swi-prolog"
+name = "SWI-Prolog"
+commands = ["swipl"]
+apps = ["SWI-Prolog"]
+
+[[incumbent]]
+id = "codemod"
+name = "codemod"
+maker = "Meta"
+commands = ["codemod"]
+
+[[incumbent]]
+id = "figlet"
+name = "FIGlet"
+commands = ["figlet"]
+
+[[incumbent]]
+id = "gdb"
+name = "GDB"
+aliases = ["GNU Debugger"]
+commands = ["gdb"]
+
+[[incumbent]]
+id = "pkill"
+name = "pkill"
+commands = ["pkill"]
+
+[[incumbent]]
+id = "gobgp"
+name = "GoBGP"
+commands = ["gobgpd", "gobgp"]
+
+[[incumbent]]
+id = "mqtt-explorer"
+name = "MQTT Explorer"
+maker = "Thomas Nordquist"
+aliases = ["MQTTExplorer"]
+apps = ["MQTT Explorer"]
+
+[[incumbent]]
+id = "mqttx"
+name = "MQTTX"
+maker = "EMQ"
+aliases = ["MQTT X"]
+commands = ["mqttx"]
+apps = ["MQTTX"]
+
+[[incumbent]]
+id = "docs-mcp-server"
+name = "Grounded Docs MCP Server"
+aliases = ["docs-mcp-server", "Grounded Docs"]
+commands = ["docs-mcp-server"]
+
+[[incumbent]]
+id = "deepl"
+name = "DeepL"
+aliases = ["DeepL Translate", "DeepL for Windows"]
+apps = ["DeepL"]
+
+[[incumbent]]
+id = "minidlna"
+name = "MiniDLNA"
+aliases = ["ReadyMedia"]
+commands = ["minidlnad", "minidlna"]
+apps = ["MiniDLNA", "ReadyMedia"]
+
+[[incumbent]]
+id = "universal-media-server"
+name = "Universal Media Server"
+aliases = ["UMS"]
+apps = ["Universal Media Server"]
+
+[[incumbent]]
+id = "gerbera"
+name = "Gerbera"
+aliases = ["MediaTomb"]
+commands = ["gerbera"]
+apps = ["Gerbera"]
+
+[[incumbent]]
+id = "minecraft"
+name = "Minecraft"
+maker = "Mojang"
+aliases = ["Minecraft Launcher", "Minecraft: Java Edition"]
+apps = ["Minecraft", "Minecraft Launcher"]
+
+
+[[incumbent]]
+id = "prism-launcher"
+name = "Prism Launcher"
+aliases = ["PrismLauncher"]
+commands = ["prismlauncher"]
+apps = ["Prism Launcher", "PrismLauncher"]
+
+[[incumbent]]
+id = "wallpaper-engine"
+name = "Wallpaper Engine"
+maker = "Kristjan Skutta"
+apps = ["Wallpaper Engine"]
+os = ["windows"]
+
+[[incumbent]]
+id = "lively-wallpaper"
+name = "Lively Wallpaper"
+aliases = ["Lively"]
+apps = ["Lively Wallpaper"]
+os = ["windows"]
+
+[[incumbent]]
+id = "everything"
+name = "Everything"
+maker = "voidtools"
+aliases = ["voidtools everything"]
+commands = ["es", "everything"]
+apps = ["Everything"]
+os = ["windows"]
+
+[[incumbent]]
+id = "bruno"
+name = "Bruno"
+aliases = ["usebruno"]
+commands = ["bru"]
+apps = ["Bruno"]
+
+[[incumbent]]
+id = "hoppscotch"
+name = "Hoppscotch"
+commands = ["hopp"]
+apps = ["Hoppscotch"]
+
+[[incumbent]]
+id = "orbitdrop"
+name = "OrbitDrop"
+apps = ["OrbitDrop"]
+os = ["windows"]
+
+[[incumbent]]
+id = "droppy"
+name = "Droppy"
+apps = ["Droppy"]
+
+[[incumbent]]
+id = "bluetooth-battery-monitor"
+name = "Bluetooth Battery Monitor"
+apps = ["Bluetooth Battery Monitor"]
+os = ["windows"]
+
+[[incumbent]]
+id = "oh-my-zsh"
+name = "Oh My Zsh"
+aliases = ["omz"]
+commands = []
+
+[[incumbent]]
+id = "antigen"
+name = "Antigen"
+commands = []
+
+[[incumbent]]
+id = "manim"
+name = "Manim"
+aliases = ["Manim Community", "manimce", "manimgl"]
+commands = ["manim", "manimgl"]
+
+[[incumbent]]
+id = "steam"
+name = "Steam"
+maker = "Valve"
+commands = ["steam"]
+apps = ["Steam"]
+
+[[incumbent]]
+id = "hand2note"
+name = "Hand2Note"
+aliases = ["H2N", "Hand2Note 3", "Hand2Note 4"]
+apps = ["Hand2Note", "Hand2Note 4"]
+
+[[incumbent]]
+id = "notion"
+name = "Notion"
+apps = ["Notion"]
+
+[[incumbent]]
+id = "nautilus"
+name = "Nautilus"
+maker = "GNOME"
+aliases = ["Files", "GNOME Files", "GNOME Nautilus"]
+commands = ["nautilus"]
+apps = ["Files", "Nautilus"]
+os = ["linux"]
+
+[[incumbent]]
+id = "dolphin"
+name = "Dolphin"
+maker = "KDE"
+aliases = ["KDE Dolphin"]
+commands = ["dolphin"]
+apps = ["Dolphin"]
+os = ["linux"]
+
+[[incumbent]]
+id = "vinyl"
+name = "Vinyl"
+aliases = ["Vinyl for Mac"]
+apps = ["Vinyl"]
+os = ["macos"]
+
+[[incumbent]]
+id = "gron"
+name = "gron"
+commands = ["gron"]
+
+[[incumbent]]
+id = "komga"
+name = "Komga"
+apps = ["Komga"]
+
+[[incumbent]]
+id = "kavita"
+name = "Kavita"
+
+[[incumbent]]
+id = "bulk-crap-uninstaller"
+name = "Bulk Crap Uninstaller"
+aliases = ["BCUninstaller", "BCU"]
+apps = ["Bulk Crap Uninstaller", "BCUninstaller"]
+os = ["windows"]
+
+[[incumbent]]
+id = "revo-uninstaller"
+name = "Revo Uninstaller"
+maker = "VS Revo Group"
+aliases = ["Revo Uninstaller Free", "Revo Uninstaller Pro", "Revo"]
+apps = ["Revo Uninstaller", "Revo Uninstaller Pro"]
+os = ["windows"]
+
+[[incumbent]]
+id = "geek-uninstaller"
+name = "Geek Uninstaller"
+aliases = ["GeekUninstaller"]
+apps = ["Geek Uninstaller"]
+os = ["windows"]
+
+[[incumbent]]
+id = "popclip"
+name = "PopClip"
+maker = "Pilotmoon Software"
+apps = ["PopClip"]
+os = ["macos"]
+
+[[incumbent]]
+id = "nm-applet"
+name = "NetworkManager applet"
+aliases = ["network-manager-applet", "nm-connection-editor", "network-manager-gnome"]
+commands = ["nm-applet", "nm-connection-editor"]
+apps = ["Advanced Network Configuration"]
+os = ["linux"]
+
+[[incumbent]]
+id = "terraria"
+name = "Terraria"
+maker = "Re-Logic"
+apps = ["Terraria"]
+
+[[incumbent]]
+id = "craft-the-world"
+name = "Craft The World"
+maker = "Dekovir"
+apps = ["Craft The World"]
+os = ["windows", "macos"]

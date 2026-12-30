@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "_readme": "把这个文件复制到 %USERPROFILE%\\.dsh\\state\\capability-pack\\mcp-servers.json 即可。连接器默认不启动进程，只有模型调用 mcp_tools / mcp_call 时才会拉起，空闲 10 分钟自动回收。",
+  "servers": [
+    {
+      "name": "fs",
+      "title": "本机文件",
+      "description": "零依赖的文件操作连接器：列目录、读、写、看属性。根目录由 DSH_FS_MCP_ROOT 控制。",
+      "transport": "stdio",
+      "command": "node",
+      "args": ["<capability-pack 目录>/servers/dsh-fs-mcp.mjs"],
+      "env": { "DSH_FS_MCP_ROOT": "C:\\Users\\<你>\\.dsh\\default-workspace" },
+      "enabled": true
+    },
+    {
+      "name": "example-http",
+      "title": "示例 HTTP 连接器",
+      "description": "Streamable HTTP 传输示例；没有服务时保持 enabled=false。",
+      "transport": "http",
+      "url": "http://127.0.0.1:3000/mcp",
+      "headers": { "Authorization": "Bearer <token>" },
+      "enabled": false
+    }
+  ]
+}

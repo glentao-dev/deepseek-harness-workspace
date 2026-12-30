@@ -1,0 +1,178 @@
+use std::rc::Rc;
+
+use js_sys::{Function, Promise, Reflect};
+use wasm_bindgen::JsCast;
+use wasm_bindgen::prelude::*;
+use wasm_bindgen_futures::{JsFuture, spawn_local};
+use web_sys::{Document, Element, HtmlElement, MediaQueryList, Storage, Window};
+
+use crate::dom::{elements, on};
+
+const KEY: &str = "rustyard-theme";
+
+struct Theme {
+    window: Window,
+    document: Document,
+    root: Element,
+    device: MediaQueryList,
+    buttons: Vec<HtmlElement>,
+}
+
+pub fn start(window: &Window, document: &Document) {
+    let Some(root) = document.document_element() else {
+        return;
+    };
+    let Ok(Some(device)) = window.match_media("(prefers-color-scheme: dark)") else {
+        return;
+    };
+    let theme = Rc::new(Theme {
+        window: window.clone(),
+        document: document.clone(),
+        root,
+        device,
+        buttons: elements(document.query_selector_all(".theme-toggle")),
+    });
+    if let Some(chosen) = theme.chosen() {
+        let _ = theme.root.set_attribute("data-theme", chosen);
+    }
+    for button in &theme.buttons {
+        button.set_hidden(false);
+        theme.label(button);
+        let (theme, button) = (theme.clone(), button.clone());
+        on(&button.clone(), "click", move |_| theme.toggle(&button));
+    }
+    let relabel = theme.clone();
+    on(&theme.device, "change", move |_| {
+        for button in &relabel.buttons {
+            relabel.label(button);
+        }
+    });
+}
+
+fn parse(theme: &str) -> Option<&'static str> {
+    match theme {
+        "dark" => Some("dark"),
+        "light" => Some("light"),
+        _ => None,
+    }
+}
+
+impl Theme {
+    fn storage(&self) -> Option<Storage> {
+        self.window.local_storage().ok().flatten()
+    }
+
+    fn chosen(&self) -> Option<&'static str> {
+        parse(&self.storage()?.get_item(KEY).ok().flatten()?)
+    }
+
+    fn device(&self) -> &'static str {
+        if self.device.matches() { "dark" } else { "light" }
+    }
+
+    fn current(&self) -> &'static str {
+        self.root
+            .get_attribute("data-theme")
+            .and_then(|t| parse(&t))
+            .unwrap_or_else(|| self.device())
+    }
+
+    fn apply(&self, theme: &'static str) {
+        let storage = self.storage();
+        if theme == self.device() {
+            let _ = self.root.remove_attribute("data-theme");
+            storage.map(|s| s.remove_item(KEY));
+        } else {
+            let _ = self.root.set_attribute("data-theme", theme);
+            storage.map(|s| s.set_item(KEY, theme));
+        }
+    }
+
+    fn label(&self, button: &HtmlElement) {
+        let dark = self.current() == "dark";
+        let _ = button.set_attribute("aria-pressed", if dark { "true" } else { "false" });
+        let (label, title) = if dark {
+            ("Switch to light mode", "Light mode")
+        } else {
+            ("Switch to dark mode", "Dark mode")
+        };
+        let _ = button.set_attribute("aria-label", label);
+        button.set_title(title);
+    }
+
+    fn toggle(self: &Rc<Self>, button: &HtmlElement) {
+        let next = if self.current() == "dark" { "light" } else { "dark" };
+        let start = Reflect::get(&self.document, &"startViewTransition".into())
+            .ok()
+            .and_then(|f| f.dyn_into::<Function>().ok());
+        let reduced = self
+            .window
+            .match_media("(prefers-reduced-motion: reduce)")
+            .ok()
+            .flatten()
+            .is_some_and(|m| m.matches());
+        let Some(start) = start.filter(|_| !reduced) else {
+            self.apply(next);
+            self.label(button);
+            return;
+        };
+        let size = |v: Result<JsValue, JsValue>| v.ok().and_then(|v| v.as_f64()).unwrap_or(0.0);
+        let (width, height) = (size(self.window.inner_width()), size(self.window.inner_height()));
+        let rect = button.get_bounding_client_rect();
+        let x = rect.left() + rect.width() / 2.0;
+        let y = rect.top() + rect.height() / 2.0;
+        let reach = x.max(width - x).hypot(y.max(height - y));
+        let style = self.root.dyn_ref::<HtmlElement>().map(HtmlElement::style);
+        let grow = [("--grow-x", x), ("--grow-y", y), ("--grow-reach", reach)];
+        if let Some(style) = &style {
+            for (name, px) in grow {
+                let _ = style.set_property(name, &format!("{px}px"));
+            }
+        }
+        let _ = self.root.class_list().add_1("switching");
+        let update = {
+            let (theme, button) = (self.clone(), button.clone());
+            Closure::once_into_js(move || {
+                theme.apply(next);
+                theme.label(&button);
+            })
+        };
+        let done = {
+            let root = self.root.clone();
+            move || {
+                let _ = root.class_list().remove_1("switching");
+                if let Some(style) = &style {
+                    for (name, _) in grow {
+                        let _ = style.remove_property(name);
+                    }
+                }
+            }
+        };
+        let Ok(change) = start.call1(&self.document, &update) else {
+            done();
+            return;
+        };
+        if let Some(finished) = Reflect::get(&change, &"finished".into())
+            .ok()
+            .and_then(|p| p.dyn_into::<Promise>().ok())
+        {
+            spawn_local(async move {
+                let _ = JsFuture::from(finished).await;
+                done();
+            });
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_light_and_dark_are_themes() {
+        assert_eq!(parse("dark"), Some("dark"));
+        assert_eq!(parse("light"), Some("light"));
+        assert_eq!(parse("Dark"), None);
+        assert_eq!(parse(""), None);
+    }
+}
