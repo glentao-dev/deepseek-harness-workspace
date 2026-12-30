@@ -11,6 +11,7 @@
   - `dsh-plugin-screenshot/` — QQ 风格截图插件（Windows 原生 `Shot.exe`，适配 DSH 0.4.1-alpha.1）
   - `plugin-compat-report/` — DSH 0.4.1-alpha.1 插件兼容性反馈与更新记录
   - `dsh-auto-handoff/` — 本地模型上下文达到 85% 自动总结并开启新会话续接任务的插件与补丁
+  - `oh-story-workbench-compat/` — @oh-story/dsh 创作工作台在 DSH 0.4.1-alpha.1 渲染崩溃修复（pendingSubmissions → inbox）+ 可复现补丁脚本
 - `projects/` — 已上传的 DSH 相关项目合并快照（保留原仓库不动）
   - `dsh-chat-detach/`
   - `dsh-cli-connector/`
@@ -26,6 +27,8 @@
 - #16978 标题栏增加 截图 / 插件 / 影像 / 技能 / 其他 分类菜单
 - #16979 QQ 风格截图插件
 - #16980 0.4.1-alpha.1 插件兼容性反馈
+- #16982 dsh-auto-handoff：本地大模型上下文 85% 自动总结并自动开启新会话继续任务
+- #16990 oh-story 创作工作台在 0.4.1-alpha.1 渲染崩溃（pendingSubmissions → inbox）的定位与修复
 
 ## 维护约定
 1. 新的 DSH 组件放入 `components/<组件名>/`，附 README。
