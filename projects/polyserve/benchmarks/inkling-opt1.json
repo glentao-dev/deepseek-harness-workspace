@@ -1,0 +1,172 @@
+{
+  "model": "inkling-2-mini-sq-10",
+  "label": "opt1-default-prefill",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:34:17",
+  "results": [
+    {
+      "wall_s": 13.763,
+      "ttft_s": 12.841,
+      "prompt_tokens": 82,
+      "completion_tokens": 96,
+      "decode_tok_s": 104.12,
+      "prefill_tok_s_est": 6.4,
+      "reply": "'s token limit while thinking. Ask again with a higher max_tokens or a lower thinking budget (reasoning_budget_tokens).]",
+      "reasoning_chars": 167,
+      "usage": {
+        "prompt_tokens": 82,
+        "completion_tokens": 96,
+        "total_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 82,
+        "prompt_ms": 546.8,
+        "prompt_per_token_ms": 6.668,
+        "prompt_per_second": 150.0,
+        "wrapup_ms": 142.7,
+        "predicted_n": 96,
+        "predicted_ms": 804.5,
+        "predicted_per_token_ms": 9.693,
+        "predicted_per_second": 103.2,
+        "draft_n": 61,
+        "draft_n_accepted": 54
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "opt1-default-prefill",
+      "extra": {}
+    },
+    {
+      "wall_s": 3.576,
+      "ttft_s": 2.803,
+      "prompt_tokens": 4982,
+      "completion_tokens": 70,
+      "decode_tok_s": 90.6,
+      "prefill_tok_s_est": 1777.2,
+      "reply": "42",
+      "reasoning_chars": 209,
+      "usage": {
+        "prompt_tokens": 4982,
+        "completion_tokens": 70,
+        "total_tokens": 5052,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 4982,
+        "prompt_ms": 2720.9,
+        "prompt_per_token_ms": 0.546,
+        "prompt_per_second": 1831.0,
+        "wrapup_ms": 156.3,
+        "predicted_n": 70,
+        "predicted_ms": 669.8,
+        "predicted_per_token_ms": 11.751,
+        "predicted_per_second": 85.1,
+        "draft_n": 57,
+        "draft_n_accepted": 39
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "opt1-default-prefill",
+      "extra": {}
+    },
+    {
+      "wall_s": 12.662,
+      "ttft_s": 11.86,
+      "prompt_tokens": 20172,
+      "completion_tokens": 70,
+      "decode_tok_s": 87.28,
+      "prefill_tok_s_est": 1700.9,
+      "reply": "42",
+      "reasoning_chars": 204,
+      "usage": {
+        "prompt_tokens": 20172,
+        "completion_tokens": 70,
+        "total_tokens": 20242,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 20172,
+        "prompt_ms": 11786.2,
+        "prompt_per_token_ms": 0.584,
+        "prompt_per_second": 1711.5,
+        "wrapup_ms": 172.5,
+        "predicted_n": 70,
+        "predicted_ms": 686.3,
+        "predicted_per_token_ms": 12.04,
+        "predicted_per_second": 83.1,
+        "draft_n": 48,
+        "draft_n_accepted": 38
+      },
+      "scenario": "long32k",
+      "chars": 20986,
+      "messages": 1,
+      "label": "opt1-default-prefill",
+      "extra": {}
+    },
+    {
+      "wall_s": 2.929,
+      "ttft_s": 2.207,
+      "prompt_tokens": 4037,
+      "completion_tokens": 70,
+      "decode_tok_s": 97.02,
+      "prefill_tok_s_est": 1829.1,
+      "reply": "42",
+      "reasoning_chars": 204,
+      "usage": {
+        "prompt_tokens": 4037,
+        "completion_tokens": 70,
+        "total_tokens": 4107,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 4037,
+        "prompt_ms": 2119.4,
+        "prompt_per_token_ms": 0.525,
+        "prompt_per_second": 1904.8,
+        "wrapup_ms": 154.8,
+        "predicted_n": 70,
+        "predicted_ms": 618.3,
+        "predicted_per_token_ms": 11.041,
+        "predicted_per_second": 90.6,
+        "draft_n": 46,
+        "draft_n_accepted": 36
+      },
+      "scenario": "multi8k",
+      "chars": 4170,
+      "messages": 11,
+      "label": "opt1-default-prefill",
+      "extra": {}
+    }
+  ]
+}

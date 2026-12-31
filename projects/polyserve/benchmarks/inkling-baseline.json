@@ -1,0 +1,90 @@
+{
+  "model": "inkling-2-mini-sq-10",
+  "label": "baseline",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:16:23",
+  "results": [
+    {
+      "wall_s": 14.141,
+      "ttft_s": 13.299,
+      "prompt_tokens": 82,
+      "completion_tokens": 96,
+      "decode_tok_s": 114.07,
+      "prefill_tok_s_est": 6.2,
+      "reply": "'s token limit while thinking. Ask again with a higher max_tokens or a lower thinking budget (reasoning_budget_tokens).]",
+      "reasoning_chars": 167,
+      "usage": {
+        "prompt_tokens": 82,
+        "completion_tokens": 96,
+        "total_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 93
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 82,
+        "prompt_ms": 533.1,
+        "prompt_per_token_ms": 6.501,
+        "prompt_per_second": 153.8,
+        "wrapup_ms": 135.3,
+        "predicted_n": 96,
+        "predicted_ms": 732.5,
+        "predicted_per_token_ms": 8.933,
+        "predicted_per_second": 111.9,
+        "draft_n": 62,
+        "draft_n_accepted": 55
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "baseline",
+      "extra": {}
+    },
+    {
+      "wall_s": 3.318,
+      "ttft_s": 2.602,
+      "prompt_tokens": 4982,
+      "completion_tokens": 70,
+      "decode_tok_s": 97.69,
+      "prefill_tok_s_est": 1914.8,
+      "reply": "42",
+      "reasoning_chars": 209,
+      "usage": {
+        "prompt_tokens": 4982,
+        "completion_tokens": 70,
+        "total_tokens": 5052,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 4982,
+        "prompt_ms": 2509.2,
+        "prompt_per_token_ms": 0.504,
+        "prompt_per_second": 1985.5,
+        "wrapup_ms": 142.9,
+        "predicted_n": 70,
+        "predicted_ms": 624.5,
+        "predicted_per_token_ms": 10.956,
+        "predicted_per_second": 91.3,
+        "draft_n": 57,
+        "draft_n_accepted": 39
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "baseline",
+      "extra": {}
+    }
+  ]
+}

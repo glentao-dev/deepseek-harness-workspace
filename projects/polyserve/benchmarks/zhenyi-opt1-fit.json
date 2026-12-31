@@ -1,0 +1,110 @@
+{
+  "model": "zhenyi-mingli-27b",
+  "label": "opt1-fit-parallel1",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:29:39",
+  "results": [
+    {
+      "wall_s": 7.288,
+      "ttft_s": 1.528,
+      "prompt_tokens": 109,
+      "completion_tokens": 96,
+      "decode_tok_s": 16.67,
+      "prefill_tok_s_est": 71.3,
+      "reply": "",
+      "reasoning_chars": 218,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 109,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 109,
+        "prompt_ms": 1522.252,
+        "prompt_per_token_ms": 13.965614678899081,
+        "prompt_per_second": 71.60443868689285,
+        "predicted_n": 96,
+        "predicted_ms": 5759.518,
+        "predicted_per_token_ms": 60.626505263157895,
+        "predicted_per_second": 16.494435819108475
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "opt1-fit-parallel1",
+      "extra": {}
+    },
+    {
+      "wall_s": 10.252,
+      "ttft_s": 5.889,
+      "prompt_tokens": 4009,
+      "completion_tokens": 83,
+      "decode_tok_s": 19.02,
+      "prefill_tok_s_est": 680.8,
+      "reply": "42",
+      "reasoning_chars": 236,
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 4009,
+        "total_tokens": 4092,
+        "prompt_tokens_details": {
+          "cached_tokens": 42
+        }
+      },
+      "timings": {
+        "cache_n": 42,
+        "prompt_n": 3967,
+        "prompt_ms": 5771.763,
+        "prompt_per_token_ms": 1.4549440383161079,
+        "prompt_per_second": 687.3116585001844,
+        "predicted_n": 83,
+        "predicted_ms": 4363.814,
+        "predicted_per_token_ms": 53.21724390243903,
+        "predicted_per_second": 18.790901720375796
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "opt1-fit-parallel1",
+      "extra": {}
+    },
+    {
+      "wall_s": 7.388,
+      "ttft_s": 4.77,
+      "prompt_tokens": 3309,
+      "completion_tokens": 50,
+      "decode_tok_s": 19.1,
+      "prefill_tok_s_est": 693.7,
+      "reply": "42",
+      "reasoning_chars": 133,
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 3309,
+        "total_tokens": 3359,
+        "prompt_tokens_details": {
+          "cached_tokens": 42
+        }
+      },
+      "timings": {
+        "cache_n": 42,
+        "prompt_n": 3267,
+        "prompt_ms": 4634.309,
+        "prompt_per_token_ms": 1.4185212733394552,
+        "prompt_per_second": 704.9594664490434,
+        "predicted_n": 50,
+        "predicted_ms": 2617.527,
+        "predicted_per_token_ms": 53.41891836734694,
+        "predicted_per_second": 18.71995971770301
+      },
+      "scenario": "multi8k",
+      "chars": 4170,
+      "messages": 11,
+      "label": "opt1-fit-parallel1",
+      "extra": {}
+    }
+  ]
+}

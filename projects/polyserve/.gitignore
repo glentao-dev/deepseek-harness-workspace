@@ -1,0 +1,13 @@
+runtime/
+models/
+venvs/
+logs/
+state/
+__pycache__/
+*.pyc
+*.gguf
+*.strata
+*.pt
+*.part
+*.bin
+.DS_Store

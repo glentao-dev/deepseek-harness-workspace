@@ -1,0 +1,76 @@
+{
+  "model": "zhenyi-mingli-27b",
+  "label": "opt6-ctx32k",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:35:11",
+  "results": [
+    {
+      "wall_s": 14.624,
+      "ttft_s": 11.536,
+      "prompt_tokens": 8065,
+      "completion_tokens": 43,
+      "decode_tok_s": 13.93,
+      "prefill_tok_s_est": 699.1,
+      "reply": "42",
+      "reasoning_chars": 51,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 8065,
+        "total_tokens": 8108,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 8065,
+        "prompt_ms": 11509.028,
+        "prompt_per_token_ms": 1.4270338499690018,
+        "prompt_per_second": 700.7542252916579,
+        "predicted_n": 43,
+        "predicted_ms": 3087.3,
+        "predicted_per_token_ms": 73.50714285714287,
+        "predicted_per_second": 13.604120104946068
+      },
+      "scenario": "long16k",
+      "chars": 10480,
+      "messages": 1,
+      "label": "opt6-ctx32k",
+      "extra": {}
+    },
+    {
+      "wall_s": 15.362,
+      "ttft_s": 12.638,
+      "prompt_tokens": 16099,
+      "completion_tokens": 43,
+      "decode_tok_s": 15.79,
+      "prefill_tok_s_est": 1273.8,
+      "reply": "42",
+      "reasoning_chars": 52,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 16099,
+        "total_tokens": 16142,
+        "prompt_tokens_details": {
+          "cached_tokens": 7549
+        }
+      },
+      "timings": {
+        "cache_n": 7549,
+        "prompt_n": 8550,
+        "prompt_ms": 12627.962,
+        "prompt_per_token_ms": 1.4769546198830408,
+        "prompt_per_second": 677.0688730295515,
+        "predicted_n": 43,
+        "predicted_ms": 2724.286,
+        "predicted_per_token_ms": 64.86395238095238,
+        "predicted_per_second": 15.416883543064127
+      },
+      "scenario": "long32k",
+      "chars": 20986,
+      "messages": 1,
+      "label": "opt6-ctx32k",
+      "extra": {}
+    }
+  ]
+}

@@ -18,9 +18,11 @@
 | `dsh-auto-handoff/` | 上下文 85% 自动总结并新会话续接 | 既有 |
 | `oh-story-workbench-compat/` | `@oh-story/dsh` 在 0.4.1-alpha.1 渲染崩溃修复 | 既有 |
 
-## 合并的项目（projects/，原独立仓库保留）
+## 合并的项目（projects/，旧独立仓库已归档）
 | 目录 | 来源仓库 | 说明 |
 |---|---|---|
+| `polyserve/` | glentao-dev/polyserve | 本地多模型加载器（OpenAI 兼容 / Strata 引擎复用 / DSH 本地模型后端），2026-12-31 合入，HEAD 3664db2 |
+| `dsh-bridge/` | glentao-dev/dsh-bridge | 微信 / QQ / OneBot v11 / webhook → DSH 本地 Agent（PolyServe）桥接，2026-12-31 合入，HEAD cc2bb58 |
 | `dsh-cli-connector/` | glentao-dev/dsh-cli-connector | 旧版 CLI 连接器快照；新版工作台见 components/dsh-cli-mcp-workbench |
 | `dsh-chat-detach/` | glentao-dev/dsh-chat-detach | 对话拖出独立窗口 |
 | `dsh-gongcheng-suanliang/` | glentao-dev/dsh-gongcheng-suanliang | 工程算量 |
@@ -29,7 +31,17 @@
 | `deepseek-harness-deepin/` | glentao-dev/deepseek-harness-deepin | 深度适配 |
 | `awesome-dsh-plugin/` | glentao-dev/awesome-dsh-plugin | 插件精选 |
 | `rustyard-zh/` | glentao-dev/rustyard-zh | Rust 应用商店中文版（可被 DSH 调用） |
-| `moheng-pdf/` | glentao-dev/moheng-pdf | 墨衡 PDF 相关（若仓库内已有对应目录则以此为准） |
+
+### 非 DSH 专属、保留独立仓库
+| 仓库 | 说明 |
+|---|---|
+| glentao-dev/moheng-pdf | 墨衡 PDF 6.4.0 文档与 CAD 工作台（独立产品，不并入 DSH 统一仓库） |
+
+### 整合后的仓库状态（2026-12-31）
+- 统一入口：`glentao-dev/deepseek-harness-workspace`（本仓库）。
+- 已合并并归档的独立仓库：`polyserve`、`dsh-bridge`、`dsh-chat-detach`、`dsh-cli-connector`、`dsh-gongcheng-suanliang`、`deepseek-harness-deepin`、`rustyard-zh`（fork 的 `awesome-dsh-plugin` 保留为上游社区列表的副本，不算自研项目）。
+- 已不存在的旧仓库（仅本地快照）：`dsh-capability-pack`、`dsh-local-ai`。
+- 保留独立：`moheng-pdf`。
 
 ## 上游反馈（deepseek-ai/deepseek-harness Discussions）
 | 编号 | 主题 |
@@ -43,5 +55,6 @@
 
 ## 维护约定
 1. 新的 DSH 组件放 `components/<组件名>/`，附 README。
-2. 新的 DSH 周边项目快照放 `projects/<项目名>/`，原独立仓库保留。
-3. 本统一仓库是 DSH 相关资产默认归档与发布入口；顶部 README 与本索引同步更新。
+2. 新的 DSH 周边项目放 `projects/<项目名>/`，不再新建独立仓库。
+3. 本统一仓库是 DSH 相关资产唯一默认开发、归档与发布入口；顶部 README 与本索引同步更新。
+4. 旧独立仓库归档只读，仅保留历史追溯。

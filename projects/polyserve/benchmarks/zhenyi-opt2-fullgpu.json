@@ -1,0 +1,110 @@
+{
+  "model": "zhenyi-mingli-27b",
+  "label": "opt2-full-gpu-parallel1",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:30:22",
+  "results": [
+    {
+      "wall_s": 6.012,
+      "ttft_s": 1.06,
+      "prompt_tokens": 109,
+      "completion_tokens": 96,
+      "decode_tok_s": 19.39,
+      "prefill_tok_s_est": 102.8,
+      "reply": "",
+      "reasoning_chars": 218,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 109,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 109,
+        "prompt_ms": 1054.693,
+        "prompt_per_token_ms": 9.67608256880734,
+        "prompt_per_second": 103.34760920950457,
+        "predicted_n": 96,
+        "predicted_ms": 4951.821,
+        "predicted_per_token_ms": 52.124431578947366,
+        "predicted_per_second": 19.184861488329243
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "opt2-full-gpu-parallel1",
+      "extra": {}
+    },
+    {
+      "wall_s": 7.178,
+      "ttft_s": 5.255,
+      "prompt_tokens": 4009,
+      "completion_tokens": 41,
+      "decode_tok_s": 21.31,
+      "prefill_tok_s_est": 762.9,
+      "reply": "42",
+      "reasoning_chars": 49,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 4009,
+        "total_tokens": 4050,
+        "prompt_tokens_details": {
+          "cached_tokens": 42
+        }
+      },
+      "timings": {
+        "cache_n": 42,
+        "prompt_n": 3967,
+        "prompt_ms": 5210.368,
+        "prompt_per_token_ms": 1.3134277791782205,
+        "prompt_per_second": 761.3665675821745,
+        "predicted_n": 41,
+        "predicted_ms": 1922.758,
+        "predicted_per_token_ms": 48.06895,
+        "predicted_per_second": 20.803450044155323
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "opt2-full-gpu-parallel1",
+      "extra": {}
+    },
+    {
+      "wall_s": 7.144,
+      "ttft_s": 4.576,
+      "prompt_tokens": 3309,
+      "completion_tokens": 57,
+      "decode_tok_s": 22.2,
+      "prefill_tok_s_est": 723.2,
+      "reply": "42",
+      "reasoning_chars": 138,
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 3309,
+        "total_tokens": 3366,
+        "prompt_tokens_details": {
+          "cached_tokens": 42
+        }
+      },
+      "timings": {
+        "cache_n": 42,
+        "prompt_n": 3267,
+        "prompt_ms": 4403.413,
+        "prompt_per_token_ms": 1.3478460361187632,
+        "prompt_per_second": 741.9245026528287,
+        "predicted_n": 57,
+        "predicted_ms": 2567.787,
+        "predicted_per_token_ms": 45.853339285714284,
+        "predicted_per_second": 21.80866247862459
+      },
+      "scenario": "multi8k",
+      "chars": 4170,
+      "messages": 11,
+      "label": "opt2-full-gpu-parallel1",
+      "extra": {}
+    }
+  ]
+}

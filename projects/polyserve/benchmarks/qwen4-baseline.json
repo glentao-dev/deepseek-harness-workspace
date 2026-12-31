@@ -1,0 +1,88 @@
+{
+  "model": "qwen4-35b-a3b-compact",
+  "label": "baseline",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:16:02",
+  "results": [
+    {
+      "wall_s": 1.417,
+      "ttft_s": 0.4,
+      "prompt_tokens": 79,
+      "completion_tokens": 77,
+      "decode_tok_s": 75.67,
+      "prefill_tok_s_est": 197.7,
+      "reply": "42",
+      "reasoning_chars": 276,
+      "usage": {
+        "prompt_tokens": 79,
+        "completion_tokens": 77,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 74
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 79,
+        "prompt_ms": 356.2,
+        "prompt_per_token_ms": 4.509,
+        "prompt_per_second": 221.8,
+        "predicted_n": 77,
+        "predicted_ms": 1030.0,
+        "predicted_per_token_ms": 13.377,
+        "predicted_per_second": 74.8,
+        "draft_n": 7,
+        "draft_n_accepted": 1
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "baseline",
+      "extra": {}
+    },
+    {
+      "wall_s": 1.893,
+      "ttft_s": 1.539,
+      "prompt_tokens": 3979,
+      "completion_tokens": 25,
+      "decode_tok_s": 70.71,
+      "prefill_tok_s_est": 2585.3,
+      "reply": "42",
+      "reasoning_chars": 52,
+      "usage": {
+        "prompt_tokens": 3979,
+        "completion_tokens": 25,
+        "total_tokens": 4004,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 22
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3979,
+        "prompt_ms": 1504.9,
+        "prompt_per_token_ms": 0.378,
+        "prompt_per_second": 2644.0,
+        "predicted_n": 25,
+        "predicted_ms": 368.3,
+        "predicted_per_token_ms": 14.732,
+        "predicted_per_second": 67.9,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "baseline",
+      "extra": {}
+    }
+  ]
+}

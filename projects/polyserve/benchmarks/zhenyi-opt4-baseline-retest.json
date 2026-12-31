@@ -1,0 +1,76 @@
+{
+  "model": "zhenyi-mingli-27b",
+  "label": "opt4-baseline-retest",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:31:44",
+  "results": [
+    {
+      "wall_s": 4.778,
+      "ttft_s": 1.193,
+      "prompt_tokens": 109,
+      "completion_tokens": 96,
+      "decode_tok_s": 26.78,
+      "prefill_tok_s_est": 91.3,
+      "reply": "",
+      "reasoning_chars": 218,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 109,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 109,
+        "prompt_ms": 1163.587,
+        "prompt_per_token_ms": 10.67511009174312,
+        "prompt_per_second": 93.67584890515278,
+        "predicted_n": 96,
+        "predicted_ms": 3583.451,
+        "predicted_per_token_ms": 37.72053684210526,
+        "predicted_per_second": 26.5107573676883
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "opt4-baseline-retest",
+      "extra": {}
+    },
+    {
+      "wall_s": 6.189,
+      "ttft_s": 4.844,
+      "prompt_tokens": 4009,
+      "completion_tokens": 41,
+      "decode_tok_s": 30.49,
+      "prefill_tok_s_est": 827.6,
+      "reply": "42",
+      "reasoning_chars": 49,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 4009,
+        "total_tokens": 4050,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 4009,
+        "prompt_ms": 4796.387,
+        "prompt_per_token_ms": 1.196404839111998,
+        "prompt_per_second": 835.8374751662033,
+        "predicted_n": 41,
+        "predicted_ms": 1344.802,
+        "predicted_per_token_ms": 33.62005,
+        "predicted_per_second": 29.744155645217663
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "opt4-baseline-retest",
+      "extra": {}
+    }
+  ]
+}

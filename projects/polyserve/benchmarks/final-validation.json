@@ -1,0 +1,121 @@
+{
+  "base": "http://127.0.0.1:8090",
+  "time": "2026-12-30 11:45:22",
+  "results": [
+    {
+      "model": "qwen4-35b-a3b-compact",
+      "load_http": 200,
+      "load_s": 37.31,
+      "loaded": true,
+      "chat_http": 200,
+      "chat_s": 0.34,
+      "reply_head": "42",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 3,
+        "total_tokens": 38,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 35,
+        "prompt_ms": 252.6,
+        "prompt_per_token_ms": 7.217,
+        "prompt_per_second": 138.6,
+        "predicted_n": 3,
+        "predicted_ms": 51.5,
+        "predicted_per_token_ms": 17.167,
+        "predicted_per_second": 58.3,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "error": null
+    },
+    {
+      "model": "inkling-2-mini-sq-10",
+      "load_http": 200,
+      "load_s": 12.11,
+      "loaded": true,
+      "chat_http": 200,
+      "chat_s": 0.59,
+      "reply_head": "42",
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 3,
+        "total_tokens": 29,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 26,
+        "prompt_ms": 543.2,
+        "prompt_per_token_ms": 20.892,
+        "prompt_per_second": 47.9,
+        "predicted_n": 3,
+        "predicted_ms": 27.8,
+        "predicted_per_token_ms": 9.267,
+        "predicted_per_second": 107.9,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "error": null
+    },
+    {
+      "model": "zhenyi-mingli-27b",
+      "load_http": 200,
+      "load_s": 14.67,
+      "loaded": true,
+      "chat_http": 200,
+      "chat_s": 18.93,
+      "reply_head": "日主戊土有戌根，性格厚重务实、遇压能扛，做事讲原则，但七杀双透，内心常带责任与防备。",
+      "usage": {
+        "completion_tokens": 242,
+        "prompt_tokens": 77,
+        "total_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 77,
+        "prompt_ms": 1166.001,
+        "prompt_per_token_ms": 15.14287012987013,
+        "prompt_per_second": 66.03767921296809,
+        "predicted_n": 242,
+        "predicted_ms": 17744.24,
+        "predicted_per_token_ms": 73.62755186721992,
+        "predicted_per_second": 13.581872201908899
+      },
+      "error": null
+    },
+    {
+      "model": "daoti-v53",
+      "load_http": 200,
+      "load_s": 0.0,
+      "loaded": true,
+      "chat_http": 200,
+      "chat_s": 1.98,
+      "reply_head": "[DaoTi V53 卦象符号推理，非文本生成；卦=乾，方法=traditional]\n卦象: 乾（方法 traditional）\n八宫: 乾宫 置信度 0.4583\n六亲: 妻财 | 六神: 玄武 | 干支: 壬寅 | 旺相: 休\n动爻: [1, 3, 4, 5, 6] | 相干性: 0.6118\n\n【乾】乾上乾下，属乾宫（金行）\n\n卦象要义：刚健中正，自强不息\n经典原文：天行健，君子以自强不息。《周易·乾卦·象传》\n\n推理结果：\n  天干地支：壬寅\n  六亲持世：妻财（财利、妻室、粮食）\n  六神临爻：玄武（暗",
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "timings": null,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "model": "zhenyi-mingli-27b",
+  "label": "baseline",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:28:47",
+  "results": [
+    {
+      "wall_s": 3.617,
+      "ttft_s": 0.378,
+      "prompt_tokens": 109,
+      "completion_tokens": 96,
+      "decode_tok_s": 29.64,
+      "prefill_tok_s_est": 288.3,
+      "reply": "",
+      "reasoning_chars": 218,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 109,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 42
+        }
+      },
+      "timings": {
+        "cache_n": 42,
+        "prompt_n": 67,
+        "prompt_ms": 264.988,
+        "prompt_per_token_ms": 3.955044776119403,
+        "prompt_per_second": 252.8416381119145,
+        "predicted_n": 96,
+        "predicted_ms": 3224.417,
+        "predicted_per_token_ms": 33.94123157894737,
+        "predicted_per_second": 29.462690464663847
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "baseline",
+      "extra": {}
+    },
+    {
+      "wall_s": 7.209,
+      "ttft_s": 5.805,
+      "prompt_tokens": 4009,
+      "completion_tokens": 41,
+      "decode_tok_s": 29.2,
+      "prefill_tok_s_est": 690.6,
+      "reply": "42",
+      "reasoning_chars": 49,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 4009,
+        "total_tokens": 4050,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 4009,
+        "prompt_ms": 5749.381,
+        "prompt_per_token_ms": 1.4341184834123224,
+        "prompt_per_second": 697.2924563531274,
+        "predicted_n": 41,
+        "predicted_ms": 1403.953,
+        "predicted_per_token_ms": 35.098825,
+        "predicted_per_second": 28.490982247981236
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "baseline",
+      "extra": {}
+    }
+  ]
+}

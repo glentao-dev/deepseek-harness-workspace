@@ -1,0 +1,110 @@
+{
+  "model": "zhenyi-mingli-27b",
+  "label": "opt5-ctx16k",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:32:39",
+  "results": [
+    {
+      "wall_s": 7.561,
+      "ttft_s": 5.68,
+      "prompt_tokens": 4009,
+      "completion_tokens": 41,
+      "decode_tok_s": 21.79,
+      "prefill_tok_s_est": 705.8,
+      "reply": "42",
+      "reasoning_chars": 49,
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 4009,
+        "total_tokens": 4050,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 4009,
+        "prompt_ms": 5673.066,
+        "prompt_per_token_ms": 1.4150825642304814,
+        "prompt_per_second": 706.6725470847687,
+        "predicted_n": 41,
+        "predicted_ms": 1881.885,
+        "predicted_per_token_ms": 47.047125,
+        "predicted_per_second": 21.255283930739658
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "opt5-ctx16k",
+      "extra": {}
+    },
+    {
+      "wall_s": 7.389,
+      "ttft_s": 5.741,
+      "prompt_tokens": 8065,
+      "completion_tokens": 43,
+      "decode_tok_s": 26.09,
+      "prefill_tok_s_est": 1404.9,
+      "reply": "42",
+      "reasoning_chars": 52,
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 8065,
+        "total_tokens": 8108,
+        "prompt_tokens_details": {
+          "cached_tokens": 3493
+        }
+      },
+      "timings": {
+        "cache_n": 3493,
+        "prompt_n": 4572,
+        "prompt_ms": 5724.978,
+        "prompt_per_token_ms": 1.2521824146981628,
+        "prompt_per_second": 798.605688965093,
+        "predicted_n": 43,
+        "predicted_ms": 1646.569,
+        "predicted_per_token_ms": 39.20402380952381,
+        "predicted_per_second": 25.507585773812092
+      },
+      "scenario": "long16k",
+      "chars": 10480,
+      "messages": 1,
+      "label": "opt5-ctx16k",
+      "extra": {}
+    },
+    {
+      "wall_s": 6.588,
+      "ttft_s": 4.541,
+      "prompt_tokens": 3309,
+      "completion_tokens": 58,
+      "decode_tok_s": 28.33,
+      "prefill_tok_s_est": 728.7,
+      "reply": "42",
+      "reasoning_chars": 144,
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 3309,
+        "total_tokens": 3367,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3309,
+        "prompt_ms": 4436.323,
+        "prompt_per_token_ms": 1.340683892414627,
+        "prompt_per_second": 745.8879797526014,
+        "predicted_n": 58,
+        "predicted_ms": 2046.905,
+        "predicted_per_token_ms": 35.91061403508772,
+        "predicted_per_second": 27.84692010620913
+      },
+      "scenario": "multi8k",
+      "chars": 4170,
+      "messages": 11,
+      "label": "opt5-ctx16k",
+      "extra": {}
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "model": "qwen4-35b-a3b-compact",
+  "label": "opt1-prefill8192",
+  "base_url": "http://127.0.0.1:8095",
+  "time": "2026-12-30 11:33:38",
+  "results": [
+    {
+      "wall_s": 40.55,
+      "ttft_s": 39.553,
+      "prompt_tokens": 79,
+      "completion_tokens": 66,
+      "decode_tok_s": 66.22,
+      "prefill_tok_s_est": 2.0,
+      "reply": "42",
+      "reasoning_chars": 233,
+      "usage": {
+        "prompt_tokens": 79,
+        "completion_tokens": 66,
+        "total_tokens": 145,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 63
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 79,
+        "prompt_ms": 484.4,
+        "prompt_per_token_ms": 6.132,
+        "prompt_per_second": 163.1,
+        "predicted_n": 66,
+        "predicted_ms": 1008.7,
+        "predicted_per_token_ms": 15.283,
+        "predicted_per_second": 65.4,
+        "draft_n": 2,
+        "draft_n_accepted": 1
+      },
+      "scenario": "short",
+      "chars": 76,
+      "messages": 1,
+      "label": "opt1-prefill8192",
+      "extra": {}
+    },
+    {
+      "wall_s": 2.242,
+      "ttft_s": 1.732,
+      "prompt_tokens": 3979,
+      "completion_tokens": 34,
+      "decode_tok_s": 66.74,
+      "prefill_tok_s_est": 2297.2,
+      "reply": "42",
+      "reasoning_chars": 91,
+      "usage": {
+        "prompt_tokens": 3979,
+        "completion_tokens": 34,
+        "total_tokens": 4013,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3979,
+        "prompt_ms": 1700.0,
+        "prompt_per_token_ms": 0.427,
+        "prompt_per_second": 2340.6,
+        "predicted_n": 34,
+        "predicted_ms": 524.6,
+        "predicted_per_token_ms": 15.429,
+        "predicted_per_second": 64.8,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "scenario": "long8k",
+      "chars": 5176,
+      "messages": 1,
+      "label": "opt1-prefill8192",
+      "extra": {}
+    },
+    {
+      "wall_s": 7.11,
+      "ttft_s": 6.578,
+      "prompt_tokens": 16069,
+      "completion_tokens": 34,
+      "decode_tok_s": 63.91,
+      "prefill_tok_s_est": 2442.9,
+      "reply": "42",
+      "reasoning_chars": 91,
+      "usage": {
+        "prompt_tokens": 16069,
+        "completion_tokens": 34,
+        "total_tokens": 16103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 16069,
+        "prompt_ms": 6554.5,
+        "prompt_per_token_ms": 0.408,
+        "prompt_per_second": 2451.6,
+        "predicted_n": 34,
+        "predicted_ms": 547.1,
+        "predicted_per_token_ms": 16.091,
+        "predicted_per_second": 62.1,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "scenario": "long32k",
+      "chars": 20986,
+      "messages": 1,
+      "label": "opt1-prefill8192",
+      "extra": {}
+    },
+    {
+      "wall_s": 1.834,
+      "ttft_s": 1.453,
+      "prompt_tokens": 3269,
+      "completion_tokens": 25,
+      "decode_tok_s": 65.55,
+      "prefill_tok_s_est": 2250.3,
+      "reply": "42",
+      "reasoning_chars": 52,
+      "usage": {
+        "prompt_tokens": 3269,
+        "completion_tokens": 25,
+        "total_tokens": 3294,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 22
+        },
+        "service_tier": "standard"
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 3269,
+        "prompt_ms": 1395.5,
+        "prompt_per_token_ms": 0.427,
+        "prompt_per_second": 2342.5,
+        "predicted_n": 25,
+        "predicted_ms": 397.3,
+        "predicted_per_token_ms": 15.892,
+        "predicted_per_second": 62.9,
+        "draft_n": 0,
+        "draft_n_accepted": 0
+      },
+      "scenario": "multi8k",
+      "chars": 4170,
+      "messages": 11,
+      "label": "opt1-prefill8192",
+      "extra": {}
+    }
+  ]
+}
