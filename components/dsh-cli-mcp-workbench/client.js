@@ -83,6 +83,19 @@ window.__ModuleLoader__.load({
 .dcm-ddTag{flex:none;font-size:10.5px;color:#8a8f99}
 .dcm-ddEmpty{padding:18px 12px;text-align:center;color:#8a8f99;font-size:12.5px}
 .dcm-ddLoading{padding:18px 12px;text-align:center;color:#8a8f99;font-size:12.5px}
+.dcm-ddArrow{flex:none;width:18px;padding:3px 0;text-align:center;color:#8a8f99;font-size:11px;cursor:pointer;border-radius:4px}
+.dcm-ddArrow:hover{color:var(--dsw-alias-accent,#2e7cf6);background:rgba(46,124,246,.10)}
+.dcm-submenu{position:fixed;z-index:2147482100;width:330px;max-width:calc(100vw - 16px);max-height:min(62vh,480px);display:flex;flex-direction:column;background:var(--dsw-alias-bg-base,#fff);color:var(--dsw-alias-label-primary,#1f2329);border:1px solid rgba(0,0,0,.12);border-radius:10px;box-shadow:0 12px 36px rgba(0,0,0,.18);overflow:hidden;font-family:system-ui,'Microsoft YaHei',sans-serif;font-size:13px}
+.dcm-subHead{flex:none;padding:9px 11px 7px;border-bottom:1px solid rgba(0,0,0,.07);background:rgba(127,127,127,.05)}
+.dcm-subTitle{font-size:12px;font-weight:700;font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcm-subHint{font-size:11px;color:#8a8f99;margin-top:2px}
+.dcm-subBody{flex:1;min-height:0;overflow:auto;padding:5px}
+.dcm-subItem{display:flex;flex-direction:column;gap:2px;width:100%;padding:7px 9px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.dcm-subItem:hover{background:rgba(127,127,127,.12)}
+.dcm-subName{font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;color:var(--dsw-alias-accent,#2e7cf6)}
+.dcm-subDesc{font-size:11.5px;color:#6b7280;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dcm-subAll{margin:5px 4px 2px;width:calc(100% - 8px);padding:7px 9px;border:0;border-top:1px solid rgba(0,0,0,.07);border-radius:0 0 6px 6px;background:transparent;color:#6b7280;font:inherit;font-size:11.5px;text-align:left;cursor:pointer}
+.dcm-subAll:hover{color:var(--dsw-alias-accent,#2e7cf6)}
 `;
 
     function installCss() {
@@ -308,7 +321,7 @@ window.__ModuleLoader__.load({
           .catch(function (e) { showToast(String(e.message || e)); });
       };
 
-      if (s.skill) {
+      if (s.skill && s.skill.origin !== 'mcp') {
         return h('div', { className: 'dcc-root' },
           h(SkillRunner, { skill: s.skill, onBack: function () { setStore({ skill: null }); } }),
           toast === '' ? null : h('div', { className: 'dcc-toast' }, toast));
@@ -320,7 +333,7 @@ window.__ModuleLoader__.load({
       const allSkills = skills && Array.isArray(skills.all) ? skills.all : [];
       const q = skillQuery.trim().toLowerCase();
       const filteredAll = (q === '' ? allSkills : allSkills.filter(function (sk) { return (sk.name + ' ' + sk.description).toLowerCase().indexOf(q) >= 0; })).slice(0, 80);
-      const pickSkill = function (sk) { setStore({ skill: { name: sk.name, description: sk.description || '' } }); };
+      const pickSkill = function (sk) { setStore({ skill: { name: sk.name, description: sk.description || '', origin: 'cli', target: currentId } }); };
 
       const skillRow = function (sk) {
         return h('button', { type: 'button', key: sk.name, className: 'dcc-skill', onClick: function () { pickSkill(sk); } },
@@ -403,6 +416,7 @@ window.__ModuleLoader__.load({
       const [text, setText] = useState('');
       const [busy, setBusy] = useState(false);
       const [runError, setRunError] = useState('');
+      const [mcpSkills, setMcpSkills] = useState(null);
       const alive = useRef(true);
 
       const load = useCallback(async function () {
@@ -419,7 +433,15 @@ window.__ModuleLoader__.load({
       const servers = Array.isArray(data && data.servers) ? data.servers : [];
       const current = servers.find(function (sv) { return sv.name === s.mcp; }) || servers[0] || null;
       const currentName = current ? current.name : '';
-      useEffect(function () { setText(''); setRunError(''); setBusy(false); }, [currentName]);
+      useEffect(function () {
+        setText(''); setRunError(''); setBusy(false); setMcpSkills(null);
+        if (currentName === '') return undefined;
+        let cancelled = false;
+        api('/skills/list?mcp=' + encodeURIComponent(currentName))
+          .then(function (payload) { if (!cancelled) setMcpSkills(payload); })
+          .catch(function () { if (!cancelled) setMcpSkills({ related: [], all: [] }); });
+        return function () { cancelled = true; };
+      }, [currentName]);
 
       const run = async function () {
         const input = text.trim();
@@ -431,6 +453,13 @@ window.__ModuleLoader__.load({
           await launchSession(PLUGIN_CTX, prompt, 'MCP·' + current.name);
         } catch (e) { setRunError(String(e && e.message ? e.message : e)); setBusy(false); }
       };
+
+      if (s.skill && s.skill.origin === 'mcp') {
+        return h('div', { className: 'dcc-root' },
+          h(SkillRunner, { skill: s.skill, onBack: function () { setStore({ skill: null }); } }));
+      }
+
+      const mcpRelated = mcpSkills && Array.isArray(mcpSkills.related) ? mcpSkills.related : [];
 
       return h('div', { className: 'dcc-root' },
         h('header', { className: 'dcc-head' },
@@ -461,6 +490,16 @@ window.__ModuleLoader__.load({
                   current.url ? h('div', { className: 'dcc-kv' }, h('span', { className: 'dcc-k' }, '地址'), h('span', { className: 'dcc-v' }, current.url.replace(/\?.*$/, ''))) : null,
                   h('div', { className: 'dcc-kv' }, h('span', { className: 'dcc-k' }, '配置'), h('span', { className: 'dcc-v' }, current.id + ' @ ' + (current.source || 'cordis')))),
                 h('div', { className: 'dcc-card' },
+                  h('div', { className: 'dcc-cardTitle' }, '本 MCP 关联的技能'),
+                  mcpSkills === null ? h('div', { className: 'dcc-desc' }, '读取技能索引…')
+                    : mcpRelated.length === 0 ? h('div', { className: 'dcc-desc' }, '没有关联到专属技能，可直接在下方输入任务交给该 MCP。')
+                    : h('div', { className: 'dcc-skillList' }, mcpRelated.map(function (sk) {
+                        return h('button', { type: 'button', key: sk.name, className: 'dcc-skill', onClick: function () { setStore({ skill: { name: sk.name, description: sk.description || '', origin: 'mcp', target: current.name } }); } },
+                          h('span', { className: 'dcc-skillName' }, '/' + sk.name),
+                          h('span', { className: 'dcc-skillDesc', title: sk.description }, sk.description),
+                          h('span', { className: 'dcc-skillGo' }, '输入任务 →'));
+                      }))),
+                h('div', { className: 'dcc-card' },
                   h('div', { className: 'dcc-cardTitle' }, '交给这个 MCP 执行'),
                   h('textarea', { className: 'dcc-area', value: text, placeholder: '描述要交给「' + current.name + '」完成的任务…', onChange: function (e) { setText(e.target.value); }, onKeyDown: function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); } } }),
                   h('div', { className: 'dcc-runRow' },
@@ -476,7 +515,22 @@ window.__ModuleLoader__.load({
     function installTopMenus() {
       if (typeof document === 'undefined') return function () {};
       let dropdown = null; let currentName = '';
+      let submenu = null; let submenuKey = ''; let submenuShowTimer = null; let submenuHideTimer = null;
+      function closeSubmenu() {
+        if (submenu) { try { submenu.remove(); } catch (e) {} submenu = null; }
+        submenuKey = '';
+      }
+      function scheduleCloseSubmenu() {
+        if (submenuHideTimer) window.clearTimeout(submenuHideTimer);
+        submenuHideTimer = window.setTimeout(function () { submenuHideTimer = null; closeSubmenu(); }, 260);
+      }
+      function cancelCloseSubmenu() {
+        if (submenuHideTimer) { window.clearTimeout(submenuHideTimer); submenuHideTimer = null; }
+      }
       function closeMenu() {
+        if (submenuShowTimer) { window.clearTimeout(submenuShowTimer); submenuShowTimer = null; }
+        cancelCloseSubmenu();
+        closeSubmenu();
         if (dropdown) { try { dropdown.remove(); } catch (e) {} dropdown = null; }
         currentName = '';
         try {
@@ -488,6 +542,7 @@ window.__ModuleLoader__.load({
         if (!dropdown) return;
         const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
         if (dropdown.contains(e.target)) return;
+        if (submenu && submenu.contains(e.target)) return;
         for (let i = 0; i < path.length; i++) {
           const n = path[i];
           if (n && n.getAttribute && n.getAttribute('data-dcm-top')) return;
@@ -501,13 +556,98 @@ window.__ModuleLoader__.load({
         return el;
       }
 
+
       function openCliWorkbench(id) { setStore({ cli: id, skill: null }); closeMenu(); selectPanel(PLUGIN_CTX, 'cli-connector'); }
-      function openMcpWorkbench(name) { setStore({ mcp: name }); closeMenu(); selectPanel(PLUGIN_CTX, 'mcp-workbench'); }
+      function openMcpWorkbench(name) { setStore({ mcp: name, skill: null }); closeMenu(); selectPanel(PLUGIN_CTX, 'mcp-workbench'); }
+
+      function openSkillFromMenu(kind, id, skill) {
+        closeMenu();
+        const origin = kind === 'mcp' ? 'mcp' : 'cli';
+        const payload = { skill: { name: skill.name, description: skill.description || '', origin: origin, target: id } };
+        if (origin === 'mcp') payload.mcp = id; else payload.cli = id;
+        setStore(payload);
+        selectPanel(PLUGIN_CTX, origin === 'mcp' ? 'mcp-workbench' : 'cli-connector');
+      }
+
+      function showSkillSubmenu(row, kind, id, title) {
+        cancelCloseSubmenu();
+        const key = kind + ':' + id;
+        if (submenu && submenuKey === key) return;
+        closeSubmenu();
+        submenuKey = key;
+        const box = mk('div', 'dcm-submenu'); box.setAttribute('role', 'menu'); box.setAttribute('data-dcm-submenu', key);
+        const head = mk('div', 'dcm-subHead');
+        head.appendChild(mk('div', 'dcm-subTitle', title));
+        head.appendChild(mk('div', 'dcm-subHint', '选择技能 → 输入栏直接执行'));
+        box.appendChild(head);
+        const body = mk('div', 'dcm-subBody');
+        body.appendChild(mk('div', 'dcm-ddLoading', '读取关联技能…'));
+        box.appendChild(body);
+        const rect = row.getBoundingClientRect();
+        const width = 330;
+        let left = rect.right + 4;
+        if (left + width > window.innerWidth - 8) left = Math.max(8, rect.left - width - 4);
+        const top = Math.max(8, Math.min(window.innerHeight - 280, rect.top - 4));
+        box.style.left = left + 'px'; box.style.top = top + 'px';
+        box.addEventListener('mouseenter', cancelCloseSubmenu);
+        box.addEventListener('mouseleave', scheduleCloseSubmenu);
+        document.body.appendChild(box); submenu = box;
+        const apiPath = kind === 'mcp'
+          ? '/skills/list?mcp=' + encodeURIComponent(id)
+          : '/skills/list?command=' + encodeURIComponent(id);
+        api(apiPath).then(function (payload) {
+          if (submenu !== box || submenuKey !== key) return;
+          body.innerHTML = '';
+          const related = Array.isArray(payload.related) ? payload.related : [];
+          if (!related.length) {
+            body.appendChild(mk('div', 'dcm-ddEmpty', '暂无关联到该' + (kind === 'mcp' ? ' MCP' : ' CLI') + '的技能'));
+          } else {
+            related.forEach(function (sk) {
+              const item = mk('button', 'dcm-subItem'); item.type = 'button';
+              item.title = sk.description || sk.name;
+              item.appendChild(mk('span', 'dcm-subName', '/' + sk.name));
+              item.appendChild(mk('span', 'dcm-subDesc', sk.description || ''));
+              item.addEventListener('click', function () { openSkillFromMenu(kind, id, sk); });
+              body.appendChild(item);
+            });
+          }
+          const allBtn = mk('button', 'dcm-subAll', '打开工作台 · 全部技能 →'); allBtn.type = 'button';
+          allBtn.addEventListener('click', function () { if (kind === 'mcp') openMcpWorkbench(id); else openCliWorkbench(id); });
+          body.appendChild(allBtn);
+        }).catch(function (e) {
+          if (submenu !== box) return;
+          body.innerHTML = '';
+          body.appendChild(mk('div', 'dcm-ddEmpty', '读取失败：' + String(e && e.message ? e.message : e)));
+        });
+      }
+
+      function armSkillSubmenu(row, kind, id, title, arrow) {
+        row.addEventListener('mouseenter', function () {
+          cancelCloseSubmenu();
+          if (submenuShowTimer) window.clearTimeout(submenuShowTimer);
+          submenuShowTimer = window.setTimeout(function () { submenuShowTimer = null; showSkillSubmenu(row, kind, id, title); }, 90);
+        });
+        row.addEventListener('mouseleave', function () {
+          if (submenuShowTimer) { window.clearTimeout(submenuShowTimer); submenuShowTimer = null; }
+        });
+        if (arrow) {
+          arrow.addEventListener('click', function (ev) {
+            ev.stopPropagation(); ev.preventDefault();
+            if (submenuShowTimer) { window.clearTimeout(submenuShowTimer); submenuShowTimer = null; }
+            cancelCloseSubmenu();
+            const key = kind + ':' + id;
+            if (submenu && submenuKey === key) { closeSubmenu(); return; }
+            showSkillSubmenu(row, kind, id, title);
+          });
+        }
+      }
 
       function renderCliMenu(box, payload) {
         const items = Array.isArray(payload.items) ? payload.items : [];
         const cats = Array.isArray(payload.categories) ? payload.categories : [];
         const body = box.querySelector('.dcm-ddBody');
+        body.addEventListener('mouseleave', scheduleCloseSubmenu);
+        body.addEventListener('scroll', function () { closeSubmenu(); }, { passive: true });
         function cliItem(it) {
           const btn = mk('button', 'dcm-ddItem'); btn.type = 'button';
           btn.title = (it.title || it.id) + (it.description ? ' — ' + it.description : '');
@@ -516,10 +656,15 @@ window.__ModuleLoader__.load({
           btn.appendChild(mk('span', 'dcm-ddName', it.id));
           btn.appendChild(mk('span', 'dcm-ddDesc', it.description || it.title || ''));
           btn.appendChild(mk('span', 'dcm-ddTag', it.status === 'ready' ? '可用' : '缺失'));
+          const arrow = mk('span', 'dcm-ddArrow', '▸'); arrow.title = '展开技能（下一级菜单，可点击）';
+          arrow.setAttribute('role', 'button'); arrow.setAttribute('aria-label', it.id + ' 的技能');
+          btn.appendChild(arrow);
+          armSkillSubmenu(btn, 'cli', it.id, it.id + ' · 技能', arrow);
           btn.addEventListener('click', function () { openCliWorkbench(it.id); });
           return btn;
         }
         function draw(keyword) {
+          closeSubmenu();
           body.innerHTML = '';
           const kw = String(keyword || '').trim().toLowerCase();
           const rows = items.filter(function (it) {
@@ -549,6 +694,8 @@ window.__ModuleLoader__.load({
       function renderMcpMenu(box, payload) {
         const servers = Array.isArray(payload.servers) ? payload.servers : [];
         const body = box.querySelector('.dcm-ddBody'); body.innerHTML = '';
+        body.addEventListener('mouseleave', scheduleCloseSubmenu);
+        body.addEventListener('scroll', function () { closeSubmenu(); }, { passive: true });
         if (!servers.length) { body.appendChild(mk('div', 'dcm-ddEmpty', 'DSH 配置里没有 MCP 服务器')); return; }
         servers.forEach(function (sv) {
           const btn = mk('button', 'dcm-ddItem'); btn.type = 'button';
@@ -558,6 +705,10 @@ window.__ModuleLoader__.load({
           btn.appendChild(mk('span', 'dcm-ddName', sv.name));
           btn.appendChild(mk('span', 'dcm-ddDesc', sv.transport || ''));
           btn.appendChild(mk('span', 'dcm-ddTag', sv.disabled ? '已停用' : '已启用'));
+          const arrow = mk('span', 'dcm-ddArrow', '▸'); arrow.title = '展开技能（下一级菜单，可点击）';
+          arrow.setAttribute('role', 'button'); arrow.setAttribute('aria-label', sv.name + ' 的技能');
+          btn.appendChild(arrow);
+          armSkillSubmenu(btn, 'mcp', sv.name, sv.name + ' · 技能', arrow);
           btn.addEventListener('click', function () { openMcpWorkbench(sv.name); });
           body.appendChild(btn);
         });

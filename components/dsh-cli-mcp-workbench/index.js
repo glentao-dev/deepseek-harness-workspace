@@ -157,11 +157,15 @@ function readSkillIndex() {
   let text;
   try { text = fs.readFileSync(tsv, 'utf8'); } catch { return []; }
   const skills = [];
+  const seen = new Set();
   for (const line of text.split(/\r?\n/)) {
     if (!line.trim()) continue;
     const parts = line.split('\t');
     if (parts.length < 3) continue;
-    skills.push({ name: parts[0].trim(), description: parts[1].trim(), path: parts[2].trim() });
+    const name = parts[0].trim();
+    if (name === '' || seen.has(name)) continue;
+    seen.add(name);
+    skills.push({ name, description: parts[1].trim(), path: parts[2].trim() });
   }
   return skills;
 }
@@ -191,12 +195,55 @@ function skillsRelatedTo(command) {
     if (alias && n === alias) score = 100;
     else if (n === cmd || n === `cli-${cmd}` || n === `${cmd}-cli`) score = 90;
     else if (n.startsWith(`${cmd}-`) || n.startsWith(`${cmd}_`)) score = 70;
-    else if (n === `cli-${cmd}`.replace(/-/g, '-')) score = 90;
-    else if (d.includes(`${cmd} `) || d.includes(` ${cmd}`) || d.includes(`${cmd}，`) || d.includes(`${cmd},`)) score = 40;
+    else if (tokenHits(d, cmd)) score = 40;
     if (score > 0) related.push({ ...skill, score });
   }
   related.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   return related.map(({ score, ...rest }) => rest);
+}
+
+const MCP_SKILL_HINTS = {
+  'wb-capability': ['wb-capability', 'capability', '能力自检'],
+  'bailian-automcp': ['bailian', 'automcp', '百炼', '阿里云'],
+  'fetch': ['fetch', '抓取'],
+  'gemini-web': ['gemini-web', 'gemini', '网页版 gemini'],
+  'knowlp': ['knowlp'],
+  'mcp-connector': ['mcp连接器', 'mcp 连接器', 'dsh-mcp-connector'],
+};
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** ASCII token 按词边界匹配，避免 rag 命中 storage 之类的误关联；中文按子串匹配。 */
+function tokenHits(text, token) {
+  if (/^[a-z0-9_.-]+$/.test(token)) {
+    return new RegExp('(^|[^a-z0-9])' + escapeRegExp(token) + '([^a-z0-9]|$)').test(text);
+  }
+  return text.includes(token);
+}
+
+/** MCP 服务器 → 技能索引里的关联技能（完整服务器名或已知关键词命中技能名/描述）。 */
+function skillsRelatedToMcp(name) {
+  const skills = readSkillIndex();
+  const raw = String(name || '').trim().toLowerCase();
+  if (raw === '') return [];
+  const hints = MCP_SKILL_HINTS[raw] || [];
+  const tokens = [...new Set([raw, ...hints.map((h) => h.toLowerCase())])];
+  const related = [];
+  for (const skill of skills) {
+    const n = skill.name.toLowerCase();
+    const d = skill.description.toLowerCase();
+    let score = 0;
+    for (const token of tokens) {
+      if (n === token) score = Math.max(score, 100);
+      else if (tokenHits(n, token)) score = Math.max(score, 80);
+      else if (tokenHits(d, token)) score = Math.max(score, 50);
+    }
+    if (score > 0) related.push({ ...skill, score });
+  }
+  related.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  return related.slice(0, 12).map(({ score, ...rest }) => rest);
 }
 
 export function apply(ctx) {
@@ -243,11 +290,14 @@ export function apply(ctx) {
               return;
             }
             const command = (url.searchParams.get('command') || '').trim();
+            const mcp = (url.searchParams.get('mcp') || '').trim();
             const all = readSkillIndex();
+            const related = command !== '' ? skillsRelatedTo(command) : mcp !== '' ? skillsRelatedToMcp(mcp) : [];
             writeJson(res, 200, {
               ok: true,
               command,
-              related: command === '' ? [] : skillsRelatedTo(command),
+              mcp,
+              related,
               total: all.length,
               all,
             });

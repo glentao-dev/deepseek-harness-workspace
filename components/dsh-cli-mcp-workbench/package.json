@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-cli-connector",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "CLI / MCP workbench for DeepSeek Harness: standalone CLI and MCP top-bar menus, per-CLI workbench, skill runner input bar, and MCP task launcher.",
+  "description": "CLI / MCP workbench for DeepSeek Harness: standalone CLI and MCP top-bar menus with nested skill submenus, per-CLI workbench, skill runner input bar, and MCP task launcher.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

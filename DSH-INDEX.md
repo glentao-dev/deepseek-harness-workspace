@@ -9,7 +9,7 @@
 ## 组件（components/）
 | 目录 | 说明 | 最近状态（2026-12-31） |
 |---|---|---|
-| `dsh-cli-mcp-workbench/` | `@local/dsh-cli-connector` 0.2.0：CLI / MCP 独立工作台 | 新增：顶栏 CLI/MCP 独立菜单、CLI 下拉列出 36 个本机 CLI、按 CLI 生成工作台（运行命令/技能）、点击技能变输入栏 `/skill` 直接执行、MCP 工作台发起任务；已在本机 DSH 0.4.1-alpha.1 实测 |
+| `dsh-cli-mcp-workbench/` | `@local/dsh-cli-connector` 0.3.0：CLI / MCP 独立工作台（技能二级子菜单） | 顶栏 CLI/MCP 独立菜单、CLI 下拉列出 36 个本机 CLI、按 CLI 生成工作台（运行命令/技能）、**每个 CLI/MCP 行带 `▸` 二级技能子菜单（悬停或点击展开）→ 点击技能变输入栏 `/<skill>` 直接执行**、MCP 工作台含关联技能与任务入口；已在本机 DSH 0.4.1-alpha.1 实测 |
 | `dsh-plugin-screenshot/` | QQ 风格截图插件（.NET WinForms `Shot.exe`） | 修复：框选后 8 个控制点可拖动调整大小、选区内部可拖动移动、工具条跟随；已重新编译并部署 `%LOCALAPPDATA%\dsh-shot\bin\Shot.exe` |
 | `dsh-ui-patch/` | 桌面 UI 补丁脚本 `patch_dsh_ui.py` + `main_extra.js`：侧栏折叠 / 顶栏菜单 / 原生截图菜单与热键 | 既有 |
 | `sidebar-hide-flatten/` | 侧边栏隐藏按键 +「更多」面板一级化 | 既有 |

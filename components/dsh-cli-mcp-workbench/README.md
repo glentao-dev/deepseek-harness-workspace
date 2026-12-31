@@ -1,6 +1,6 @@
 # dsh-cli-mcp-workbench（CLI / MCP 独立工作台）
 
-DSH 0.4.1-alpha.1 本地插件 `@local/dsh-cli-connector` 的 0.2.0 版本：把 CLI 与 MCP 提升为顶栏独立条目，并为每个 CLI / MCP 生成可操作的工作台。
+DSH 0.4.1-alpha.1 本地插件 `@local/dsh-cli-connector` 的 0.3.0 版本：把 CLI 与 MCP 提升为顶栏独立条目，并为每个 CLI / MCP 生成可操作的工作台；**CLI / MCP 下的技能已做成二级子菜单**。
 
 ## 功能
 
@@ -8,6 +8,9 @@ DSH 0.4.1-alpha.1 本地插件 `@local/dsh-cli-connector` 的 0.2.0 版本：把
 - 在桌面端顶栏（`data-windows-menu` 开放 shadow root）注入 `CLI`、`MCP` 两个独立按钮，位于「截图」之后、「插件」之前，不改 app.asar。
 - **CLI 下拉**：实时读取 `/cli-connector/api/list`，按分类分组列出本机 CLI（默认扫描 `~/.dsh/bin` 包装器 + 内置登记表 + 系统 PATH 运行时），支持关键字搜索，显示可用/缺失状态。
 - **MCP 下拉**：从 `~/.dsh/profiles/desktop/cordis.yml` 与 `cordis.patch.yml` 解析 `@deepseek-ai/dsh-mcp-client` 条目，列出每个服务器的名称、传输方式、启用/停用状态。
+- **二级技能子菜单（0.3.0 新增）**：每个 CLI / MCP 行尾有 `▸` 箭头；**鼠标悬停**在该行上，或**点击 `▸` 箭头**，即在右侧展开该 CLI / MCP 的关联技能子菜单（最多 12 条）。点击子菜单里的技能直接打开输入栏（`/<skill>`），提交即新建会话执行；子菜单底部有「打开工作台 · 全部技能 →」。
+- CLI 关联：`manifest.json` 的 `docAlias` + 技能索引名称前缀；英文命令按词边界匹配，避免 `lm` 命中 `film` 之类的误关联。
+- MCP 关联：服务器名 + 关键词表（wb-capability→能力自检/capability；fetch→抓取；gemini-web→gemini；bailian-automcp→百炼；knowlp→knowlp；mcp-connector→mcp连接器）。
 
 ### CLI 工作台（侧栏「CLI」）
 - 下拉选择本机 CLI；显示说明、包装器/入口路径、用法示例。
@@ -53,6 +56,8 @@ Host 插件改动会在修改 profile 的 `cordis.patch.yml` 后热重载；浏�
 - MCP 下拉列出 5 个服务器：wb-capability（已启用）、bailian-automcp / fetch / gemini-web / knowlp（已停用）。
 - 点击 CLI → 打开 CLI 工作台（选中 bid）；「专项技能 · 1」显示 `/cli-bid`。
 - 点击 `/cli-bid` → 出现输入栏；输入「只回复 ok，不执行其它操作」提交 → 新会话「技能·cli-bid」发送 `/cli-bid 只回复 ok，不执行其它操作`，模型回复 ok，界面显示「本回合技能 cli-bid」。
+- 二级子菜单（0.3.0）：CLI 下拉每行带 `▸`；点击 `bid` 的 `▸` 展开 `bid · 技能`，仅列出 `/cli-bid`，点击后进入 `/cli-bid` 输入栏。
+- MCP 下拉点击 `wb-capability` 的 `▸` 展开 `wb-capability · 技能`，列出 `/capability-preflight`、`/cli-bid`；点击 `/capability-preflight` 进入对应输入栏；MCP 工作台也同步显示「本 MCP 关联的技能」卡片。
 - `POST /run {command:'rustyard-zh', args:['--help']}` 返回 exit 0、386 ms、完整帮助文本。
 
 ## 已知边界
