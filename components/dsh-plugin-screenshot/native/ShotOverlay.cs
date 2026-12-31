@@ -133,6 +133,10 @@ namespace DshShot
         int _inkIndex = 2;
         readonly List<Shape> _shapes = new List<Shape>();
         Shape _temp;
+        int _resizeHandle = -1;
+        bool _movingSel;
+        Rectangle _dragOriginSel;
+        Point _dragOriginPt;
 
         // 工具条布局
         const int TB_H = 40, TB_PAD = 6, BTN = 28, GAP = 4, COLW = 30;
@@ -260,8 +264,18 @@ namespace DshShot
                     if (_colorRects[i].Contains(e.Location)) { _inkIndex = i; Invalidate(); return; }
                 return;
             }
-            if (!_sel.Contains(e.Location)) { _dragging = false; _selected = false; _sel = Rectangle.Empty; Invalidate(); return; }
-            if (_tool == Tool.None) return;
+            if (!_sel.Contains(e.Location)) { _dragging = false; _selected = false; _resizeHandle = -1; _movingSel = false; _sel = Rectangle.Empty; Invalidate(); return; }
+            int handle = HitHandle(e.Location);
+            if (handle >= 0)
+            {
+                _dragging = true; _resizeHandle = handle; _movingSel = false;
+                _dragOriginSel = _sel; _dragOriginPt = e.Location; return;
+            }
+            if (_tool == Tool.None)
+            {
+                _dragging = true; _movingSel = true; _resizeHandle = -1;
+                _dragOriginSel = _sel; _dragOriginPt = e.Location; Cursor = Cursors.SizeAll; return;
+            }
             if (_tool == Tool.Text)
             {
                 using (InputBox box = new InputBox())
@@ -286,6 +300,23 @@ namespace DshShot
                 Invalidate();
                 return;
             }
+            if (_dragging && _selected && _resizeHandle >= 0)
+            {
+                ResizeSelection(e.Location);
+                PlaceToolbar();
+                Invalidate();
+                return;
+            }
+            if (_dragging && _selected && _movingSel)
+            {
+                int mdx = e.X - _dragOriginPt.X, mdy = e.Y - _dragOriginPt.Y;
+                int mnx = Math.Max(0, Math.Min(ClientSize.Width - _dragOriginSel.Width, _dragOriginSel.X + mdx));
+                int mny = Math.Max(0, Math.Min(ClientSize.Height - _dragOriginSel.Height, _dragOriginSel.Y + mdy));
+                _sel = new Rectangle(mnx, mny, _dragOriginSel.Width, _dragOriginSel.Height);
+                PlaceToolbar();
+                Invalidate();
+                return;
+            }
             if (_dragging && _temp != null)
             {
                 _temp.End = e.Location;
@@ -293,12 +324,22 @@ namespace DshShot
                 Invalidate();
                 return;
             }
+            if (_selected)
+            {
+                int hover = HitHandle(e.Location);
+                if (hover >= 0) { Cursor = HandleCursor(hover); base.OnMouseMove(e); return; }
+            }
             Cursor = _selected && _sel.Contains(e.Location) && _tool == Tool.None ? Cursors.SizeAll : Cursors.Cross;
             base.OnMouseMove(e);
         }
 
         protected override void OnMouseUp(MouseEventArgs e)
         {
+            if (_resizeHandle >= 0 || _movingSel)
+            {
+                _dragging = false; _resizeHandle = -1; _movingSel = false;
+                PlaceToolbar(); Invalidate(); return;
+            }
             if (!_selected && _dragging)
             {
                 _dragging = false;
@@ -325,9 +366,11 @@ namespace DshShot
             if (y + TB_H + 50 > cs.Height) y = Math.Max(4, _sel.Top - TB_H - 8);
             if (y < 4) y = 4;
             int x = Math.Max(4, Math.Min(_sel.Left, cs.Width - _tb.Width - 4));
+            int oldTbX = _tb.X;
             MoveRect(ref _tb, x, y);
+            int dx = _tb.X - oldTbX;
             MoveRect(ref _colorStrip, _tb.X + TB_PAD, _tb.Bottom + 6);
-            for (int i = 0; i < _toolRects.Length; i++) MoveRect(ref _toolRects[i], _toolRects[i].X + (_tb.X - _tb.X), _tb.Y + (TB_H - BTN) / 2);
+            for (int i = 0; i < _toolRects.Length; i++) MoveRect(ref _toolRects[i], _toolRects[i].X + dx, _tb.Y + (TB_H - BTN) / 2);
             ReflowButtons();
         }
 
@@ -348,6 +391,73 @@ namespace DshShot
             int x = Math.Min(a.X, b.X), y = Math.Min(a.Y, b.Y);
             int w = Math.Abs(a.X - b.X), h = Math.Abs(a.Y - b.Y);
             return new Rectangle(x, y, w, h);
+        }
+
+        int HitHandle(Point p)
+        {
+            if (!_selected) return -1;
+            int tol = 8;
+            Point[] pts = HandlePoints(_sel);
+            for (int i = 0; i < pts.Length; i++)
+            {
+                if (Math.Abs(p.X - pts[i].X) <= tol && Math.Abs(p.Y - pts[i].Y) <= tol) return i;
+            }
+            return -1;
+        }
+
+        static Point[] HandlePoints(Rectangle r)
+        {
+            return new Point[] {
+                new Point(r.Left, r.Top), new Point(r.Right, r.Top),
+                new Point(r.Left, r.Bottom), new Point(r.Right, r.Bottom),
+                new Point(r.Left + r.Width / 2, r.Top), new Point(r.Left + r.Width / 2, r.Bottom),
+                new Point(r.Left, r.Top + r.Height / 2), new Point(r.Right, r.Top + r.Height / 2)
+            };
+        }
+
+        static Cursor HandleCursor(int handle)
+        {
+            switch (handle)
+            {
+                case 0: case 3: return Cursors.SizeNWSE;
+                case 1: case 2: return Cursors.SizeNESW;
+                case 4: case 5: return Cursors.SizeNS;
+                default: return Cursors.SizeWE;
+            }
+        }
+
+        void ResizeSelection(Point p)
+        {
+            Rectangle r = _dragOriginSel;
+            int dx = p.X - _dragOriginPt.X, dy = p.Y - _dragOriginPt.Y;
+            int l = r.Left, t = r.Top, rt = r.Right, b = r.Bottom;
+            switch (_resizeHandle)
+            {
+                case 0: l += dx; t += dy; break;
+                case 1: rt += dx; t += dy; break;
+                case 2: l += dx; b += dy; break;
+                case 3: rt += dx; b += dy; break;
+                case 4: t += dy; break;
+                case 5: b += dy; break;
+                case 6: l += dx; break;
+                case 7: rt += dx; break;
+            }
+            l = Math.Max(0, Math.Min(ClientSize.Width, l));
+            rt = Math.Max(0, Math.Min(ClientSize.Width, rt));
+            t = Math.Max(0, Math.Min(ClientSize.Height, t));
+            b = Math.Max(0, Math.Min(ClientSize.Height, b));
+            int minSize = 8;
+            if (rt - l < minSize)
+            {
+                if (_resizeHandle == 0 || _resizeHandle == 2 || _resizeHandle == 6) l = Math.Max(0, rt - minSize);
+                else rt = Math.Min(ClientSize.Width, l + minSize);
+            }
+            if (b - t < minSize)
+            {
+                if (_resizeHandle == 0 || _resizeHandle == 1 || _resizeHandle == 4) t = Math.Max(0, b - minSize);
+                else b = Math.Min(ClientSize.Height, t + minSize);
+            }
+            _sel = new Rectangle(l, t, rt - l, b - t);
         }
 
         Tool HitTool(Point p)

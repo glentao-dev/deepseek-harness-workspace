@@ -14,6 +14,20 @@ using Microsoft.Win32;
 
 namespace DshShot
 {
+    internal static class Dbg
+    {
+        public static void Log(string message)
+        {
+            try
+            {
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "dsh-shot");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(Path.Combine(dir, "shot.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " " + message + Environment.NewLine);
+            }
+            catch { }
+        }
+    }
+
     internal static class Program
     {
         [STAThread]

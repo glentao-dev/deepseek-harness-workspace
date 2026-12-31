@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CLI connector",
+    "description": "Lists local command-line entries from ~/.dsh/bin in the sidebar: inspect the wrapper and target, run a read-only health check, and copy commands, alongside the MCP connector.",
+    "detail": "docs/DETAIL.md"
+  }
+}

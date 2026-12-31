@@ -1,0 +1,3 @@
+- insert:
+    - id: cli-connector
+      name: '@local/dsh-cli-connector'
