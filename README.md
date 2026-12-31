@@ -25,7 +25,8 @@
   - `awesome-dsh-plugin/`
   - `rustyard-zh/` — 支持 DSH 加载的周边项目
 
-## 一页总览
+## 文档
+- 设计说明（含功能截图）：[`DESIGN.md`](./DESIGN.md)
 - 全部 DSH 相关组件、项目、上游反馈与本地路径的合并清单见 [`DSH-INDEX.md`](./DSH-INDEX.md)。
 
 ## 上游反馈（已提交到 deepseek-ai/deepseek-harness Discussions）
