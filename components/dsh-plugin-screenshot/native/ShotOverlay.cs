@@ -137,6 +137,8 @@ namespace DshShot
         bool _movingSel;
         Rectangle _dragOriginSel;
         Point _dragOriginPt;
+        readonly System.Windows.Forms.Timer _paintTimer = new System.Windows.Forms.Timer();
+        bool _paintPending;
 
         // 工具条布局
         const int TB_H = 40, TB_PAD = 6, BTN = 28, GAP = 4, COLW = 30;
@@ -167,6 +169,25 @@ namespace DshShot
             Bounds = new Rectangle(b.X, b.Y, b.Width, b.Height);
             BuildLayout();
             _shot = Rescale(full, b.Size);
+            _paintTimer.Interval = 15;
+            _paintTimer.Tick += delegate { _paintTimer.Stop(); _paintPending = false; Invalidate(); Update(); };
+        }
+
+        // 拖动时最多约 60 帧/秒重绘：既避免 WM_PAINT 被连续鼠标消息饿死，也避免每个鼠标事件都整屏重画。
+        void QueuePaint()
+        {
+            if (_paintPending) return;
+            _paintPending = true;
+            _paintTimer.Stop();
+            _paintTimer.Start();
+        }
+
+        void PaintNow()
+        {
+            _paintPending = false;
+            _paintTimer.Stop();
+            Invalidate();
+            Update();
         }
 
         Bitmap Rescale(Bitmap src, Size size)
@@ -224,10 +245,17 @@ namespace DshShot
             if (e.Control && e.KeyCode == Keys.C) { if (_selected) { Cancelled = false; CopyAndClose(copy: true, save: false); } return; }
             if (e.Control && e.KeyCode == Keys.S) { if (_selected) { Cancelled = false; CopyAndClose(copy: true, save: true); } return; }
             if (e.KeyCode == Keys.Enter) { if (_selected) { Cancelled = false; CopyAndClose(copy: true, save: true); } return; }
-            if (e.Control && e.KeyCode == Keys.Z) { if (_shapes.Count > 0) { _shapes.RemoveAt(_shapes.Count - 1); Invalidate(); } return; }
-            if (e.KeyCode == Keys.A && e.Control) { _sel = new Rectangle(0, 0, ClientSize.Width, ClientSize.Height); _selected = true; Invalidate(); return; }
+            if (e.Control && e.KeyCode == Keys.Z) { if (_shapes.Count > 0) { _shapes.RemoveAt(_shapes.Count - 1); PaintNow(); } return; }
+            if (e.KeyCode == Keys.A && e.Control) { _sel = new Rectangle(0, 0, ClientSize.Width, ClientSize.Height); _selected = true; PlaceToolbar(); PaintNow(); return; }
             if (_tool == Tool.Text && e.KeyCode == Keys.Enter) return;
             base.OnKeyDown(e);
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            _paintTimer.Stop();
+            _paintTimer.Dispose();
+            base.OnFormClosed(e);
         }
 
         protected override bool IsInputKey(Keys k)
@@ -244,37 +272,48 @@ namespace DshShot
             if (!_selected)
             {
                 if (_tb.Contains(e.Location)) { return; }
-                _start = e.Location; _dragging = true; _sel = new Rectangle(e.Location, Size.Empty);
-                Invalidate(); return;
+                _start = e.Location; _dragging = true; _selected = false; _resizeHandle = -1; _movingSel = false;
+                _sel = new Rectangle(e.Location, Size.Empty);
+                PaintNow(); return;
             }
             Tool t = HitTool(e.Location);
             if (t != Tool.None)
             {
                 if (t == _tool) { _tool = Tool.None; }
                 else { _tool = t; }
-                _temp = null; Invalidate(); return;
+                _temp = null; PaintNow(); return;
             }
-            if (_btnUndo.Contains(e.Location)) { if (_shapes.Count > 0) _shapes.RemoveAt(_shapes.Count - 1); Invalidate(); return; }
+            if (_btnUndo.Contains(e.Location)) { if (_shapes.Count > 0) _shapes.RemoveAt(_shapes.Count - 1); PaintNow(); return; }
             if (_btnCancel.Contains(e.Location)) { Cancelled = true; Close(); return; }
             if (_btnSave.Contains(e.Location)) { Cancelled = false; CopyAndClose(copy: true, save: true); return; }
             if (_btnCopy.Contains(e.Location)) { Cancelled = false; CopyAndClose(copy: true, save: false); return; }
             if (_colorStrip.Contains(e.Location))
             {
                 for (int i = 0; i < _colorRects.Length; i++)
-                    if (_colorRects[i].Contains(e.Location)) { _inkIndex = i; Invalidate(); return; }
+                    if (_colorRects[i].Contains(e.Location)) { _inkIndex = i; PaintNow(); return; }
                 return;
             }
-            if (!_sel.Contains(e.Location)) { _dragging = false; _selected = false; _resizeHandle = -1; _movingSel = false; _sel = Rectangle.Empty; Invalidate(); return; }
+            // 控制点有一半在选区边界外，必须先做控制点命中测试，再判断“点在选择区外取消选择”。
             int handle = HitHandle(e.Location);
             if (handle >= 0)
             {
                 _dragging = true; _resizeHandle = handle; _movingSel = false;
-                _dragOriginSel = _sel; _dragOriginPt = e.Location; return;
+                _dragOriginSel = _sel; _dragOriginPt = e.Location;
+                Cursor = HandleCursor(handle);
+                Capture = true;
+                return;
+            }
+            if (!_sel.Contains(e.Location))
+            {
+                _dragging = false; _selected = false; _resizeHandle = -1; _movingSel = false;
+                _sel = Rectangle.Empty; Cursor = Cursors.Cross;
+                PaintNow(); return;
             }
             if (_tool == Tool.None)
             {
                 _dragging = true; _movingSel = true; _resizeHandle = -1;
-                _dragOriginSel = _sel; _dragOriginPt = e.Location; Cursor = Cursors.SizeAll; return;
+                _dragOriginSel = _sel; _dragOriginPt = e.Location;
+                Cursor = Cursors.SizeAll; Capture = true; return;
             }
             if (_tool == Tool.Text)
             {
@@ -297,14 +336,14 @@ namespace DshShot
             if (_dragging && !_selected)
             {
                 _sel = RectFromPoints(_start, e.Location);
-                Invalidate();
+                QueuePaint();
                 return;
             }
             if (_dragging && _selected && _resizeHandle >= 0)
             {
                 ResizeSelection(e.Location);
-                PlaceToolbar();
-                Invalidate();
+                // 拖动期间工具条保持原位，松手后再重新定位，避免按钮闪烁/消失。
+                QueuePaint();
                 return;
             }
             if (_dragging && _selected && _movingSel)
@@ -313,15 +352,14 @@ namespace DshShot
                 int mnx = Math.Max(0, Math.Min(ClientSize.Width - _dragOriginSel.Width, _dragOriginSel.X + mdx));
                 int mny = Math.Max(0, Math.Min(ClientSize.Height - _dragOriginSel.Height, _dragOriginSel.Y + mdy));
                 _sel = new Rectangle(mnx, mny, _dragOriginSel.Width, _dragOriginSel.Height);
-                PlaceToolbar();
-                Invalidate();
+                QueuePaint();
                 return;
             }
             if (_dragging && _temp != null)
             {
                 _temp.End = e.Location;
                 if (_temp.Tool == Tool.Pen || _temp.Tool == Tool.Highlighter) _temp.Points.Add(e.Location);
-                Invalidate();
+                QueuePaint();
                 return;
             }
             if (_selected)
@@ -337,17 +375,17 @@ namespace DshShot
         {
             if (_resizeHandle >= 0 || _movingSel)
             {
-                _dragging = false; _resizeHandle = -1; _movingSel = false;
-                PlaceToolbar(); Invalidate(); return;
+                _dragging = false; _resizeHandle = -1; _movingSel = false; Capture = false;
+                PlaceToolbar(); PaintNow(); return;
             }
             if (!_selected && _dragging)
             {
                 _dragging = false;
                 _sel = RectFromPoints(_start, e.Location);
-                if (_sel.Width < 3 || _sel.Height < 3) { _sel = Rectangle.Empty; Invalidate(); return; }
+                if (_sel.Width < 3 || _sel.Height < 3) { _sel = Rectangle.Empty; PaintNow(); return; }
                 _selected = true;
                 PlaceToolbar();
-                Invalidate();
+                PaintNow();
                 return;
             }
             if (_dragging && _temp != null)
@@ -355,7 +393,7 @@ namespace DshShot
                 _temp.End = e.Location;
                 if (_temp.IsBigEnough()) _shapes.Add(_temp);
                 _temp = null; _dragging = false;
-                Invalidate();
+                PaintNow();
             }
         }
 
@@ -547,53 +585,68 @@ namespace DshShot
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            int cw = ClientSize.Width, ch = ClientSize.Height;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.InterpolationMode = InterpolationMode.NearestNeighbor;
-            g.PixelOffsetMode = PixelOffsetMode.Half;
-            if (_shot != null) g.DrawImage(_shot, new Rectangle(0, 0, ClientSize.Width, ClientSize.Height));
+            if (_shot != null)
+            {
+                g.InterpolationMode = InterpolationMode.NearestNeighbor;
+                g.PixelOffsetMode = PixelOffsetMode.Half;
+                g.DrawImage(_shot, new Rectangle(0, 0, cw, ch));
+            }
 
+            Rectangle r = _sel;
+            bool hasArea = r.Width > 0 && r.Height > 0;
+            bool showSel = _selected || (_dragging && hasArea);
             using (SolidBrush mask = new SolidBrush(Color.FromArgb(150, 10, 14, 20)))
             {
-                if (_selected)
+                if (showSel && hasArea)
                 {
-                    Rectangle top = new Rectangle(0, 0, ClientSize.Width, _sel.Top);
-                    Rectangle bottom = new Rectangle(0, _sel.Bottom, ClientSize.Width, ClientSize.Height - _sel.Bottom);
-                    Rectangle left = new Rectangle(0, _sel.Top, _sel.Left, _sel.Height);
-                    Rectangle right = new Rectangle(_sel.Right, _sel.Top, ClientSize.Width - _sel.Right, _sel.Height);
-                    g.FillRectangle(mask, top); g.FillRectangle(mask, bottom); g.FillRectangle(mask, left); g.FillRectangle(mask, right);
+                    int topH = Math.Max(0, Math.Min(ch, r.Top));
+                    int bottomY = Math.Max(0, Math.Min(ch, r.Bottom));
+                    int midTop = Math.Max(0, Math.Min(ch, r.Top));
+                    int midH = Math.Max(0, bottomY - midTop);
+                    Rectangle top = new Rectangle(0, 0, cw, topH);
+                    Rectangle bottom = new Rectangle(0, bottomY, cw, Math.Max(0, ch - bottomY));
+                    Rectangle left = new Rectangle(0, midTop, Math.Max(0, Math.Min(cw, r.Left)), midH);
+                    Rectangle right = new Rectangle(Math.Max(0, Math.Min(cw, r.Right)), midTop, Math.Max(0, cw - r.Right), midH);
+                    if (top.Height > 0) g.FillRectangle(mask, top);
+                    if (bottom.Height > 0) g.FillRectangle(mask, bottom);
+                    if (left.Width > 0 && left.Height > 0) g.FillRectangle(mask, left);
+                    if (right.Width > 0 && right.Height > 0) g.FillRectangle(mask, right);
                 }
                 else g.FillRectangle(mask, ClientRectangle);
             }
 
             if (_shot == null) return;
 
-            if (_selected)
+            if (showSel && hasArea)
             {
                 using (Pen p = new Pen(Color.FromArgb(0, 150, 255), 1.6f))
                 {
                     p.DashStyle = DashStyle.Solid;
-                    g.DrawRectangle(p, _sel.X, _sel.Y, _sel.Width, _sel.Height);
+                    g.DrawRectangle(p, r.X, r.Y, r.Width, r.Height);
                 }
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                DrawHandles(g, _sel);
+                if (_selected) DrawHandles(g, r);
                 using (Font f = new Font("Microsoft YaHei UI", 9f))
                 using (SolidBrush b = new SolidBrush(Color.White))
                 {
-                    string label = _sel.Width.ToString() + " × " + _sel.Height.ToString();
+                    string label = r.Width.ToString() + " × " + r.Height.ToString();
                     SizeF sz = g.MeasureString(label, f);
-                    float lx = _sel.Left + 4, ly = _sel.Top - sz.Height - 6;
-                    if (ly < 2) ly = _sel.Top + 4;
+                    float lx = r.Left + 4, ly = r.Top - sz.Height - 6;
+                    if (ly < 2) ly = r.Top + 4;
                     using (SolidBrush bg = new SolidBrush(Color.FromArgb(180, 0, 0, 0)))
                         g.FillRectangle(bg, lx - 3, ly - 1, sz.Width + 6, sz.Height + 2);
                     g.DrawString(label, f, b, lx, ly);
                 }
-                // 标注
-                foreach (Shape s in _shapes) DrawShape(g, s, 1f);
-                if (_temp != null) DrawShape(g, _temp, 1f);
-                DrawToolbar(g);
+                if (_selected)
+                {
+                    // 标注
+                    foreach (Shape s in _shapes) DrawShape(g, s, 1f);
+                    if (_temp != null) DrawShape(g, _temp, 1f);
+                    DrawToolbar(g);
+                }
             }
-            else
+            else if (!_selected && !_dragging)
             {
                 using (Font f = new Font("Microsoft YaHei UI", 10f))
                 using (SolidBrush b = new SolidBrush(Color.FromArgb(220, 255, 255, 255)))
@@ -601,8 +654,8 @@ namespace DshShot
                     string tip = "拖动鼠标框选区域      Esc / 右键取消      Ctrl+A 全屏";
                     SizeF sz = g.MeasureString(tip, f);
                     using (SolidBrush bg = new SolidBrush(Color.FromArgb(170, 0, 0, 0)))
-                        g.FillRectangle(bg, (ClientSize.Width - sz.Width) / 2 - 14, 40, sz.Width + 28, sz.Height + 12);
-                    g.DrawString(tip, f, b, (ClientSize.Width - sz.Width) / 2, 46);
+                        g.FillRectangle(bg, (cw - sz.Width) / 2 - 14, 40, sz.Width + 28, sz.Height + 12);
+                    g.DrawString(tip, f, b, (cw - sz.Width) / 2, 46);
                 }
             }
         }
