@@ -408,6 +408,7 @@ namespace DshShot
             MoveRect(ref _tb, x, y);
             int dx = _tb.X - oldTbX;
             MoveRect(ref _colorStrip, _tb.X + TB_PAD, _tb.Bottom + 6);
+            for (int i = 0; i < _colorRects.Length; i++) _colorRects[i] = new Rectangle(_colorStrip.X + 6 + i * (COLW + 6), _colorStrip.Y + 6, COLW, COLW);
             for (int i = 0; i < _toolRects.Length; i++) MoveRect(ref _toolRects[i], _toolRects[i].X + dx, _tb.Y + (TB_H - BTN) / 2);
             ReflowButtons();
         }

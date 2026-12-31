@@ -11,3 +11,13 @@
 
 ### 期望
 希望宿主原生支持该折叠按钮，并考虑让「更多」中的面板默认一级展示，或提供「固定全部/平铺全部」的设置项。
+
+## 功能截图 / Screenshot
+
+![sidebar-hide-flatten screenshot](../../docs/images/plugins/sidebar-hide-flatten.png)
+
+侧栏「隐藏功能 / 展开功能」折叠按钮与面板一级化列表（仅保留菜单列，已裁去个人会话与账户区）。
+
+Sidebar hide/show toggle and flattened panel list (menu column only; personal sessions and account area excluded).
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.

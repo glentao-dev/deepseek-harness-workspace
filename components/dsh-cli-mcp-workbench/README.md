@@ -64,3 +64,13 @@ Host 插件改动会在修改 profile 的 `cordis.patch.yml` 后热重载；浏�
 - MCP 工作台只是发起任务入口，不会直接执行 MCP 工具；真正的工具调用由 DSH 会话中的助手完成。
 - 技能索引来自 `skill-index/index.tsv`（本地生成，当前 174 条），新装技能需重建索引后才会出现在「全部技能」。
 - 关联技能匹配是名称/清单启发式；匹配不到时从「全部技能」手动选择。
+
+## 功能截图 / Screenshot
+
+![dsh-cli-mcp-workbench screenshot](../../docs/images/plugins/dsh-cli-mcp-workbench.png)
+
+CLI 工作台（bid）：顶栏 CLI / MCP 独立菜单、本机 CLI 下拉、命令运行区；入口路径已脱敏为 `<user>`。
+
+CLI workbench for `bid`: standalone CLI / MCP top-bar menus, local CLI dropdown and command runner; the entry path is redacted to `<user>`.
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.

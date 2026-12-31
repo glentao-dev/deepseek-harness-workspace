@@ -19,3 +19,13 @@
 
 ### 使用方式
 将源码放入插件目录，运行 `scripts/build-native.ps1` 生成 `bin/Shot.exe`，再在 DSH profile 中通过 `link:` 引入并加入 bundles（`cordis.patch.yml` 已包含热键守护配置）。
+
+## 功能截图 / Screenshot
+
+![dsh-plugin-screenshot screenshot](../../docs/images/plugins/dsh-plugin-screenshot.png)
+
+截图遮罩：选区、8 个缩放控制点、标注工具条与调色板。**界面演示**：由真实 `ShotOverlay.cs` 代码绘制在合成背景上，不含本机屏幕内容。
+
+Screenshot overlay: selection, 8 resize handles, annotation toolbar and color palette. **UI demo** rendered by the real `ShotOverlay.cs` code over a synthetic background; no local screen content.
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.

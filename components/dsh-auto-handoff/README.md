@@ -40,3 +40,13 @@ DeepSeek Harness 客户端插件：当上下文占用达到模型窗口的 85% �
 
 - 插件改动无需重启宿主：客户端 bundle 的 `rev` 随文件内容变化（`67cfd0ff2406` → `4010c8a17f1c` → `3db73d2b5523`），刷新页面即生效。
 - 日志前缀：`[dsh-auto-handoff] continuation session ready <id> nav|sidebar` / `reusing continuation session` / `handoff failed`。
+
+## 功能截图 / Screenshot
+
+![dsh-auto-handoff screenshot](../../docs/images/plugins/dsh-auto-handoff.png)
+
+上下文用量约 85% 时自动压缩总结并新建会话续接任务（**功能示意图**，非真实界面截图）。
+
+Summarizes context at roughly 85% usage and continues in a new session (**feature illustration**, not a real UI capture).
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.

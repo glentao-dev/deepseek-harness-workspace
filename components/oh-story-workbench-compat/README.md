@@ -83,3 +83,13 @@ python .\components\oh-story-workbench-compat\patch_oh_story_client.py --apply  
 
 - 只改本地 profile 里的插件 bundle，不改 DSH 本体，不动插件服务端代码与技能包。
 - 不覆盖短剧 / 游戏 / 视频工作台的媒体生成链路（需各自 Key 与 Python/ffmpeg），本次只验证了渲染层。
+
+## 功能截图 / Screenshot
+
+![oh-story-workbench-compat screenshot](../../docs/images/plugins/oh-story-workbench-compat.png)
+
+修复前后对比：`pendingSubmissions` → `inbox`，恢复 oh-story 工作台渲染（**修复示意图**，非真实界面截图）。
+
+Before/after: `pendingSubmissions` → `inbox` restores the oh-story workbench render (**fix illustration**, not a real UI capture).
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.

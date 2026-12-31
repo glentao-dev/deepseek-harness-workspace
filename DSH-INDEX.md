@@ -4,6 +4,8 @@
 
 ## 统一仓库
 - https://github.com/glentao-dev/deepseek-harness-workspace
+- 设计说明：[DESIGN.md](./DESIGN.md) · [English](./DESIGN.en.md)
+- 插件功能截图（已脱敏，中英双语，每个插件一张）：[docs/SCREENSHOTS.md](./docs/SCREENSHOTS.md)
 - 本地目录：`C:\Users\taole\Documents\deepseek-harness\github\deepseek-harness-workspace`
 
 ## 组件（components/）

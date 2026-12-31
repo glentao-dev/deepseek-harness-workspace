@@ -1,8 +1,11 @@
 # DeepSeek Harness 统一工作台 · 设计说明
 
+简体中文 | [English](./DESIGN.en.md)
+
 > 版本：v1.0（2026-12-31）  
 > 适用环境：Windows 10/11 · DeepSeek Harness 0.4.1-alpha.1（Desktop 44.11.5）  
-> 代码仓库：<https://github.com/glentao-dev/deepseek-harness-workspace>
+> 代码仓库：<https://github.com/glentao-dev/deepseek-harness-workspace>  
+> 截图说明：本文所有截图均**已去除本机敏感信息**（用户名以 `<user>` 代替，侧栏个人会话、账号昵称/头像与余额区域已裁除，或采用合成背景/示意图并明确标注）。每个插件对应一张截图的**中英双语图库**见 [`docs/SCREENSHOTS.md`](./docs/SCREENSHOTS.md)。
 
 ---
 
@@ -123,7 +126,7 @@ flowchart LR
 - 侧栏同时保留 **CLI**、**MCP** 两个独立面板入口，顶栏与侧栏指向同一面板（`cli-connector` / `mcp-workbench`）。
 
 ![侧栏 CLI / MCP 入口](docs/images/sidebar-entries.png)
-*图 1　侧栏新增 CLI、MCP 两个独立入口，顶栏为 CLI / MCP 独立菜单*
+*图 1　侧栏新增 CLI、MCP 两个独立入口（仅保留菜单列，已裁去个人会话与账户区）*
 
 **CLI 下拉**
 
@@ -442,7 +445,7 @@ Copy-Item components/dsh-plugin-screenshot/bin/Shot.exe "$env:LOCALAPPDATA\dsh-s
 
 | 图号 | 文件 | 说明 |
 |---|---|---|
-| 图 1 | `docs/images/sidebar-entries.png` | 侧栏 CLI / MCP 入口 + 顶栏菜单 |
+| 图 1 | `docs/images/sidebar-entries.png` | 侧栏 CLI / MCP 入口（菜单列裁剪，已脱敏） |
 | 图 2 | `docs/images/cli-workbench.png` | CLI 工作台（bid） |
 | 图 3 | `docs/images/mcp-workbench-skills.png` | MCP 工作台关联技能 |
 | 图 4 | `docs/images/cli-skill-submenu.png` | CLI 二级技能子菜单 |
@@ -450,6 +453,8 @@ Copy-Item components/dsh-plugin-screenshot/bin/Shot.exe "$env:LOCALAPPDATA\dsh-s
 | 图 6 | `docs/images/skill-input-bar.png` | CLI 技能输入栏 |
 | 图 7 | `docs/images/skill-executed.png` | 技能直接执行结果 |
 | 图 8 | `docs/images/mcp-skill-input-bar.png` | MCP 技能输入栏 |
+
+> 另见 [`docs/SCREENSHOTS.md`](./docs/SCREENSHOTS.md)：每个插件一张已脱敏功能截图的中英双语图库（8 个组件）。
 
 ## 附录 B　文件清单（核心）
 

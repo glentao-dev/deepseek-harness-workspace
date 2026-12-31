@@ -10,3 +10,13 @@
 
 ### 期望
 希望宿主考虑把常用面板入口提升到标题栏，或开放一组客户端可注册的 `windows.titlebar.menu` 槽位，让插件无需修改 `app.asar` 即可添加菜单。
+
+## 功能截图 / Screenshot
+
+![top-skill-menu screenshot](../../docs/images/plugins/top-skill-menu.png)
+
+顶栏分类快捷菜单局部：截图 / 插件 / 影像 / 技能 / 其他（以及后续加入的 CLI / MCP）。
+
+Local crop of top-bar category menus: Screenshot / Plugins / Media / Skills / Others (plus CLI / MCP added later).
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.

@@ -1,4 +1,4 @@
-﻿# DeepSeek Harness 本地定制组件（提交给 DSH 发布者）
+# DeepSeek Harness 本地定制组件（提交给 DSH 发布者）
 
 适配版本：DSH Desktop 44.11.5（dsh 0.4.1-alpha.1）
 
@@ -19,3 +19,13 @@
 ## 4. 插件兼容适配记录
 - 0.4.1-alpha.1 下通过 `dsh plugin add` 更新：@copylee/dsh-office 1.3.0、@michengai/dsh-skills-manager 1.5.29、dsh-codex-subscription 3.7.0、dsh-connect-workbuddy 5.43.10、dsh-context 0.101.2、dsh-hyperframes 0.15.5、dsh-mcp-connector 0.2.136、dsh-remotion 0.15.0、dsh-tool-discovery 0.8.6、dshmarket 1.89.1、dsh-mnemon 1.0.9、dsh-vision-router 3.8.2。
 - 其余插件当前 npm 最新版仍声明 `engines.dsh < 0.4.1-0`，暂用 `dsh plugin allow-version` 精确版本放行；建议上游放宽到 `>=0.4.1-alpha.1 <0.5.0-0` 或发布兼容版。
+
+## 功能截图 / Screenshot
+
+![dsh-ui-patch screenshot](../../docs/images/plugins/dsh-ui-patch.png)
+
+原生顶栏分类菜单与截图入口（顶栏局部截图）。
+
+Native top-bar category menus and screenshot entry (local crop).
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.

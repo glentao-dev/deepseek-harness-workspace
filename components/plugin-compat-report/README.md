@@ -13,3 +13,13 @@
 ### 建议
 1. 发布 0.4.1-alpha.1 时同步给出插件 `engines.dsh` 推荐范围（如 `>=0.4.1-alpha.1 <0.5.0-0`）。
 2. 考虑把 alpha 补丁版本的兼容判定放宽或提供「兼容模式」，避免用户每次升级都需手工逐项放行。
+
+## 功能截图 / Screenshot
+
+![plugin-compat-report screenshot](../../docs/images/plugins/plugin-compat-report.png)
+
+DSH 0.4.1-alpha.1 插件兼容性反馈与更新记录。本组件为文档型归档，配图为**文档示意图**。
+
+Plugin compatibility findings and updates for DSH 0.4.1-alpha.1. This is a documentation archive; the image is a **documentation illustration**.
+
+> 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.
