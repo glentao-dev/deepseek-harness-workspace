@@ -21,3 +21,7 @@
 - `POST /api/dsh-ui-capture/record/start` / `stop`
 - `GET /api/dsh-ui-capture/record/status` / `file`
 - `GET /api/dsh-ui-capture/health`
+
+## 更新记录
+
+- **2027-01-01**：移除输入框工具栏的重复相机按钮；在页头注册单一「截图 / 录屏」入口（菜单只有截图与录视频）；截图调用本机 QQ 风格 `Shot.exe`，录屏使用 ffmpeg 全屏 H.264 MP4（录制时页头计时 + 右下角停止浮条，停止后自动插入输入框）；录屏输出目录支持 `recordingsDir` 配置；合成界面示意图见 `docs/images/plugins/dsh-ui-capture.png`。

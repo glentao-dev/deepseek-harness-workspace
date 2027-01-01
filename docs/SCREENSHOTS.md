@@ -57,6 +57,12 @@ DSH 0.4.1-alpha.1 插件兼容性反馈与更新记录。本组件为文档型�
 
 修复 `@oh-story/dsh` 在 DSH 0.4.1-alpha.1 的渲染崩溃（`pendingSubmissions` → `inbox` 兼容）。配图为**修复前后示意图**（非真实界面截图）。
 
+### 9. dsh-ui-capture —— 页头截图 / 录屏统一入口
+
+![dsh-ui-capture 功能截图](images/plugins/dsh-ui-capture.png)
+
+会话页头「截图 / 录屏」统一入口：单个截图项调用本机 QQ 风格 `Shot.exe` 拖拽框选/标注，录视频项调用 ffmpeg 录制全屏 H.264 MP4；结果自动插入输入框。配图为**合成界面示意图**（非真实桌面截图，不含本机数据）。
+
 ---
 
 ## English
@@ -111,3 +117,9 @@ Automatically summarizes context at roughly 85% usage and opens a new session to
 ![oh-story-workbench-compat screenshot](images/plugins/oh-story-workbench-compat.png)
 
 Fixes the `@oh-story/dsh` render crash on DSH 0.4.1-alpha.1 (`pendingSubmissions` → `inbox`). The image is a **before/after fix illustration** (not a real UI capture).
+
+### 9. dsh-ui-capture — Unified Header Screenshot / Recording Entry
+
+![dsh-ui-capture screenshot](images/plugins/dsh-ui-capture.png)
+
+Single header Screenshot / Record menu: one screenshot item invokes the local QQ-style `Shot.exe` region selection/annotation; the record-video item captures the full screen with ffmpeg to H.264 MP4; results are inserted into the draft. The image is a **synthetic UI illustration** (not a real desktop capture, no local data).

@@ -34,3 +34,7 @@
 Screenshot overlay: selection, 8 resize handles, annotation toolbar and color palette. **UI demo** rendered by the real `ShotOverlay.cs` code over a synthetic background; no local screen content.
 
 > 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.
+
+## 更新记录
+
+- **2027-01-01**：修复 DSH 0.4.1-alpha.2 的三个截图工具 output JSON Schema（改为顶层 `required`）与热键守护进程 `stdio` 文件描述符；移除 `MouseWand` 全局低级鼠标钩子与重复托盘双击绑定并重编 `Shot.exe`，普通鼠标点击不再触发截图，仅 `Ctrl+Alt+A` 热键、工具或页头菜单触发；新增 `/api/dsh-plugin-screenshot/capture?mode=region` 与 `/api/dsh-plugin-screenshot/last` 路由，供 `dsh-ui-capture` 页头的单一截图入口调用（QQ 式拖拽框选、标注、Enter 确认、Esc/右键取消、自动复制并插入输入框）。

@@ -10,7 +10,8 @@
   - `dsh-ui-patch/` — 桌面 UI 补丁脚本 `patch_dsh_ui.py` + `main_extra.js` + 说明
   - `sidebar-hide-flatten/` — 侧边栏隐藏按键 +「更多」面板一级化方案
   - `top-skill-menu/` — 标题栏「截图 / 插件 / 影像 / 技能 / 其他」分类菜单方案
-  - `dsh-plugin-screenshot/` — QQ 风格截图插件（Windows 原生 `Shot.exe`，适配 DSH 0.4.1-alpha.1；支持框选后拖控制点调整大小 / 拖动位置 / 实时预览）
+  - `dsh-plugin-screenshot/` — QQ 风格截图插件（Windows 原生 `Shot.exe`，适配 DSH 0.4.1-alpha.2；修复输出 schema 与热键守护 stdio，移除会“一点鼠标就截图”的全局鼠标钩子；支持拖拽框选、标注、8 控制点缩放/移动/实时预览，并提供页头截图 HTTP 路由）
+  - `dsh-ui-capture/` — 会话页头「截图 / 录屏」统一入口（`@local/dsh-ui-capture`）：单个截图入口调用本机 QQ 风格 `Shot.exe` 框选/标注并自动插入输入框；ffmpeg 全屏录屏（H.264 MP4）带计时/停止并自动插入；已移除输入框重复相机按钮
   - `dsh-cli-mcp-workbench/` — CLI / MCP 独立工作台插件（顶栏 CLI/MCP 独立菜单 + 本机 CLI 下拉 + 按 CLI 生成工作台 + 二级技能子菜单 + 点击技能直接输入执行 + MCP 任务输入）
   - `plugin-compat-report/` — DSH 0.4.1-alpha.1 插件兼容性反馈与更新记录
   - `dsh-auto-handoff/` — 上下文达到 85% 自动总结并开启新会话续接任务的插件与补丁
@@ -34,6 +35,7 @@
 |---|---|---|
 | **dsh-cli-mcp-workbench** | <img src="./docs/images/plugins/dsh-cli-mcp-workbench.png" width="380" alt="CLI / MCP Workbench"> | 顶栏 CLI / MCP 独立菜单、本机 CLI 下拉、按 CLI 生成工作台（截图路径已脱敏为 `<user>`）。<br>Standalone CLI/MCP menus, local CLI dropdown and per-CLI workbench (path redacted). |
 | **dsh-plugin-screenshot** | <img src="./docs/images/plugins/dsh-plugin-screenshot.png" width="380" alt="Screenshot Overlay"> | 框选、8 控制点缩放、移动与标注工具条；真实 Overlay 代码的合成背景界面演示。<br>Region select, 8 resize handles, move and annotation toolbar; real overlay code on a synthetic background. |
+| **dsh-ui-capture** | <img src="./docs/images/plugins/dsh-ui-capture.png" width="380" alt="Header Capture Menu"> | 会话页头「截图 / 录屏」统一入口：拖拽框选与标注，或全屏录屏；结果自动插入输入框（合成界面示意图）。<br>Single header capture menu: QQ-style region screenshot or full-screen recording, results inserted into the draft (synthetic UI illustration). |
 | **dsh-ui-patch** | <img src="./docs/images/plugins/dsh-ui-patch.png" width="380" alt="Desktop UI Patch"> | 原生顶栏分类菜单与截图入口（顶栏局部）。<br>Native top-bar category menus and screenshot entry (crop). |
 | **sidebar-hide-flatten** | <img src="./docs/images/plugins/sidebar-hide-flatten.png" width="180" alt="Sidebar Collapse"> | 侧栏隐藏/展开按钮与面板一级化列表（仅菜单列）。<br>Sidebar hide/show toggle and flattened panel list (menu column only). |
 | **top-skill-menu** | <img src="./docs/images/plugins/top-skill-menu.png" width="380" alt="Top-bar Category Menus"> | 顶栏分类快捷菜单：截图 / 插件 / 影像 / 技能 / 其他（以及 CLI / MCP）。<br>Top-bar category shortcuts (plus CLI / MCP added later). |
@@ -48,8 +50,8 @@
 
 ## 上游反馈（deepseek-ai/deepseek-harness Discussions）
 - #16977 侧边栏隐藏按键 +「更多」面板一级化
-- #16978 标题栏增加 截图 / 插件 / 影像 / 技能 / 其他 分类菜单
-- #16979 QQ 风格截图插件
+- #16978 标题栏增加 截图 / 插件 / 影像 / 技能 / 其他 分类菜单（2027-01-01 更新：页头统一截图/录屏入口）
+- #16979 QQ 风格截图插件（2027-01-01 更新：修复鼠标钩子“一点即截”，新增页头截图/录屏与 ffmpeg 录屏）
 - #16980 0.4.1-alpha.1 插件兼容性反馈
 - #16982 dsh-auto-handoff：上下文 85% 自动总结 + 新会话续接
 - #16990 oh-story 创作工作台 0.4.1-alpha.1 渲染崩溃定位与修复
