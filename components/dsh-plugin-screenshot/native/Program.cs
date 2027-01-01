@@ -131,7 +131,6 @@ namespace DshShot
         readonly bool _notify;
         readonly string _onSaved;
         readonly NotifyIcon _tray;
-        readonly MouseWand _wand;
         string _key;
         bool _busy;
 
@@ -152,11 +151,6 @@ namespace DshShot
                 Native.RegisterHotKey(Handle, HOTKEY_ID, mods | Native.MOD_NOREPEAT, vk);
             }
 
-            _wand = new MouseWand();
-            _wand.OnSelection = pt =>
-            {
-                BeginInvokeSafe(() => CaptureInteractive(new Rectangle(pt.X, pt.Y, 1, 1)));
-            };
 
             _tray = new NotifyIcon();
             _tray.Icon = MakeTrayIcon();
@@ -172,7 +166,6 @@ namespace DshShot
             auto.Click += ToggleAutostart;
             menu.Items.Add(auto);            menu.Items.Add("退出", null, (s, e) => { _tray.Visible = false; Application.Exit(); });
             _tray.ContextMenuStrip = menu;
-            _tray.DoubleClick += (s, e) => CaptureInteractive(Rectangle.Empty);
             _tray.DoubleClick += (s, e) => CaptureInteractive(Rectangle.Empty);
         }
 

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Composer capture",
+    "description": "Adds a screenshot button and window-wide file drops to the message composer."
+  }
+}

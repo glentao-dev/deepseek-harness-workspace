@@ -403,6 +403,66 @@ function apply(ctx, config) {
       },
     }),
   );
+
+  // Web routes used by the header capture menu (dsh-ui-capture client).
+  // Keeping them here reuses the same QQ-style Shot.exe overlay, serialization
+  // gate and screenshot directory as the screenshot_* tools.
+  let routeLast = null;
+  const web = ctx.get?.("webServer");
+  if (web && typeof web.register === "function") {
+    const sendJson = (res, status, body) => {
+      const data = JSON.stringify(body);
+      res.writeHead(status, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "content-length": Buffer.byteLength(data),
+      });
+      res.end(data);
+    };
+    ctx.effect(() => web.register({
+      kind: "exact",
+      path: "/api/dsh-plugin-screenshot/capture",
+      handler: async (req, res) => {
+        if (req.method !== "POST") return sendJson(res, 405, { ok: false, error: "method not allowed" });
+        let mode = "region";
+        try {
+          const url = new URL(req.url || "/", "http://localhost");
+          mode = url.searchParams.get("mode") || "region";
+        } catch {}
+        if (!["region", "full", "window"].includes(mode)) {
+          return sendJson(res, 400, { ok: false, error: "unsupported mode" });
+        }
+        try {
+          const file = await serialize(() => capture(ready(), { mode, timeoutMs: config.captureTimeoutMs }));
+          routeLast = file;
+          sendJson(res, 200, { ok: true, path: file, name: basename(file), bytes: statSync(file).size });
+        } catch (error) {
+          sendJson(res, 500, { ok: false, error: String(error?.message ?? error) });
+        }
+      },
+    }));
+    ctx.effect(() => web.register({
+      kind: "exact",
+      path: "/api/dsh-plugin-screenshot/last",
+      handler: (req, res) => {
+        if (req.method !== "GET") return sendJson(res, 405, { ok: false, error: "method not allowed" });
+        const file = routeLast && existsSync(routeLast) ? routeLast : readLast();
+        if (!file || !existsSync(file)) return sendJson(res, 404, { ok: false, error: "no screenshot yet" });
+        try {
+          const data = readFileSync(file);
+          res.writeHead(200, {
+            "content-type": "image/png",
+            "content-length": data.length,
+            "cache-control": "no-store",
+            "content-disposition": `inline; filename="${basename(file)}"`,
+          });
+          res.end(data);
+        } catch (error) {
+          sendJson(res, 404, { ok: false, error: "screenshot unavailable" });
+        }
+      },
+    }));
+  }
 }
 
 export { apply, inject, name };
