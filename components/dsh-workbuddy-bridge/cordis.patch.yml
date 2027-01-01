@@ -11,6 +11,6 @@
         transport: stdio
         command: 'C:\Program Files\nodejs\node.exe'
         args:
-          - '%USERPROFILE%\Documents\deepseek-harness\github\deepseek-harness-workspace\components\dsh-workbuddy-bridge\hub\server.mjs'
+          - !!js "process.env.USERPROFILE + '/Documents/deepseek-harness/github/deepseek-harness-workspace/components/dsh-workbuddy-bridge/hub/server.mjs'"
         toolCallTimeoutMs: 600000
         failOnStartupError: true
