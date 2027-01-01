@@ -10,7 +10,7 @@ const defineTool = (def) => {
   return { ...def, parameters: { type: "object", properties, ...(required.length ? { required } : {}), additionalProperties: false } };
 };
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, statSync, createWriteStream } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, statSync, openSync, closeSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve as resolvePath, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -167,13 +167,20 @@ class Daemon {
     ensureDir(SHOTS);
     const args = ["--hotkey", "--out-dir", SHOTS, "--key", hotkey];
     if (notify) args.push("--notify");
-    const out = createWriteStream(DAEMON_LOG, { flags: "a" });
-    const child = spawn(exe, args, {
-      cwd: SHOT_HOME,
-      detached: true,
-      windowsHide: true,
-      stdio: ["ignore", out, out],
-    });
+    // Node >=24 validates stdio entries synchronously and rejects a lazily
+    // opened WriteStream (fd null); pass a real descriptor instead.
+    const logFd = openSync(DAEMON_LOG, "a");
+    let child;
+    try {
+      child = spawn(exe, args, {
+        cwd: SHOT_HOME,
+        detached: true,
+        windowsHide: true,
+        stdio: ["ignore", logFd, logFd],
+      });
+    } finally {
+      closeSync(logFd);
+    }
     child.unref();
     this.child = child;
     return true;
@@ -191,13 +198,14 @@ const IMAGE_VALUE_SCHEMA = {
   type: "object",
   additionalProperties: false,
   properties: {
-    attachmentId: { type: "string", required: true },
-    mediaType: { type: "string", required: true },
-    bytes: { type: "integer", required: true },
-    width: { type: "integer", required: true },
-    height: { type: "integer", required: true },
+    attachmentId: { type: "string" },
+    mediaType: { type: "string" },
+    bytes: { type: "integer" },
+    width: { type: "integer" },
+    height: { type: "integer" },
     name: { type: "string" },
   },
+  required: ["attachmentId", "mediaType", "bytes", "width", "height"],
 };
 
 function apply(ctx, config) {
@@ -240,12 +248,13 @@ function apply(ctx, config) {
           type: "object",
           additionalProperties: false,
           properties: {
-            path: { type: "string", required: true },
+            path: { type: "string" },
             width: { type: "integer" },
             height: { type: "integer" },
             bytes: { type: "integer" },
             image: IMAGE_VALUE_SCHEMA,
           },
+          required: ["path"],
         },
         render: (_args, value) => {
           const blocks = [
@@ -317,10 +326,11 @@ function apply(ctx, config) {
           type: "object",
           additionalProperties: false,
           properties: {
-            path: { type: "string", required: true },
-            bytes: { type: "integer", required: true },
-            copied: { type: "boolean", required: true },
+            path: { type: "string" },
+            bytes: { type: "integer" },
+            copied: { type: "boolean" },
           },
+          required: ["path", "bytes", "copied"],
         },
         render: (_args, value) => [
           { type: "text", text: `${value.copied ? "Copied" : "Already present"}: ${value.path} (${value.bytes} bytes)` },
@@ -363,12 +373,13 @@ function apply(ctx, config) {
           type: "object",
           additionalProperties: false,
           properties: {
-            running: { type: "boolean", required: true },
-            hotkey: { type: "string", required: true },
-            shotsDir: { type: "string", required: true },
+            running: { type: "boolean" },
+            hotkey: { type: "string" },
+            shotsDir: { type: "string" },
             lastShot: { type: "string" },
-            changed: { type: "boolean", required: true },
+            changed: { type: "boolean" },
           },
+          required: ["running", "hotkey", "shotsDir", "changed"],
         },
         render: (_args, value) => [
           {
