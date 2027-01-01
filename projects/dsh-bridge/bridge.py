@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DSH-Bridge: remote WeChat/QQ/webhook -> DeepSeek Harness headless agent -> reply."""
-import argparse, json, os, secrets, shutil, subprocess, sys, threading, time, urllib.request, urllib.error, urllib.parse
+import argparse, json, os, re, secrets, shutil, subprocess, sys, threading, time, urllib.request, urllib.error, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -8,7 +8,13 @@ BASE = Path(__file__).resolve().parent
 CFG_PATH = BASE / 'config.json'
 LOG_DIR = BASE / 'logs'
 SESS_PATH = BASE / 'sessions.json'
-VERSION = '0.1.0'
+OVERLAY_DIR = BASE / 'overlays'
+VERSION = '0.2.0'
+DEFAULT_MODELS = {
+    'qwen': {'provider': 'polyserve', 'model': 'qwen4-35b-a3b-compact', 'label': 'Qwen4-35B-A3B Compact (256K, default)'},
+    'inkling': {'provider': 'polyserve', 'model': 'inkling-2-mini-sq-10', 'label': 'Inkling-2-Mini SQ-10 (131K, accepts images)'},
+    'zhenyi': {'provider': 'polyserve', 'model': 'zhenyi-mingli-27b-dsh', 'label': 'ZHENYI 27B (32K)'},
+}
 AGENT_LOCK = threading.Lock()
 WAITING = 0
 WAIT_LOCK = threading.Lock()
@@ -17,9 +23,10 @@ SESS_LOCK = threading.Lock()
 def default_config():
     return {
         'host': '127.0.0.1', 'port': 8787, 'token': secrets.token_urlsafe(24),
-        'workspace': r'C:\Users\taole\Documents\deepseek-harness\default-workspace',
+        'workspace': str(Path.home() / 'Documents' / 'deepseek-harness' / 'default-workspace'),
         'dsh_profile': 'headless', 'permission_mode': 'workspace-write', 'approval_policy': 'never',
         'polyserve_api_key': 'local', 'timeout_s': 900, 'max_message_chars': 8000,
+        'models': dict(DEFAULT_MODELS), 'default_model': 'qwen',
         'onebot': {'api_base': 'http://127.0.0.1:3000', 'access_token': '', 'group_prefix': '/dsh', 'private_no_prefix': True, 'allow_private': True, 'allow_groups': [], 'allowed_users': []},
         'wechat': {'mode': 'webhook', 'token': secrets.token_urlsafe(24)},
         'log': True,
@@ -33,6 +40,10 @@ def load_cfg():
     cfg.setdefault('token', secrets.token_urlsafe(24))
     if not isinstance(cfg.get('wechat'), dict): cfg['wechat'] = {}
     cfg['wechat'].setdefault('token', cfg['token'])
+    if not isinstance(cfg.get('models'), dict) or not cfg['models']:
+        cfg['models'] = dict(DEFAULT_MODELS)
+    if cfg.get('default_model') not in cfg['models']:
+        cfg['default_model'] = 'qwen' if 'qwen' in cfg['models'] else next(iter(cfg['models']))
     return cfg
 
 def log_line(cfg, msg):
@@ -51,21 +62,61 @@ def get_session(key):
     with SESS_LOCK:
         return (load_sessions().get(key) or {}).get('session_id')
 
-def set_session(key, sid, platform=''):
+def get_chat(key):
+    with SESS_LOCK:
+        return dict(load_sessions().get(key) or {})
+
+def get_chat_model(cfg, key):
+    alias = get_chat(key).get('model')
+    return alias if alias in (cfg.get('models') or {}) else cfg.get('default_model')
+
+def set_session(key, sid, platform='', model=None):
     if not sid: return
     with SESS_LOCK:
-        d = load_sessions(); d[key] = {'session_id': sid, 'platform': platform, 'updated': time.time()}
+        d = load_sessions(); old = dict(d.get(key) or {})
+        entry = {'session_id': sid, 'platform': platform or old.get('platform', ''), 'updated': time.time()}
+        model = model or old.get('model')
+        if model: entry['model'] = model
+        d[key] = entry
         SESS_PATH.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
 
-def run_dsh(cfg, text, session_id=None):
+def set_chat_model(key, alias, platform=''):
+    with SESS_LOCK:
+        d = load_sessions(); old = dict(d.get(key) or {})
+        d[key] = {'platform': platform or old.get('platform', ''), 'model': alias, 'updated': time.time()}
+        SESS_PATH.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+
+def reset_chat(key):
+    with SESS_LOCK:
+        d = load_sessions(); old = dict(d.get(key) or {})
+        if not old: return
+        old.pop('session_id', None); old['updated'] = time.time(); d[key] = old
+        SESS_PATH.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
+
+def model_patch(cfg, alias):
+    m = (cfg.get('models') or {}).get(alias)
+    if not m: return None
+    provider = str(m.get('provider') or 'polyserve'); model = str(m.get('model') or '')
+    if not re.match(r'^[A-Za-z0-9_.:/-]+$', provider) or not re.match(r'^[A-Za-z0-9_.:/-]+$', model):
+        raise ValueError('invalid model id')
+    safe = re.sub(r'[^A-Za-z0-9_-]', '_', alias)
+    OVERLAY_DIR.mkdir(parents=True, exist_ok=True)
+    p = OVERLAY_DIR / ('model-%s.yml' % safe)
+    p.write_text('- id: agent-default-model\n  config:\n    provider: %s\n    model: %s\n' % (provider, model), encoding='utf-8')
+    return str(p)
+
+def run_dsh(cfg, text, session_id=None, model_alias=None):
     exe = Path(r'E:\deepseek harness\DeepSeek Harness.exe')
     js = r'E:\deepseek harness\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\cli.js'
     if exe.exists():
         cmd = [str(exe), '--expose-internals', js]
     else:
-        dsh_cmd = shutil.which('dsh') or r'C:\Users\taole\AppData\Roaming\npm\dsh.cmd'
+        dsh_cmd = shutil.which('dsh') or str(Path.home() / 'AppData' / 'Roaming' / 'npm' / 'dsh.cmd')
         cmd = ['cmd.exe', '/c', dsh_cmd]
-    cmd += ['--profile', str(cfg['dsh_profile']), '--json', '--approval-policy', str(cfg['approval_policy']),
+    cmd += ['--profile', str(cfg['dsh_profile'])]
+    patch = model_patch(cfg, model_alias) if model_alias else None
+    if patch: cmd += ['--patch', patch]
+    cmd += ['--json', '--approval-policy', str(cfg['approval_policy']),
             '--permission-mode', str(cfg['permission_mode'])]
     if session_id: cmd += ['--session-id', session_id]
     cmd += ['-']
@@ -102,18 +153,92 @@ def run_dsh(cfg, text, session_id=None):
 
 def run_for_chat(cfg, chat_key, text, platform=''):
     global WAITING
+    cmd_res = chat_command(cfg, chat_key, text, platform)
+    if cmd_res is not None: return cmd_res
     with WAIT_LOCK: WAITING += 1
     try:
         with AGENT_LOCK:
-            sid = get_session(chat_key)
-            res = run_dsh(cfg, text, sid)
+            state = get_chat(chat_key); sid = state.get('session_id')
+            model_alias = get_chat_model(cfg, chat_key)
+            res = run_dsh(cfg, text, sid, model_alias)
             if not res.get('ok') and res.get('error') and ('session' in res['error'].lower()) and sid:
-                res = run_dsh(cfg, text, None)
-            if res.get('session_id'): set_session(chat_key, res['session_id'], platform)
+                res = run_dsh(cfg, text, None, model_alias)
+            if res.get('session_id'): set_session(chat_key, res['session_id'], platform, model_alias)
+            res['model'] = model_alias
             log_line(cfg, 'chat=%s ok=%s elapsed=%ss sid=%s err=%s' % (chat_key, res.get('ok'), res.get('elapsed_s'), res.get('session_id'), (res.get('error') or '')[:160]))
             return res
     finally:
         with WAIT_LOCK: WAITING = max(0, WAITING - 1)
+
+def print_file(cfg, file_path, copies=1, dry_run=False):
+    script = BASE / 'tools' / 'print-doc.ps1'
+    if not script.exists(): return {'ok': False, 'reply': '', 'error': 'print helper missing: %s' % script}
+    cmd = ['powershell.exe', '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
+           '-File', str(script), '-Path', file_path, '-Copies', str(copies)]
+    if dry_run: cmd.append('-DryRun')
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                           timeout=180, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        out = (p.stdout or '').strip(); err = (p.stderr or '').strip()
+        if p.returncode == 0:
+            return {'ok': True, 'reply': out or ('sent to printer: ' + file_path), 'elapsed_s': 0}
+        return {'ok': False, 'reply': '', 'error': (err or out or ('print exit %s' % p.returncode))[-500:]}
+    except Exception as e:
+        return {'ok': False, 'reply': '', 'error': str(e)[:300]}
+
+def chat_command(cfg, key, text, platform=''):
+    t = text.strip()
+    if not t.startswith('/'): return None
+    cmd, _, arg = t.partition(' '); cmd = cmd.lower(); arg = arg.strip()
+    models = cfg.get('models') or {}; current = get_chat_model(cfg, key)
+    if cmd == '/models':
+        lines = ['%s %s - %s' % ('*' if a == current else ' ', a, (m.get('label') or m.get('model'))) for a, m in models.items()]
+        return {'ok': True, 'reply': 'Models (current: %s):\n%s\nUse: /model <alias>' % (current, '\n'.join(lines)), 'model': current, 'elapsed_s': 0, 'command': 'models'}
+    if cmd == '/model':
+        if not arg:
+            m = models.get(current) or {}
+            return {'ok': True, 'reply': 'Current model: %s (%s). Use /model <alias> to switch; /models lists all.' % (current, m.get('model')), 'model': current, 'elapsed_s': 0, 'command': 'model'}
+        found = None
+        for a, m in models.items():
+            if arg.lower() == a.lower() or arg == m.get('model'): found = a; break
+        if not found:
+            return {'ok': False, 'reply': 'Unknown model: %s. Use /models to list.' % arg, 'model': current, 'elapsed_s': 0, 'error': 'unknown model', 'command': 'model'}
+        set_chat_model(key, found, platform)
+        m = models[found]
+        return {'ok': True, 'reply': 'Model switched to %s (%s). New session started; send the next message to use it.' % (found, m.get('model')), 'model': found, 'session_id': None, 'elapsed_s': 0, 'command': 'model'}
+    if cmd == '/reset':
+        reset_chat(key)
+        return {'ok': True, 'reply': 'Session reset. Model stays %s.' % current, 'model': current, 'elapsed_s': 0, 'command': 'reset'}
+    if cmd == '/status':
+        st = get_chat(key)
+        return {'ok': True, 'reply': 'model=%s session=%s platform=%s' % (current, st.get('session_id') or '(new)', st.get('platform') or platform), 'model': current, 'session_id': st.get('session_id'), 'elapsed_s': 0, 'command': 'status'}
+    if cmd == '/help':
+        return {'ok': True, 'reply': '/models  /model <alias>  /status  /reset  /print <local file path> [copies]  /help', 'model': current, 'elapsed_s': 0, 'command': 'help'}
+    if cmd == '/print':
+        raw = arg; copies = 1; dry_run = False
+        if raw.startswith('--dry-run '):
+            dry_run = True; raw = raw[len('--dry-run '):].strip()
+        m = re.match(r'^(.+?)\s+(\d+)$', raw)
+        if m and Path(m.group(1).strip().strip('"')).exists():
+            raw = m.group(1).strip(); copies = max(1, min(20, int(m.group(2))))
+        fp = raw.strip().strip('"')
+        if not fp:
+            return {'ok': False, 'reply': 'Usage: /print <local file path> [copies]', 'error': 'missing path', 'elapsed_s': 0, 'command': 'print'}
+        res = print_file(cfg, fp, copies, dry_run); res['command'] = 'print'; res.setdefault('model', current)
+        log_line(cfg, 'print chat=%s path=%s ok=%s err=%s' % (key, fp, res.get('ok'), (res.get('error') or '')[:160]))
+        return res
+    return None
+
+def select_model_from_body(cfg, key, body, platform=''):
+    name = str((body or {}).get('model') or '').strip()
+    if not name: return None
+    models = cfg.get('models') or {}
+    for a, m in models.items():
+        if name.lower() == a.lower() or name == m.get('model'):
+            if get_chat_model(cfg, key) != a:
+                set_chat_model(key, a, platform)
+            return a
+    return None
 
 def send_onebot(cfg, mt, uid, gid, text):
     ob = cfg.get('onebot') or {}; base = str(ob.get('api_base') or '').rstrip('/')
@@ -197,7 +322,8 @@ def make_handler(cfg):
             if path in ('/', '/health'):
                 with WAIT_LOCK: w = WAITING
                 return self._json(200, {'ok': True, 'service': 'dsh-bridge', 'version': VERSION, 'busy': AGENT_LOCK.locked(), 'waiting': w,
-                                        'platforms': ['generic', 'wechat-webhook', 'onebot-v11'], 'profile': cfg.get('dsh_profile')})
+                                        'platforms': ['generic', 'wechat-webhook', 'onebot-v11'], 'profile': cfg.get('dsh_profile'),
+                                        'default_model': cfg.get('default_model'), 'models': list((cfg.get('models') or {}).keys())})
             return self._json(404, {'ok': False, 'error': 'not found'})
         def do_POST(self):
             u = urllib.parse.urlparse(self.path); path = u.path; q = urllib.parse.parse_qs(u.query)
@@ -216,16 +342,18 @@ def make_handler(cfg):
                 if mt not in ('text', '1', 'chat', 'message'): return self._json(200, {'ok': True, 'ignored': True})
                 if not str(text).strip(): return self._json(400, {'ok': False, 'error': 'empty text'})
                 key = 'wechat:%s:%s' % (room or 'private', user)
+                select_model_from_body(cfg, key, body, 'wechat')
                 res = run_for_chat(cfg, key, str(text)[:int(cfg.get('max_message_chars', 8000))], 'wechat')
-                return self._json(200 if res.get('ok') else 502, {'ok': res.get('ok'), 'reply': res.get('reply'), 'session_id': res.get('session_id'), 'elapsed_s': res.get('elapsed_s'), 'error': res.get('error')})
+                return self._json(200 if res.get('ok') else 502, {'ok': res.get('ok'), 'reply': res.get('reply'), 'session_id': res.get('session_id'), 'model': res.get('model'), 'elapsed_s': res.get('elapsed_s'), 'error': res.get('error')})
             if path in ('/api/message', '/webhook/generic'):
                 if not self._check_token(body, q): return self._json(401, {'ok': False, 'error': 'unauthorized'})
                 text = str(body.get('text') or body.get('message') or '').strip()
                 if not text: return self._json(400, {'ok': False, 'error': 'empty text'})
                 platform = str(body.get('platform') or 'generic'); chat_id = str(body.get('chat_id') or body.get('user_id') or 'cli'); user = str(body.get('user_id') or '')
                 key = '%s:%s:%s' % (platform, chat_id, user) if user and user != chat_id else '%s:%s' % (platform, chat_id)
+                select_model_from_body(cfg, key, body, platform)
                 res = run_for_chat(cfg, key, text[:int(cfg.get('max_message_chars', 8000))], platform)
-                return self._json(200 if res.get('ok') else 502, {'ok': res.get('ok'), 'reply': res.get('reply'), 'session_id': res.get('session_id'), 'elapsed_s': res.get('elapsed_s'), 'error': res.get('error')})
+                return self._json(200 if res.get('ok') else 502, {'ok': res.get('ok'), 'reply': res.get('reply'), 'session_id': res.get('session_id'), 'model': res.get('model'), 'elapsed_s': res.get('elapsed_s'), 'error': res.get('error')})
             return self._json(404, {'ok': False, 'error': 'not found'})
     return Handler
 
@@ -240,6 +368,7 @@ def cmd_serve(a):
 def cmd_send(a):
     cfg = load_cfg(); url = 'http://%s:%s/api/message' % (cfg['host'], cfg['port'])
     payload = {'platform': a.platform, 'chat_id': a.chat_id, 'user_id': a.user_id or '', 'text': a.text}
+    if getattr(a, 'model', None): payload['model'] = a.model
     req = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode('utf-8'), headers={'Content-Type': 'application/json', 'X-Bridge-Token': cfg['token']}, method='POST')
     try:
         with urllib.request.urlopen(req, timeout=float(a.timeout)) as r:
@@ -266,7 +395,7 @@ def main():
     ap.add_argument('--version', action='version', version='DSH-Bridge ' + VERSION)
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('serve'); p.add_argument('--host'); p.add_argument('--port', type=int); p.set_defaults(fn=cmd_serve)
-    p = sub.add_parser('send'); p.add_argument('text'); p.add_argument('--platform', default='cli'); p.add_argument('--chat-id', default='local'); p.add_argument('--user-id', default=''); p.add_argument('--json', action='store_true'); p.add_argument('--timeout', type=float, default=1200); p.set_defaults(fn=cmd_send)
+    p = sub.add_parser('send'); p.add_argument('text'); p.add_argument('--platform', default='cli'); p.add_argument('--chat-id', default='local'); p.add_argument('--user-id', default=''); p.add_argument('--model', default=''); p.add_argument('--json', action='store_true'); p.add_argument('--timeout', type=float, default=1200); p.set_defaults(fn=cmd_send)
     p = sub.add_parser('status'); p.set_defaults(fn=cmd_status)
     sub.add_parser('token').set_defaults(fn=lambda a: print(json.dumps({'bridge_token': load_cfg()['token'], 'wechat_token': load_cfg()['wechat'].get('token')}, ensure_ascii=False)))
     sub.add_parser('config-path').set_defaults(fn=lambda a: print(str(CFG_PATH)))

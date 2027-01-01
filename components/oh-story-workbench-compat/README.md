@@ -42,7 +42,7 @@ ee=(0,I.useMemo)(()=>Ls(_,new Set(H.map(M=>M.requestId))),[_,H]),
 ## 应用与复现
 
 ```powershell
-cd C:\Users\taole\Documents\deepseek-harness\default-workspace
+cd "$env:USERPROFILE\Documents\deepseek-harness\default-workspace"
 python .\components\oh-story-workbench-compat\patch_oh_story_client.py            # 干跑，只报告
 python .\components\oh-story-workbench-compat\patch_oh_story_client.py --apply    # 备份 + 打补丁 + node --check
 ```

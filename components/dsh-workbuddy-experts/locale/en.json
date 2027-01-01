@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy experts and skills",
+    "description": "Standalone native access to installed WorkBuddy experts and skills as DSH skills, with per-session expert persona activation, switching, exit, and restore.",
+    "detail": "docs/DETAIL.md"
+  }
+}

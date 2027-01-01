@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy 能力桥接与统一连接器",
+    "description": "一个统一 MCP 连接汇集 wb-capability、fetch、knowlp、gemini-web，并按内容路由 WorkBuddy 专家、技能与连接器；全部推理由当前 DSH 模型完成。",
+    "detail": "docs/DETAIL.md"
+  }
+}

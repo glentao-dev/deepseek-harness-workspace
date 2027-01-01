@@ -8,6 +8,27 @@ window.__ModuleLoader__.load({
   id: '@local/dsh-auto-handoff',
   factory(require) {
     const MARK = '[自动续接]'
+    /** Local model providers: a session that reaches its token limit stops; the user summarizes and starts the next task manually. */
+    const LOCAL_PROVIDER = /^(strata-local|polyserve|expert-local|lmstudio|local-ai|ollama)/i
+
+    function latestRoute(events) {
+      for (let i = events.length - 1; i >= 0; i--) {
+        const event = events[i]
+        if (!event || !event.data) continue
+        if (event.type === 'request/context' && typeof event.data.provider === 'string') {
+          return { provider: event.data.provider, model: event.data.model }
+        }
+        if (event.type === 'request/header') {
+          const config = event.data.header && event.data.header.config
+          if (config && typeof config.provider === 'string') return { provider: config.provider, model: config.model }
+        }
+        if (event.type === 'assistant/message') {
+          const source = event.data.message && event.data.message.source
+          if (source && typeof source.provider === 'string') return { provider: source.provider, model: source.model }
+        }
+      }
+      return null
+    }
 
     function blocksText(content) {
       if (!Array.isArray(content)) return ''
@@ -88,6 +109,11 @@ window.__ModuleLoader__.load({
         return undefined
       }
       async function handoff(sessionId, events, endEvent) {
+        const route = latestRoute(events)
+        if (route && LOCAL_PROVIDER.test(route.provider)) {
+          console.info('[dsh-auto-handoff] local-model session: manual summary/new task only, skip', sessionId, route.provider, route.model)
+          return
+        }
         const compactionId = endEvent.data ? endEvent.data.compactionId : undefined
         const summaryEvent = [...events].reverse().find(event => event.type === 'compaction/summary'
           && event.data && event.data.compactionId === compactionId)

@@ -7,7 +7,7 @@ import { join } from "node:path";
 /**
  * Shot.exe 的落地与调用。
  *
- * 关键实测（2026-10-21）：同一个 exe 在 `C:\Users\taole\Documents\deepseek-harness\default-workspace`
+ * 关键实测（2026-10-21）：同一个 exe 在 `%USERPROFILE%\Documents\deepseek-harness\default-workspace`
  * 及其子目录里运行会报 GDI+ 一般性错误；复制到 %TEMP% / %LOCALAPPDATA% / Documents 根目录都正常。
  * 逐级二分确认与 ACL（Everyone deny ACE）无关，是工作区目录本身触发的 GDI+ 初始化失败。
  * 因此这里统一把 exe 落到 %LOCALAPPDATA%\dsh-shot\bin 再运行，绝不在工作区里直接执行。

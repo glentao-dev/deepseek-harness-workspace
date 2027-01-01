@@ -134,6 +134,7 @@ namespace DshShot
         readonly List<Shape> _shapes = new List<Shape>();
         Shape _temp;
         int _resizeHandle = -1;
+        int _hoverHandle = -1;
         bool _movingSel;
         Rectangle _dragOriginSel;
         Point _dragOriginPt;
@@ -272,7 +273,7 @@ namespace DshShot
             if (!_selected)
             {
                 if (_tb.Contains(e.Location)) { return; }
-                _start = e.Location; _dragging = true; _selected = false; _resizeHandle = -1; _movingSel = false;
+                _start = e.Location; _dragging = true; _selected = false; _resizeHandle = -1; _hoverHandle = -1; _movingSel = false;
                 _sel = new Rectangle(e.Location, Size.Empty);
                 PaintNow(); return;
             }
@@ -297,21 +298,22 @@ namespace DshShot
             int handle = HitHandle(e.Location);
             if (handle >= 0)
             {
-                _dragging = true; _resizeHandle = handle; _movingSel = false;
+                _dragging = true; _resizeHandle = handle; _hoverHandle = handle; _movingSel = false;
                 _dragOriginSel = _sel; _dragOriginPt = e.Location;
                 Cursor = HandleCursor(handle);
                 Capture = true;
+                PaintNow();
                 return;
             }
             if (!_sel.Contains(e.Location))
             {
-                _dragging = false; _selected = false; _resizeHandle = -1; _movingSel = false;
+                _dragging = false; _selected = false; _resizeHandle = -1; _hoverHandle = -1; _movingSel = false;
                 _sel = Rectangle.Empty; Cursor = Cursors.Cross;
                 PaintNow(); return;
             }
             if (_tool == Tool.None)
             {
-                _dragging = true; _movingSel = true; _resizeHandle = -1;
+                _dragging = true; _movingSel = true; _resizeHandle = -1; _hoverHandle = -1;
                 _dragOriginSel = _sel; _dragOriginPt = e.Location;
                 Cursor = Cursors.SizeAll; Capture = true; return;
             }
@@ -362,12 +364,7 @@ namespace DshShot
                 QueuePaint();
                 return;
             }
-            if (_selected)
-            {
-                int hover = HitHandle(e.Location);
-                if (hover >= 0) { Cursor = HandleCursor(hover); base.OnMouseMove(e); return; }
-            }
-            Cursor = _selected && _sel.Contains(e.Location) && _tool == Tool.None ? Cursors.SizeAll : Cursors.Cross;
+            ApplyHoverCursor(e.Location);
             base.OnMouseMove(e);
         }
 
@@ -376,7 +373,7 @@ namespace DshShot
             if (_resizeHandle >= 0 || _movingSel)
             {
                 _dragging = false; _resizeHandle = -1; _movingSel = false; Capture = false;
-                PlaceToolbar(); PaintNow(); return;
+                PlaceToolbar(); ApplyHoverCursor(e.Location); PaintNow(); return;
             }
             if (!_selected && _dragging)
             {
@@ -385,6 +382,7 @@ namespace DshShot
                 if (_sel.Width < 3 || _sel.Height < 3) { _sel = Rectangle.Empty; PaintNow(); return; }
                 _selected = true;
                 PlaceToolbar();
+                ApplyHoverCursor(e.Location);
                 PaintNow();
                 return;
             }
@@ -441,7 +439,63 @@ namespace DshShot
             {
                 if (Math.Abs(p.X - pts[i].X) <= tol && Math.Abs(p.Y - pts[i].Y) <= tol) return i;
             }
-            return -1;
+            // 整条边框都可拖拽：角部优先走上方的控制点，边框中段按最近的一条边判定方向。
+            Rectangle r = _sel;
+            int edgeTol = 6;
+            int best = int.MaxValue, handle = -1;
+            int dTop = Math.Abs(p.Y - r.Top), dBottom = Math.Abs(p.Y - r.Bottom);
+            int dLeft = Math.Abs(p.X - r.Left), dRight = Math.Abs(p.X - r.Right);
+            if (p.X >= r.Left - edgeTol && p.X <= r.Right + edgeTol)
+            {
+                if (dTop <= edgeTol && dTop < best) { best = dTop; handle = 4; }
+                if (dBottom <= edgeTol && dBottom < best) { best = dBottom; handle = 5; }
+            }
+            if (p.Y >= r.Top - edgeTol && p.Y <= r.Bottom + edgeTol)
+            {
+                if (dLeft <= edgeTol && dLeft < best) { best = dLeft; handle = 6; }
+                if (dRight <= edgeTol && dRight < best) { best = dRight; handle = 7; }
+            }
+            return handle;
+        }
+
+        // 悬停/拖拽时统一设置鼠标指针：边框上显示对应方向的缩放工具，内部（无标注工具时）显示移动，其余为十字。
+        void ApplyHoverCursor(Point p)
+        {
+            if (_selected)
+            {
+                int h = HitHandle(p);
+                if (h >= 0) { Cursor = HandleCursor(h); SetHoverHandle(h); return; }
+                Cursor = _sel.Contains(p) && _tool == Tool.None ? Cursors.SizeAll : Cursors.Cross;
+                SetHoverHandle(-1);
+                return;
+            }
+            Cursor = Cursors.Cross;
+            SetHoverHandle(-1);
+        }
+
+        void SetHoverHandle(int h)
+        {
+            if (_hoverHandle == h) return;
+            _hoverHandle = h;
+            PaintNow();
+        }
+
+        // 高亮当前命中的边框段：让“这里可以拖动”在画面上也有可见标记，而不只依赖系统光标。
+        static void DrawBorderHighlight(Graphics g, Rectangle r, int handle)
+        {
+            if (handle < 0) return;
+            using (Pen p = new Pen(Color.FromArgb(255, 122, 200, 255), 3.4f))
+            {
+                p.StartCap = LineCap.Round; p.EndCap = LineCap.Round;
+                bool top = handle == 0 || handle == 1 || handle == 4;
+                bool bottom = handle == 2 || handle == 3 || handle == 5;
+                bool left = handle == 0 || handle == 2 || handle == 6;
+                bool right = handle == 1 || handle == 3 || handle == 7;
+                if (top) g.DrawLine(p, r.Left, r.Top, r.Right, r.Top);
+                if (bottom) g.DrawLine(p, r.Left, r.Bottom, r.Right, r.Bottom);
+                if (left) g.DrawLine(p, r.Left, r.Top, r.Left, r.Bottom);
+                if (right) g.DrawLine(p, r.Right, r.Top, r.Right, r.Bottom);
+            }
         }
 
         static Point[] HandlePoints(Rectangle r)
@@ -627,7 +681,12 @@ namespace DshShot
                     p.DashStyle = DashStyle.Solid;
                     g.DrawRectangle(p, r.X, r.Y, r.Width, r.Height);
                 }
-                if (_selected) DrawHandles(g, r);
+                if (_selected)
+                {
+                    int activeBorder = _resizeHandle >= 0 ? _resizeHandle : _hoverHandle;
+                    DrawBorderHighlight(g, r, activeBorder);
+                    DrawHandles(g, r);
+                }
                 using (Font f = new Font("Microsoft YaHei UI", 9f))
                 using (SolidBrush b = new SolidBrush(Color.White))
                 {

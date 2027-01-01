@@ -12,6 +12,7 @@
  * 注意：这里数的是**可能**注册的工具；实际是否加载取决于组合配置。
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { DSH_HOME } from '../lib/paths.mjs';
 
@@ -19,7 +20,8 @@ const argv = process.argv.slice(2);
 const getArg = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
 const profileName = getArg('--profile', process.env.DSH_PROFILE || 'desktop');
 const profileDir = join(DSH_HOME, 'profiles', profileName);
-const asarPath = getArg('--asar', 'C:/Users/taole/AppData/Local/Programs/DeepSeek Harness/resources/app.asar');
+const localAppData = process.env.LOCALAPPDATA || join(homedir(), 'AppData', 'Local');
+const asarPath = getArg('--asar', join(localAppData, 'Programs', 'DeepSeek Harness', 'resources', 'app.asar'));
 const asJson = argv.includes('--json');
 
 // 两种注册风格都要覆盖：

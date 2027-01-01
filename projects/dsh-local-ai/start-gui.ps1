@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Continue'
 
 $Port        = 9611
-$Dsh         = 'C:\Users\taole\AppData\Local\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd'
+$Dsh         = Join-Path $env:LOCALAPPDATA 'Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd'
 $LmStudioExe = 'C:\Program Files\AMD\AI_Bundle\LMStudio\LM Studio.exe'
 $StateDir    = Join-Path $env:LOCALAPPDATA 'dsh-local-ai'
 $UrlFile     = Join-Path $StateDir 'gui-url.txt'

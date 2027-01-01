@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy capability bridge and unified connector",
+    "description": "One unified MCP connection aggregates wb-capability, fetch, knowlp, and gemini-web, and routes WorkBuddy experts, skills, and connectors by task content while inference stays on the current DSH model.",
+    "detail": "docs/DETAIL.md"
+  }
+}

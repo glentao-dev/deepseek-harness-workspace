@@ -42,10 +42,10 @@
 ## 4. 配置文件位置（改之前先备份）
 
 - LM Studio 加载参数：
-  `C:\Users\taole\.lmstudio\.internal\user-concrete-model-default-config\google\gemma-4-12B-it-qat-q4_0-gguf\gemma-4-12b-it-qat-q4_0.gguf.json`
+  `%USERPROFILE%\.lmstudio\.internal\user-concrete-model-default-config\google\gemma-4-12B-it-qat-q4_0-gguf\gemma-4-12b-it-qat-q4_0.gguf.json`
   （已备份 `.bak-20261018`；改完 `lms unload --all` 再发一次请求即可验证是否生效）
-- DSH GUI 档案：`C:\Users\taole\.dsh\profiles\local\cordis.patch.yml`
-- DSH 命令行档案：`C:\Users\taole\.dsh\profiles\local-cli\`（patch 与 local 相同）
+- DSH GUI 档案：`%USERPROFILE%\.dsh\profiles\local\cordis.patch.yml`
+- DSH 命令行档案：`%USERPROFILE%\.dsh\profiles\local-cli\`（patch 与 local 相同）
 - 启动脚本：本目录 `start-gui.ps1` / `ask-local.ps1`
 
 ## 5. 反复踩过的坑（改配置时注意）

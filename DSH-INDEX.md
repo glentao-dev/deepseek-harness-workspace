@@ -6,12 +6,14 @@
 - https://github.com/glentao-dev/deepseek-harness-workspace
 - 设计说明：[DESIGN.md](./DESIGN.md) · [English](./DESIGN.en.md)
 - 插件功能截图（已脱敏，中英双语，每个插件一张）：[docs/SCREENSHOTS.md](./docs/SCREENSHOTS.md)
-- 本地目录：`C:\Users\taole\Documents\deepseek-harness\github\deepseek-harness-workspace`
+- 本地目录：`%USERPROFILE%\Documents\deepseek-harness\github\deepseek-harness-workspace`
 
 ## 组件（components/）
 | 目录 | 说明 | 最近状态（2026-12-31） |
 |---|---|---|
 | `dsh-cli-mcp-workbench/` | `@local/dsh-cli-connector` 0.3.0：CLI / MCP 独立工作台（技能二级子菜单） | 顶栏 CLI/MCP 独立菜单、CLI 下拉列出 36 个本机 CLI、按 CLI 生成工作台（运行命令/技能）、**每个 CLI/MCP 行带 `▸` 二级技能子菜单（悬停或点击展开）→ 点击技能变输入栏 `/<skill>` 直接执行**、MCP 工作台含关联技能与任务入口；已在本机 DSH 0.4.1-alpha.1 实测 |
+| `dsh-workbuddy-bridge/` | `dsh-workbuddy-bridge` 0.2.0：**一个统一 MCP 连接**汇集 wb-capability / fetch / knowlp / gemini-web（26 个后端工具 + hub_status），并按内容路由 WorkBuddy 专家、技能与连接器（腾讯文档 / ima / 百度网盘）；推理由当前 DSH 模型完成 | 统一连接 `workbuddy` 已激活；旧 4 个 MCP 连接已删除；`knowlp-rag` 已补齐并可检索；21 项测试全过（5 离线 + 6 Hub + 10 联调），DSH 0.4.1-alpha.1 运行时实测 |
+| `dsh-workbuddy-experts/` | `dsh-workbuddy-experts` 0.1.0：独立插件，把已安装 WorkBuddy 专家/技能注册为 DSH 原生技能（`wb-expert-*` / `wb-skill-*`），并提供会话级专家人格启用、切换、退出、持久化与恢复 | 64 个技能 + 2 个专家原生注册；`workbuddy_expert` 工具与 `/workbuddy-expert` 命令已激活；4 项离线测试全过，DSH 0.4.1-alpha.1 运行时实测（原生 skill 加载、人格挂载与退出） |
 | `dsh-plugin-screenshot/` | QQ 风格截图插件（.NET WinForms `Shot.exe`） | 修复：框选后 8 个控制点可拖动调整大小、选区内部可拖动移动、工具条跟随；已重新编译并部署 `%LOCALAPPDATA%\dsh-shot\bin\Shot.exe` |
 | `dsh-ui-patch/` | 桌面 UI 补丁脚本 `patch_dsh_ui.py` + `main_extra.js`：侧栏折叠 / 顶栏菜单 / 原生截图菜单与热键 | 既有 |
 | `sidebar-hide-flatten/` | 侧边栏隐藏按键 +「更多」面板一级化 | 既有 |

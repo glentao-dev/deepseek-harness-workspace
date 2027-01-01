@@ -163,7 +163,7 @@ DSH 偏离点（离线优先）：
 ## 11. 参考
 
 - MCP spec 2024-11-05: https://modelcontextprotocol.io/
-- DSH parent repo: `C:/Users/taole/Documents/deepseek-harness/default-workspace`
+- DSH parent repo: `%USERPROFILE%/Documents/deepseek-harness/default-workspace`
 - WorkBuddy architecture doc（用户提供的）
 
 ---

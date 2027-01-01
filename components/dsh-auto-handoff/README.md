@@ -50,3 +50,9 @@ DeepSeek Harness 客户端插件：当上下文占用达到模型窗口的 85% �
 Summarizes context at roughly 85% usage and continues in a new session (**feature illustration**, not a real UI capture).
 
 > 截图已去除本机敏感信息。 / Screenshot sanitized — no local sensitive information.
+
+## 2027-01-01 本地模型任务改为手动续接
+- 本地 provider（strata-local*、polyserve、expert-local、lmstudio*、local-ai、ollama）的会话达到 token 上限后不再自动新建会话、不再自动发送续作提示；任务停在当前会话，由用户手动汇总后另起新任务。
+- 路由判断：优先取事件窗口里最近的 `request/context.provider`，其次 `request/header.config.provider`、`assistant/message.source.provider`（`latestRoute`）。
+- 配套配置：`E:\PolyServe\config\models.json` 的 `zhenyi-mingli-27b-dsh.context_guard.enabled=false`，关闭 PolyServe 侧 80% 自动摘要续跑；DSH `compaction-basic.auto=false` 保持关闭。
+- 生效方式：PolyServe 已重启（/admin/guard 计数保持 0）；DSH 侧重载客户端插件后新代码生效。

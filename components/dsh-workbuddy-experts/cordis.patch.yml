@@ -1,0 +1,5 @@
+- insert:
+    - id: workbuddy-experts
+      name: dsh-workbuddy-experts
+      config:
+        maxChars: 60000

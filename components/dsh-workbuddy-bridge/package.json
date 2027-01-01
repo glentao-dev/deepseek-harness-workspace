@@ -1,0 +1,36 @@
+{
+  "name": "dsh-workbuddy-bridge",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "统一连接器：一个 MCP 连接汇集 wb-capability、fetch、knowlp、gemini-web，并提供 WorkBuddy 专家/技能/连接器自动路由；推理保持在当前 DSH 模型。",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "hub",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.4.1-alpha.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/offline.test.mjs",
+    "test:hub": "node --test test/hub.test.mjs",
+    "test:live": "node --test test/live.test.mjs"
+  }
+}

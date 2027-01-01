@@ -36,6 +36,37 @@ DSH headless profile 已配置 PolyServe 本地模型（`http://127.0.0.1:8090/v
 - `/webhook/generic`：返回 `20`
 - 错误 token → 401
 - 结果文件：`logs/bridge-test.json`；测试脚本：`tools/test_bridge.py`
+- 0.2.0 模型切换：`/model inkling` 后提问 `2+2` → `4`（21.1s，模型 inkling-2-mini-sq-10）；默认 qwen 路径 `3*7` → `21`（48.6s，冷加载）
+- 0.2.0 打印预演：`/print --dry-run <本地文件>` → 返回系统默认打印机信息（名称因机器而异），未出纸
+
+## 模型切换（0.2.0）
+
+`config.json` 中新增 `models`（别名 → provider/model/label）与 `default_model`，当前三个：
+
+| 别名 | PolyServe 模型 | 说明 |
+|---|---|---|
+| `qwen`（默认） | `qwen4-35b-a3b-compact` | 256K，通用 |
+| `inkling` | `inkling-2-mini-sq-10` | 131K，支持图片输入 |
+| `zhenyi` | `zhenyi-mingli-27b-dsh` | 32K，命理 |
+
+聊天内命令（微信 / QQ / 通用 API 通用）：
+
+- `/models`：列出模型与当前选择
+- `/model <别名>`：切换模型；会清空当前 DSH session，从下一条消息起用新模型
+- `/status`：查看当前模型与会话 ID
+- `/reset`：只重置会话，模型不变
+- `/help`：命令列表
+
+实现：每次调用 DSH headless 时，桥生成 `overlays/model-<别名>.yml` 并通过 `--patch` 覆盖 `agent-default-model`（DSH CLI 本身没有 `--model` 参数）。调用方也可在 `/api/message` body 里传 `"model":"inkling"`，或 `dsh-bridge send ... --model inkling`。
+
+## 打印命令（0.2.0）
+
+桥接内置本地打印命令，直接调用 `tools/print-doc.ps1`（不经过模型）：
+
+- `/print <本机文件路径> [份数]`：用默认打印机打印；支持 txt/md/csv/log、pdf、doc/docx、xls/xlsx、ppt/pptx、png/jpg/jpeg/bmp
+- `/print --dry-run <本机文件路径>`：只校验文件、打印机状态与类型，不出纸
+
+打印使用系统当前默认打印机（型号与网络地址因机器而异，本仓库不记录）。PDF/Office 走文件的 `Print` 谓词（Foxit PDF Editor / Word / Excel），文本走 `Out-Printer`，图片走 `mspaint /pt`。打印前请确认路径在本机可见；微信适配器收到的文件需先保存到本机再把路径发给 `/print`。
 
 ## API
 
@@ -77,6 +108,14 @@ DSH headless profile 已配置 PolyServe 本地模型（`http://127.0.0.1:8090/v
 - 适配器读取返回的 `reply` 发送给用户。
 - `wechat.token` 默认等于 bridge token（可单独改 `config.wechat.token`）。
 - 非文本消息（图片/语音等）当前返回 ignored，不进入 DSH。
+
+**推荐落地方式（按可用性排序）**：
+
+1. **企业微信自建应用 / 微信客服（官方接口，推荐）**：手机微信里用户给「微信客服」发消息 → 腾讯回调到公网 HTTPS 地址 → 内网桥接（cloudflared/frp 隧道或路由器端口转发）→ `dsh-bridge`。需要企业微信管理员提供 `corpId`、`agentId`、`secret`、回调 `Token/EncodingAESKey`；微信客服还需要客服账号 ID。当前桥只提供通用 webhook，企业微信回调适配器（XML 解密/验签/主动发消息）需另接。
+2. **公众号测试号 / 服务号**：测试号即可验证被动回复，但 DSH 首答常需 20–50 秒，超过微信 5 秒被动回复窗口，需要「先回执、后用客服消息接口补发」，服务号需认证。
+3. **个人微信 hook（WeChatFerry / Wechaty 等）**：需本机登录微信 PC 客户端、版本匹配，且有账号限制风险；本机目前只装了企业微信 `WXWork`，未装个人微信。
+
+路由器本身不运行微信，只负责把手机/腾讯云的请求送到运行桥接的这台电脑：有公网 IPv4 时做端口转发 + HTTPS 反向代理；没有公网 IP 时用 cloudflared/frp 隧道。不要把 `8787` 直接裸奔到公网，保留 token 并只放行企业微信/微信服务器来源。
 
 **说明**：本机未安装/登录微信或 QQ 客户端，因此真实微信/QQ 账号的收发需用户自行安装对应 OneBot/微信网关并登录后按上面配置；桥本身已用模拟 OneBot 与 webhook 事件做过端到端测试（见上）。
 

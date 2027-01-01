@@ -3,7 +3,7 @@
 
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Question)
 
-$Dsh = 'C:\Users\taole\AppData\Local\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd'
+$Dsh = Join-Path $env:LOCALAPPDATA 'Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd'
 $ProxyPort = 1235
 
 Get-ChildItem env: | Where-Object { $_.Name -like 'DSH_*' } | ForEach-Object {

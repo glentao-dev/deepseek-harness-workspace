@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy 专家与技能",
+    "description": "独立原生接入已安装 WorkBuddy 专家与技能：可直接用 DSH skill 工具加载，并支持会话内固定、切换、退出与恢复专家人格。",
+    "detail": "docs/DETAIL.md"
+  }
+}

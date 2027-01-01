@@ -1,0 +1,33 @@
+{
+  "name": "dsh-workbuddy-experts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "独立 DSH 插件：把已安装 WorkBuddy 专家与技能注册为原生技能，并支持会话级专家人格固定、切换、退出与恢复。",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.4.1-alpha.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/offline.test.mjs"
+  }
+}

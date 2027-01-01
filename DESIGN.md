@@ -407,7 +407,7 @@ Copy-Item components/dsh-plugin-screenshot/bin/Shot.exe "$env:LOCALAPPDATA\dsh-s
 ### 8.1 统一入口
 
 - 唯一 DSH 仓库：<https://github.com/glentao-dev/deepseek-harness-workspace>
-- 本地仓库：`C:\Users\taole\Documents\deepseek-harness\github\deepseek-harness-workspace`
+- 本地仓库：`%USERPROFILE%\Documents\deepseek-harness\github\deepseek-harness-workspace`
 - 合并提交：`20b9a075`（合入 `polyserve`、`dsh-bridge` 快照并更新单仓库政策）
 
 ### 8.2 仓库处理结果（2026-12-31）
