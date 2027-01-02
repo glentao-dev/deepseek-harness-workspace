@@ -36,13 +36,18 @@ edu parse parse --in 教材.md --json
 edu parse import-taxonomy --json
 edu exam selfcheck --json
 edu exam stats --json
+edu exam sources --json
+edu exam crawl --source <来源id> --json
+edu exam download --source <来源id> --json
+edu exam search --subject math --grade 9 --json
 ```
 
 ## 边界（必须如实说明）
 
 - 上游题库是 **AI 生成初稿，未经教师审核**；用于教学前需抽样核对题干、答案、解析与年级匹配。
 - 数据许可为 CC BY-NC 4.0，不可用于商业收费课程/App/机构服务；公开分发也需遵守署名与非商业条款。
-- `teach-exam` 只提供本地索引和可配置的公开 URL 抓取/下载；**默认不内置任何试卷来源，也没有随本机恢复海淀真题库**。不得绕过登录、验证码或付费墙。
+- `teach-exam` 已支持文章页抓取和 PDF 直链；本机 2027-01-02 已接入 7 个公开来源并下载 8 份海淀公开试卷 PDF（数学 4、物理 3、政治 1；年级 8/9/11/12；2024/2025）。这是公开样本库，**不是完整海淀题库**，不代表教育局官方发布。
+- 试卷来自第三方公开教育网站/公开 CDN，版权归原权利方，仅限个人学习使用，不二次分发、不绕过登录/验证码/付费墙；部分 PDF 为扫描件、无文字层，提取题目需走 OCR。来源与文件清单见 `docs/exam-sources.md`。
 - `teach-review` 用 SM-2 近似算法；复习卡与评分只写本地。
 - `teach-solve` 是确定性解析求解器，不支持全部初高中题型；无法识别时返回明确错误。
 - 未成年人数据不出本机；不向外部上传题目、成绩、作文或学生信息。
