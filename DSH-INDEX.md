@@ -22,6 +22,7 @@
 | `plugin-compat-report/` | DSH 0.4.1-alpha.1 插件兼容性反馈 | 既有 |
 | `dsh-auto-handoff/` | 上下文 85% 自动总结并新会话续接 | 既有 |
 | `oh-story-workbench-compat/` | `@oh-story/dsh` 在 0.4.1-alpha.1 渲染崩溃修复 | 既有 |
+| `dsh-vision-router/` | dsh-vision-router 3.8.2-dsh041.1：兼容 DSH 0.4.1-alpha.2 的本地分叉；`autoWrapProviders=true` 全量自动识图包装 | 2027-01-02：engines.dsh 放宽至 `<0.5.0-0`、补齐 schemastery 依赖；DSH 0.4.1-alpha.2 实测 active；识图后端 OmniEdu-Pro-9B（仅本机、reasoning none）；本地 6 模型全部可见 |
 
 ## 合并的项目（projects/，旧独立仓库已归档）
 | 目录 | 来源仓库 | 说明 |
