@@ -1,0 +1,118 @@
+      comfyui-video:
+        displayName: 视频模型
+        api: openai-completions
+        baseURL: http://127.0.0.1:8098/v1
+        defaultContextWindow: 8192
+        defaultMaxTokens: 2048
+        models:
+          - id: z-image-turbo
+            name: Z-Image Turbo · 文生图 · 8步快出
+            reasoningEfforts: false
+          - id: flux1-dev
+            name: FLUX.1-dev FP8 · 文生图 · 画质档
+            reasoningEfforts: false
+          - id: flux1-dev-turbo
+            name: FLUX.1-dev Turbo · 文生图 · 8步加速
+            reasoningEfforts: false
+          - id: sdxl
+            name: SDXL Base 1.0 · 文生图 · 通用
+            reasoningEfforts: false
+          - id: sd15
+            name: SD 1.5 · 文生图 · 极速草稿
+            reasoningEfforts: false
+          - id: wan22-ti2v
+            name: Wan2.2 TI2V-5B · 文/图生视频 · 中文友好
+            reasoningEfforts: false
+          - id: ltx25
+            name: LTX-2.5 22B · 文/图生视频 · 同步音轨
+            reasoningEfforts: false
+          - id: hunyuan15-i2v
+            name: HunyuanVideo 1.5 I2V · 图生视频 · 需首帧图
+            reasoningEfforts: false
+          - id: minimax-h3
+            name: MiniMax H3 · 文生音画/图生视频 · 4步Turbo
+            reasoningEfforts: false
+          - id: ace-step
+            name: ACE-Step 1.5 · 文生音乐/歌曲
+            reasoningEfforts: false
+          - id: ace15-vae
+            name: 组件· ACE-Step 1.5 音频 VAE · 音乐解码
+            reasoningEfforts: false
+          - id: animatediff-sd15-v2
+            name: 组件· AnimateDiff SD1.5 v2 · 运动模块（配 SD1.5）
+            reasoningEfforts: false
+          - id: byt5-glyphxl
+            name: 组件· ByT5 GlyphXL · 文字/中文渲染编码（Hunyuan）
+            reasoningEfforts: false
+          - id: flux1-turbo-lora
+            name: 组件· FLUX.1 Turbo LoRA · FLUX 8步加速
+            reasoningEfforts: false
+          - id: ae-vae
+            name: 组件· ae VAE · FLUX / Z-Image 共用
+            reasoningEfforts: false
+          - id: gemma4-ltx25
+            name: 组件· Gemma4 12B · LTX-2.5 文本编码器
+            reasoningEfforts: false
+          - id: hunyuan15-sr
+            name: 组件· HunyuanVideo 1.5 SR · 视频超分（720p→1080p）
+            reasoningEfforts: false
+          - id: hunyuan15-vae
+            name: 组件· HunyuanVideo 1.5 VAE · 视频编解码
+            reasoningEfforts: false
+          - id: hunyuan15-upsampler-1080p
+            name: 组件· Hunyuan 1.5 潜空间上采样 1080p · 2倍
+            reasoningEfforts: false
+          - id: hunyuan15-upsampler-720p
+            name: 组件· Hunyuan 1.5 潜空间上采样 720p · 2倍
+            reasoningEfforts: false
+          - id: ltx25-temporal-upscaler
+            name: 组件· LTX-2.5 时间放大器 · 帧率/流畅度2倍
+            reasoningEfforts: false
+          - id: ltx25-spatial-upscaler
+            name: 组件· LTX-2.5 空间放大器 · 分辨率2倍
+            reasoningEfforts: false
+          - id: ltx25-video-vae
+            name: 组件· LTX-2.5 视频 VAE · 视频解码
+            reasoningEfforts: false
+          - id: ltx25-audio-vae
+            name: 组件· LTX-2.5 音频 VAE · 同步音轨解码
+            reasoningEfforts: false
+          - id: h3-turbo-4step-lora
+            name: 组件· H3 Turbo LoRA 4步 · 提速（质量略降）
+            reasoningEfforts: false
+          - id: h3-turbo-8step-lora
+            name: 组件· H3 Turbo LoRA 8步 · 速度/质量平衡
+            reasoningEfforts: false
+          - id: h3-video-vae
+            name: 组件· MiniMax H3 视频 VAE · 视频解码
+            reasoningEfforts: false
+          - id: h3-audio-vae
+            name: 组件· MiniMax H3 音频 VAE · 立体声解码
+            reasoningEfforts: false
+          - id: qwen06b-ace15
+            name: 组件· Qwen 0.6B · ACE-Step 1.5 歌词/标签编码
+            reasoningEfforts: false
+          - id: qwen25vl-7b
+            name: 组件· Qwen2.5-VL 7B · Hunyuan1.5 多模态文本编码
+            reasoningEfforts: false
+          - id: qwen3-4b
+            name: 组件· Qwen3 4B · Z-Image 文本编码器
+            reasoningEfforts: false
+          - id: qwen3vl-32b-h3
+            name: 组件· Qwen3-VL 32B · MiniMax H3 文本/视觉编码
+            reasoningEfforts: false
+          - id: sigclip-vision
+            name: 组件· SigLIP Vision · 视觉编码（Hunyuan 首帧条件）
+            reasoningEfforts: false
+          - id: t5xxl-fp8
+            name: 组件· T5-XXL FP8 · 通用文本编码器
+            reasoningEfforts: false
+          - id: wan21-vae
+            name: 组件· Wan 2.1 VAE · 旧 Wan 工作流
+            reasoningEfforts: false
+          - id: wan22-vae
+            name: 组件· Wan 2.2 VAE · TI2V 视频编解码
+            reasoningEfforts: false
+          - id: umt5-xxl
+            name: 组件· umT5-XXL · Wan2.2 文本编码（中英）
+            reasoningEfforts: false

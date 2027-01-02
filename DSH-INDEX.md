@@ -23,6 +23,7 @@
 | `dsh-auto-handoff/` | 上下文 85% 自动总结并新会话续接 | 既有 |
 | `oh-story-workbench-compat/` | `@oh-story/dsh` 在 0.4.1-alpha.1 渲染崩溃修复 | 既有 |
 | `dsh-vision-router/` | dsh-vision-router 3.8.2-dsh041.1：兼容 DSH 0.4.1-alpha.2 的本地分叉；`autoWrapProviders=true` 全量自动识图包装 | 2027-01-02：engines.dsh 放宽至 `<0.5.0-0`、补齐 schemastery 依赖；DSH 0.4.1-alpha.2 实测 active；识图后端 OmniEdu-Pro-9B（仅本机、reasoning none）；本地 6 模型全部可见 |
+| `comfyui-video-link/` | ComfyUI 视频模型链接：OpenAI 兼容网关 + vmodel CLI + DSH「视频模型」分组（10 个可直调入口 + 27 个配套组件，覆盖 36 个模型文件） | 2027-01-02：`comfy_gateway.py` @ 127.0.0.1:8098（stream/非 stream，直调 gen/h3/music）；`vmodel list/show/run/start/stop/status`；分组排在本机模型之后；SD1.5 实测 7.3s 出图，DSH RPC 目录验证通过 |
 
 ## 合并的项目（projects/，旧独立仓库已归档）
 | 目录 | 来源仓库 | 说明 |
