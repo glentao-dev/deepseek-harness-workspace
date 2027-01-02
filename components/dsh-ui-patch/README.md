@@ -1,6 +1,8 @@
 # DeepSeek Harness 本地定制组件（提交给 DSH 发布者）
 
-适配版本：DSH Desktop 44.11.5（dsh 0.4.1-alpha.1）
+适配版本：DSH Desktop 44.11.5（dsh 0.4.1-alpha.1 / 0.4.1-alpha.2 均已验证）
+
+> 升级提醒：DSH 升级会替换 `resources/app.asar` 并清掉本补丁；升级后重新运行 `python patch_dsh_ui.py --apply`（先跑不带参数的 dry run 校验锚点），然后重启 DSH Desktop 即可恢复「隐藏功能 / 展开功能」按键与顶栏分类菜单。
 
 ## 1. 侧边栏隐藏按键 + 「更多」一级化
 - 位置：`patch_dsh_ui.py` 的 `patch_sidebar` / `patch_sidebar_css`
